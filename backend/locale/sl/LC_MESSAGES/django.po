@@ -1,0 +1,44 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: sl\nPlural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+msgid "Username or email is already in use."
+msgstr "Uporabniško ime ali e-poštni naslov je že v uporabi."
+
+msgid "This email address is already in use."
+msgstr "Ta e-poštni naslov je že v uporabi."
+
+msgid "Invalid username or password."
+msgstr "Napačno uporabniško ime ali geslo."
+
+msgid "Incorrect password."
+msgstr "Napačno geslo."
+
+msgid "Invalid or expired password reset link."
+msgstr "Povezava za ponastavitev gesla ni veljavna ali je potekla."
+
+msgid "Password changed."
+msgstr "Geslo je spremenjeno."
+
+msgid "Reset your password"
+msgstr "Ponastavitev gesla"
+
+msgid "Use this link to reset your password:"
+msgstr "Za ponastavitev gesla uporabite to povezavo:"
+
+msgid "If an account exists, a reset email has been sent."
+msgstr "Če račun obstaja, je bilo poslano sporočilo za ponastavitev gesla."
+
+msgid "Must be a positive integer."
+msgstr "Vrednost mora biti pozitivno celo število."
+
+msgid "This product is no longer available."
+msgstr "Ta izdelek ni več na voljo."
+
+msgid "Not enough stock for this quantity."
+msgstr "Za to količino ni dovolj zaloge."
+
+msgid "Your cart is empty."
+msgstr "Vaša košarica je prazna."
+
+msgid "A product is unavailable or has insufficient stock."
+msgstr "Izdelek ni na voljo ali nima dovolj zaloge."

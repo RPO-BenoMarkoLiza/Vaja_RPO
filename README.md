@@ -33,3 +33,10 @@ SQLite in/ali Postgre za bazo podatkov..
 
 ### Front-End
 HTML, CSS, Javascript. Javascript je dovolj močan za vse funkcionalnosti. Framework bi bil overkill.
+
+
+## Dokumentacija back-enda
+
+- [Zagon in navodila za povezavo front-enda](backend/README.md)
+- [OpenAPI pogodba](backend/openapi.yaml)
+- [Poročilo o implementaciji in preverjanju](backend/IMPLEMENTATION_REPORT.md)
