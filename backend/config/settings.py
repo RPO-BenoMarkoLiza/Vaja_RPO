@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-3+oyogh94@okik!cm(+q(-5pg^olj&62mro&6ylcpega(g!-b('
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'development-only-rpo-web-store')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',')
 
 
 # Application definition
@@ -45,11 +46,14 @@ INSTALLED_APPS = [
     # Our applications
     'apps.accounts.apps.AccountsConfig',
     'apps.catalog.apps.CatalogConfig',
+    'apps.cart',
+    'apps.orders',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -110,9 +114,12 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
+LANGUAGES = [('en', 'English'), ('es', 'Español'), ('sl', 'Slovenščina')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Ljubljana'
 
 USE_I18N = True
 
@@ -136,13 +143,28 @@ MAILERS = {
 
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.SessionAuthentication'],
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
 }
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'RPO Web Store API',
-    'DESCRIPTION': 'REST API for the RPO web store project.',
+    'DESCRIPTION': (
+        'REST API for the RPO web store project. Use session cookies and bootstrap '
+        'CSRF via GET /api/auth/csrf/. Send X-CSRFToken on POST/PATCH/DELETE, including '
+        'login and registration; refresh it after login. Private endpoints return '
+        '403 for anonymous users and 404 for resources owned by another user. '
+        'Invalid input returns 400. Language codes: en, es, sl (SLO); language cookie '
+        'takes precedence over Accept-Language. Money is represented as EUR decimal strings.'
+    ),
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
 }
 
 AUTH_USER_MODEL = "accounts.User"
+
+# Serve the frontend on the same origin (or use its development proxy).
+FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:8000')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'webstore@localhost')
+PASSWORD_RESET_TIMEOUT = 3600

@@ -101,3 +101,32 @@ class CatalogTests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_search_and_price_ordering_preserve_array_response(self):
+        expensive = Product.objects.create(category=self.football, name='Premium', price='99.00', stock=1)
+        url = reverse('catalog:product-list')
+        response = self.client.get(url, {'search': 'Nogometna'})
+        self.assertEqual([item['id'] for item in response.data], [self.product.pk])
+        response = self.client.get(url, {'ordering': '-price'})
+        self.assertEqual(response.data[0]['id'], expensive.pk)
+
+    def test_translated_catalog_and_fallback(self):
+        self.product.name_es = 'Pelota'
+        self.product.name_sl = 'Žoga'
+        self.product.name_en = 'Ball'
+        self.product.save()
+        url = reverse('catalog:product-detail', args=[self.product.pk])
+        for code, expected in [('en', 'Ball'), ('es', 'Pelota'), ('sl', 'Žoga')]:
+            response = self.client.get(url, HTTP_ACCEPT_LANGUAGE=code)
+            self.assertEqual(response.data['name'], expected)
+            self.assertEqual(response.data['description'], self.product.description)
+            self.assertEqual(response['Content-Language'], code)
+        response = self.client.get(reverse('catalog:product-list'), {'search': 'Pelota'})
+        self.assertEqual(len(response.data), 1)
+
+    def test_custom_validation_messages_are_translated(self):
+        url = reverse('catalog:product-list')
+        es = self.client.get(url, {'category': 0}, HTTP_ACCEPT_LANGUAGE='es')
+        sl = self.client.get(url, {'category': 0}, HTTP_ACCEPT_LANGUAGE='sl')
+        self.assertEqual(str(es.data['category']), 'Debe ser un entero positivo.')
+        self.assertEqual(str(sl.data['category']), 'Vrednost mora biti pozitivno celo število.')

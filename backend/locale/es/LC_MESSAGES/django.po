@@ -1,0 +1,44 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: es\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Username or email is already in use."
+msgstr "El nombre de usuario o el correo ya está en uso."
+
+msgid "This email address is already in use."
+msgstr "Esta dirección de correo ya está en uso."
+
+msgid "Invalid username or password."
+msgstr "Nombre de usuario o contraseña incorrectos."
+
+msgid "Incorrect password."
+msgstr "Contraseña incorrecta."
+
+msgid "Invalid or expired password reset link."
+msgstr "El enlace de recuperación no es válido o ha caducado."
+
+msgid "Password changed."
+msgstr "Contraseña cambiada."
+
+msgid "Reset your password"
+msgstr "Restablece tu contraseña"
+
+msgid "Use this link to reset your password:"
+msgstr "Usa este enlace para restablecer tu contraseña:"
+
+msgid "If an account exists, a reset email has been sent."
+msgstr "Si la cuenta existe, se ha enviado un correo de recuperación."
+
+msgid "Must be a positive integer."
+msgstr "Debe ser un entero positivo."
+
+msgid "This product is no longer available."
+msgstr "Este producto ya no está disponible."
+
+msgid "Not enough stock for this quantity."
+msgstr "No hay suficientes unidades en stock."
+
+msgid "Your cart is empty."
+msgstr "Tu carrito está vacío."
+
+msgid "A product is unavailable or has insufficient stock."
+msgstr "Un producto no está disponible o no tiene suficiente stock."

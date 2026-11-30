@@ -4,7 +4,19 @@ from django.db import models
 from django.core.validators import MinValueValidator
 
 
-class Category(models.Model):
+class TranslatedContent(models.Model):
+    name_en = models.CharField(max_length=200, blank=True)
+    name_es = models.CharField(max_length=200, blank=True)
+    name_sl = models.CharField(max_length=200, blank=True)
+    description_en = models.TextField(blank=True)
+    description_es = models.TextField(blank=True)
+    description_sl = models.TextField(blank=True)
+
+    class Meta:
+        abstract = True
+
+
+class Category(TranslatedContent):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
 
@@ -12,7 +24,7 @@ class Category(models.Model):
         return self.name
 
 
-class Product(models.Model):
+class Product(TranslatedContent):
     category = models.ForeignKey(
         Category,
         on_delete=models.PROTECT,
@@ -35,3 +47,7 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(price__gte=0), name='product_price_nonnegative'),
+        ]

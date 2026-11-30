@@ -33,4 +33,7 @@ urlpatterns = [
     ), name="swagger-ui"),
 
     path("api/", include("apps.catalog.urls")),
+    path("api/auth/", include("apps.accounts.urls")),
+    path("api/cart/", include("apps.cart.urls")),
+    path("api/orders/", include("apps.orders.urls")),
 ]

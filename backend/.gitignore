@@ -1,0 +1,2 @@
+# Local database backups; never part of application source.
+/.local/

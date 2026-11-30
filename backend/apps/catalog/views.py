@@ -1,5 +1,6 @@
 from drf_spectacular.utils import extend_schema, OpenApiParameter
-from rest_framework import generics
+from django.utils.translation import gettext_lazy as _
+from rest_framework import generics, filters
 from rest_framework.permissions import AllowAny
 from rest_framework.exceptions import ValidationError
 
@@ -25,6 +26,11 @@ class CategoryListView(generics.ListAPIView):
     ],
 )
 class ProductListView(generics.ListAPIView):
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ['name', 'description', 'name_en', 'name_es', 'name_sl',
+                     'description_en', 'description_es', 'description_sl']
+    ordering_fields = ['name', 'price', 'created_at']
+    ordering = ['id']
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
 
@@ -44,7 +50,7 @@ class ProductListView(generics.ListAPIView):
 
             except ValueError:
                 raise ValidationError({
-                    "category": "Must be a positive integer."
+                    "category": _("Must be a positive integer.")
                 })
 
             queryset = queryset.filter(category_id=category_id)
