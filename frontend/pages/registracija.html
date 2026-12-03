@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Registracija</title>
+
+    <link rel="stylesheet" href="../css/liza-uporabnik.css">
+    <script src="../js/liza-uporabnik.js" defer></script>
+</head>
+
+<body class="liza-uporabnik-stran">
+
+<div>
+
+    <form id="registracija-form" class="liza-uporabnik-obrazec" action="#" method="post">
+        <div class="liza-uporabnik-vsebina">
+            <h1 class="liza-uporabnik-naslov">Registracija</h1>
+
+            <p class="liza-uporabnik-besedilo">
+                Izpolnite podatke, da si ustvarite račun.
+            </p>
+
+            <hr class="liza-uporabnik-locilo">
+
+            <label for="email"><b>Email</b></label>
+            <input id="registracija-email" type="email" placeholder="Vnesi email" name="email" id="email" class="liza-uporabnik-vnos" required>
+
+            <label for="psw"><b>Geslo</b></label>
+            <input id="registracija-geslo" type="password" placeholder="Vnesi geslo" name="password" id="psw" class="liza-uporabnik-vnos" minlength="8" required>
+
+            <label for="psw-repeat"><b>Ponovite geslo</b></label>
+            <input id="registracija-ponovitev"
+                type="password"
+                placeholder="Ponovite geslo"
+                name="password_repeat"
+                id="psw-repeat"
+                class="liza-uporabnik-vnos"
+                required
+            >
+
+            <hr class="liza-uporabnik-locilo">
+
+            <p class="liza-uporabnik-besedilo">
+                Z ustvarjanjem tega računa se strinjate s
+                <a href="#" class="liza-uporabnik-povezava">
+                    pogoji in zasebnostjo
+                </a>.
+            </p>
+
+            <!-- prikaz opozorila o napačnem vnosu gesla ali emaila -->
+            <p id="registracija-sporocilo" role="alert" aria-live="polite"></p>  
+            <button type="submit" class="liza-uporabnik-gumb"> Registracija
+            </button>
+
+        </div>
+
+        <div class="liza-uporabnik-spodaj">
+            <p>
+                Že imate račun?
+                <a href="prijava.html" class="liza-uporabnik-povezava">
+                    Prijava
+                </a>.
+            </p>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
