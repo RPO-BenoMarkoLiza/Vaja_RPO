@@ -93,3 +93,165 @@ All source changes are local and uncommitted. No commit, push, publish or deploy
 performed. The original untracked root .gitignore was left unchanged. The ignored
 SQLite backup is listed above. Continue appending dated implementation and validation
 entries here as the project grows.
+
+
+## 2026-11-30 — Language switching verification and frontend example
+
+Reviewed the complete language flow: LocaleMiddleware, language API, cookie settings,
+compiled translations, and category/product/cart serialization. The API now takes
+its valid language choices directly from Django's `LANGUAGES` setting to keep the
+configuration and validation consistent. Added explicit GET/POST behavior to OpenAPI.
+Added seven integration tests covering real CSRF-protected switches, all three
+languages, cookie persistence and isolation, header negotiation, invalid input,
+per-field translation fallback, translated errors, and authenticated cart contents.
+Verification results are recorded below.
+
+### Simple frontend example for the team
+
+Use `en` for EN, `es` for ES, and **`sl` for SLO**. Serve this HTML on the same origin
+as Django, or configure the frontend development server to proxy `/api/` to Django.
+Opening an HTML file directly with `file://` will not work for these relative URLs.
+This works for visitors and signed-in users.
+
+The example reads the current language on load, saves a selection with a fresh CSRF
+token, then reloads translated products. It also translates one frontend heading
+to show where the frontend's own dictionary belongs.
+
+```html
+<select id="language" aria-label="Language" disabled>
+  <option value="en">EN</option>
+  <option value="es">ES</option>
+  <option value="sl">SLO</option>
+</select>
+<h2 id="heading"></h2>
+<ul id="products"></ul>
+<p id="message" role="status"></p>
+
+<script type="module">
+const select = document.querySelector('#language');
+const message = document.querySelector('#message');
+const labels = { en: 'Products', es: 'Productos', sl: 'Izdelki' };
+
+async function request(path, options = {}) {
+  const response = await fetch('/api/' + path, {
+    ...options, credentials: 'same-origin',
+  });
+  // CSRF errors may be HTML, so check the status before parsing JSON.
+  if (!response.ok) throw new Error(`Request failed (${response.status}).`);
+  return response.json();
+}
+
+async function refresh() {
+  const { language } = await request('auth/language/');
+  select.value = language;
+  document.documentElement.lang = language;
+  document.querySelector('#heading').textContent = labels[language];
+  const products = await request('products/');
+  document.querySelector('#products').replaceChildren(...products.map(product => {
+    const item = document.createElement('li');
+    item.textContent = `${product.name}: ${product.description}`;
+    return item;
+  }));
+}
+
+select.addEventListener('change', async () => {
+  select.disabled = true;
+  message.textContent = '';
+  try {
+    // Fetch a fresh token, including if login has rotated it since page load.
+    const { csrfToken } = await request('auth/csrf/');
+    await request('auth/language/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+      body: JSON.stringify({ language: select.value }),
+    });
+    await refresh();
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    select.disabled = false;
+  }
+});
+
+try {
+  await refresh();
+  select.disabled = false;
+} catch (error) {
+  message.textContent = error.message;
+}
+</script>
+```
+
+The browser stores/sends `django_language` automatically; no localStorage or
+manual cookie handling is needed. The cookie lasts one year and overrides the
+browser's `Accept-Language` header. Without a supported cookie/header, Django uses
+English. Unsupported POST codes (including `SLO`) return 400; missing CSRF returns
+403. API responses identify their language with `Content-Language`.
+
+Enter product/category `name_en`, `name_es`, `name_sl` and corresponding
+`description_*` translations in Django admin. The response still uses the same
+`name` and `description` JSON fields. Each missing translation falls back to the
+original stored field, so an untranslated product may look unchanged when switching.
+Refetch categories and the cart too if they are visible. Historical order item
+names remain in the checkout language. Translate frontend menus/buttons/errors in
+frontend dictionaries; the backend does not generate those UI translations.
+
+
+### Language follow-up verification
+
+- `python manage.py test --verbosity 1`: **42 tests passed**, including seven new
+  browser-flow language integration tests with real CSRF enforcement.
+- `python manage.py check`: no issues.
+- `python manage.py makemigrations --check --dry-run`: no model changes/migrations needed.
+- OpenAPI regenerated and validated with `--validate --fail-on-warn`: no warnings.
+- `git diff --check`: clean.
+- The HTML/JavaScript example is a frontend handoff snippet; its API sequence is
+  covered by the integration tests. It has not been run inside the classmates' frontend.
+- No existing store data was changed. This follow-up remains local and uncommitted.
+
+
+## 2026-11-30 — Visual database schema exports
+
+Added `docs/database/schema.dbml` (six main store tables),
+`docs/database/schema-full.dbml` (all 15 Django/application tables), and
+`docs/database/schema.sql` (exact SQLite DDL with indexes and constraints).
+All exports contain schema only: no user records, password hashes, sessions or
+product data. The source database was opened read-only and was not modified.
+
+Added `scripts/export_schema.py` to regenerate the exports with Python's standard
+library after future migrations. Added `docs/database/README.md` with dbdiagram.io
+instructions, a simple relationship diagram, and notes explaining the difference
+between the visual DBML representation, exact SQLite constraints and Django ORM
+CASCADE/PROTECT behavior. No schema has been uploaded or published.
+
+Validation: the SQL export recreated the same schema objects, columns and foreign
+keys in a fresh in-memory SQLite database, with zero rows in every table. The
+focused and full DBML exports parsed successfully with the official @dbml/cli
+validator. That temporary validation tool was fetched through npx; no package or
+runtime dependency was added to the project. Its optional connector dependencies
+emitted Node-version warnings, but both local diagram validations completed.
+These follow-up changes remain local and uncommitted.
+
+
+## 2026-12-03 — Slovenska navodila za Marka in Lizo
+
+Dodana datoteka `NAVODILA_ZA_FRONTEND.md` v glavni mapi projekta in povezava iz
+glavnega README. Vodič je namenjen začetnikoma: razloži HTML/CSS/JavaScript,
+odpiranje projekta, zagon že pripravljenega backenda, pripravo okolja Windows,
+zagon v Ubuntu/WSL ter izdelavo treh datotek za prvi prikaz izdelkov.
+
+Primer uporablja `backend/apps/catalog/static/trgovina/` in obstoječi Django
+razvojni strežnik na `http://localhost:8000/static/trgovina/index.html`, zato za
+prvi prikaz ne potrebuje dodatnega strežnika ali nastavitev CORS. Vodič vsebuje
+kopirljive primere, pričakovani rezultat, vrstni red nadaljnjega dela, predlog
+delitve nalog, pomoč pri napakah ter povezavo na primer menjave jezika.
+
+Spremembe so samo dokumentacija. Primeri frontenda so zapisani v vodiču; dejanska
+stran še ni ustvarjena. Obstoječa koda, podatki in prejšnje lokalne spremembe so
+ohranjeni. Ni bilo commita, pusha, objave ali namestitve v javno okolje.
+
+Preverjeno: povezave med primeri HTML/CSS/JavaScript (imena datotek in ID-ji),
+skladnja JavaScripta z `node --check`, obstoječa nastavitev za razvojno streženje
+statičnih datotek in uspešen odziv `/api/products/` z zahtevanimi polji.
+`git diff --check` je uspešen. Primer ni bil preizkušen v brskalniku na računalnikih
+Marka in Lize; prvotna priprava njunega okolja je opisana kot korak skupaj z Benom.

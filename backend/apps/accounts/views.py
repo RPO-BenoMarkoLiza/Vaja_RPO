@@ -144,9 +144,18 @@ class PasswordResetConfirmView(PublicAuthView):
 class LanguageView(PublicAuthView):
     serializer_class = LanguageSerializer
 
+    @extend_schema(description=(
+        'Read the active language: saved django_language cookie, then Accept-Language, '
+        'then English. Available before login. Codes: en, es, sl (Slovenian/SLO).'
+    ))
     def get(self, request):
         return Response({'language': translation.get_language()})
 
+    @extend_schema(description=(
+        'Save en, es or sl in a browser cookie for one year. Requires X-CSRFToken '
+        'even before login. Subsequent API calls use this language; refetch catalog '
+        'and cart data after switching. Frontend interface text is translated separately.'
+    ))
     def post(self, request):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)

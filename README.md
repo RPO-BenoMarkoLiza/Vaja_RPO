@@ -40,3 +40,8 @@ HTML, CSS, Javascript. Javascript je dovolj močan za vse funkcionalnosti. Frame
 - [Zagon in navodila za povezavo front-enda](backend/README.md)
 - [OpenAPI pogodba](backend/openapi.yaml)
 - [Poročilo o implementaciji in preverjanju](backend/IMPLEMENTATION_REPORT.md)
+
+
+## Za Marka in Lizo: začetek dela na frontendu
+
+[Preprosta navodila v slovenščini — HTML, CSS in JavaScript](NAVODILA_ZA_FRONTEND.md)

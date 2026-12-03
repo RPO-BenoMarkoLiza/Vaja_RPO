@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth import authenticate, password_validation
 from django.contrib.auth.tokens import default_token_generator
 from django.db import IntegrityError, transaction
@@ -117,4 +118,4 @@ class CsrfSerializer(serializers.Serializer):
 
 
 class LanguageSerializer(serializers.Serializer):
-    language = serializers.ChoiceField(choices=['en', 'es', 'sl'])
+    language = serializers.ChoiceField(choices=settings.LANGUAGES)

@@ -27,6 +27,8 @@ paths:
   /api/auth/language/:
     get:
       operationId: auth_language_retrieve
+      description: 'Read the active language: saved django_language cookie, then Accept-Language,
+        then English. Available before login. Codes: en, es, sl (Slovenian/SLO).'
       tags:
       - auth
       security:
@@ -41,6 +43,9 @@ paths:
           description: ''
     post:
       operationId: auth_language_create
+      description: Save en, es or sl in a browser cookie for one year. Requires X-CSRFToken
+        even before login. Subsequent API calls use this language; refetch catalog
+        and cart data after switching. Frontend interface text is translated separately.
       parameters:
       - in: header
         name: X-CSRFToken
@@ -734,9 +739,9 @@ components:
       - sl
       type: string
       description: |-
-        * `en` - en
-        * `es` - es
-        * `sl` - sl
+        * `en` - English
+        * `es` - Español
+        * `sl` - Slovenščina
     LanguageRequest:
       type: object
       properties:
