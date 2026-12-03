@@ -21,6 +21,7 @@ python manage.py runserver
 - Live schema: <http://localhost:8000/api/schema/>
 - Frontend contract: `openapi.yaml`
 - Implementation history and verification: `IMPLEMENTATION_REPORT.md`
+- [Database schema exports and diagram instructions](docs/database/README.md)
 
 Use admin to manage categories, products, stock, prices and optional translations.
 Orders and their item snapshots are read-only in admin so manual edits cannot

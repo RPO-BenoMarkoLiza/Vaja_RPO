@@ -1,0 +1,111 @@
+// Schema-only snapshot of the applied SQLite database. No records exported.
+// SQLite CHECK constraints and partial/expression indexes are in schema.sql.
+// Django on_delete behavior is application-level; references show DB relationships.
+
+Table "accounts_user" {
+  "id" INTEGER [pk, not null]
+  "password" varchar(128) [not null]
+  "last_login" datetime
+  "is_superuser" bool [not null]
+  "username" varchar(150) [not null]
+  "first_name" varchar(150) [not null]
+  "last_name" varchar(150) [not null]
+  "email" varchar(254) [not null]
+  "is_staff" bool [not null]
+  "is_active" bool [not null]
+  "date_joined" datetime [not null]
+  // Partial/expression index unique_user_email_case_insensitive: see schema.sql.
+
+  indexes {
+    ("username") [name: 'sqlite_autoindex_accounts_user_1', unique]
+  }
+}
+
+Table "cart_cartitem" {
+  "id" INTEGER [pk, not null]
+  "quantity" "integer unsigned" [not null]
+  "product_id" bigint [not null]
+  "user_id" bigint [not null]
+
+  indexes {
+    ("product_id") [name: 'cart_cartitem_product_id_b24e265a']
+    ("user_id") [name: 'cart_cartitem_user_id_292943b8']
+    ("user_id", "product_id") [name: 'sqlite_autoindex_cart_cartitem_1', unique]
+  }
+}
+
+Table "catalog_category" {
+  "id" INTEGER [pk, not null]
+  "name" varchar(100) [not null]
+  "description" TEXT [not null]
+  "description_en" TEXT [not null]
+  "description_es" TEXT [not null]
+  "description_sl" TEXT [not null]
+  "name_en" varchar(200) [not null]
+  "name_es" varchar(200) [not null]
+  "name_sl" varchar(200) [not null]
+
+  indexes {
+    ("name") [name: 'sqlite_autoindex_catalog_category_1', unique]
+  }
+}
+
+Table "catalog_product" {
+  "id" INTEGER [pk, not null]
+  "name" varchar(200) [not null]
+  "description" TEXT [not null]
+  "price" decimal [not null]
+  "stock" "integer unsigned" [not null]
+  "image" varchar(200) [not null]
+  "is_active" bool [not null]
+  "created_at" datetime [not null]
+  "category_id" bigint [not null]
+  "description_en" TEXT [not null]
+  "description_es" TEXT [not null]
+  "description_sl" TEXT [not null]
+  "name_en" varchar(200) [not null]
+  "name_es" varchar(200) [not null]
+  "name_sl" varchar(200) [not null]
+
+  indexes {
+    ("category_id") [name: 'catalog_product_category_id_35bf920b']
+  }
+}
+
+Table "orders_order" {
+  "id" INTEGER [pk, not null]
+  "status" varchar(12) [not null]
+  "full_name" varchar(200) [not null]
+  "address" varchar(250) [not null]
+  "city" varchar(100) [not null]
+  "postal_code" varchar(20) [not null]
+  "country" varchar(100) [not null]
+  "created_at" datetime [not null]
+  "cancelled_at" datetime
+  "user_id" bigint [not null]
+
+  indexes {
+    ("user_id") [name: 'orders_order_user_id_e9b59eb1']
+  }
+}
+
+Table "orders_orderitem" {
+  "id" INTEGER [pk, not null]
+  "product_name" varchar(200) [not null]
+  "unit_price" decimal [not null]
+  "quantity" "integer unsigned" [not null]
+  "order_id" bigint [not null]
+  "product_id" bigint [not null]
+
+  indexes {
+    ("order_id") [name: 'orders_orderitem_order_id_fe61a34d']
+    ("product_id") [name: 'orders_orderitem_product_id_afe4254a']
+  }
+}
+
+Ref: "cart_cartitem"."product_id" > "catalog_product"."id"
+Ref: "cart_cartitem"."user_id" > "accounts_user"."id"
+Ref: "catalog_product"."category_id" > "catalog_category"."id"
+Ref: "orders_order"."user_id" > "accounts_user"."id"
+Ref: "orders_orderitem"."order_id" > "orders_order"."id"
+Ref: "orders_orderitem"."product_id" > "catalog_product"."id"
