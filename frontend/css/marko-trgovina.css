@@ -1,0 +1,257 @@
+
+/* MARKO - SPLETNA TRGOVINA */
+
+/* Splošna nastavitev */
+* {
+    box-sizing: border-box;
+}
+
+/* Ozadje in postavitev strani */
+.marko-trgovina-stran {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: #e3e6ea;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Glava spletne trgovine */
+.marko-glava {
+    background-color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 3px solid #476fde;
+}
+
+.marko-glava h1 {
+    color: #476fde;
+    margin: 0 0 10px 0;
+}
+
+.marko-glava p {
+    margin: 0;
+}
+
+/* Glavna vsebina */
+.marko-vsebina {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    flex: 1;
+}
+
+/* Uvodni del trgovine */
+.marko-uvod {
+    background-color: white;
+    border-radius: 12px;
+    padding: 45px 30px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+}
+
+.marko-uvod h2 {
+    color: #476fde;
+    margin-top: 0;
+}
+
+.marko-uvod p {
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Gumb */
+.marko-gumb {
+    display: inline-block;
+    background-color: #476fde;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 0.9;
+    font-size: 16px;
+}
+
+.marko-gumb:hover {
+    opacity: 1;
+}
+
+/* Ponudba izdelkov */
+.marko-ponudba {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.marko-ponudba h2 {
+    color: #476fde;
+    margin-top: 0;
+}
+
+/* Noga spletne trgovine */
+.marko-noga {
+    background-color: #f1f5f9;
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+}
+
+/* Prilagoditev za manjše zaslone */
+@media (max-width: 480px) {
+    .marko-glava {
+        padding: 20px 15px;
+    }
+
+    .marko-vsebina {
+        padding: 15px 10px;
+    }
+
+    .marko-uvod {
+        padding: 25px 20px;
+    }
+
+    .marko-ponudba {
+        padding: 20px;
+    }
+}
+
+/* Seznam izdelkov */
+.marko-izdelki {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* Kartica posameznega izdelka */
+.marko-izdelek {
+    background-color: #f1f5f9;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.marko-izdelek h3 {
+    color: #476fde;
+    margin-top: 0;
+}
+
+.marko-izdelek p {
+    line-height: 1.5;
+}
+
+/* Cena izdelka */
+.marko-cena {
+    font-size: 20px;
+    font-weight: bold;
+    color: #476fde;
+}
+
+/* Gumb za podrobnosti izdelka */
+.marko-izdelek .marko-gumb {
+    border: none;
+    margin-top: auto;
+    font-family: inherit;
+    text-align: center;
+}
+
+/* Prikaz izdelkov na telefonu */
+@media (max-width: 480px) {
+    .marko-izdelki {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Navigacijski meni */
+.marko-menu {
+    background-color: #476fde;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    gap: 15px;
+}
+
+/* Skupini povezav v meniju */
+.marko-menu-ponudba,
+.marko-menu-uporabnik {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Povezave navigacijskega menija */
+.marko-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* Efekt ob premiku miške */
+.marko-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Prilagoditev menija za manjše zaslone */
+@media (max-width: 768px) {
+    .marko-menu {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .marko-menu-ponudba,
+    .marko-menu-uporabnik {
+        justify-content: center;
+    }
+}
+
+/* Podrobnosti posameznega izdelka */
+.marko-podrobnosti {
+    background-color: white;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.marko-podrobnosti h2,
+.marko-podrobnosti h3 {
+    color: #476fde;
+}
+
+.marko-podrobnosti p {
+    line-height: 1.6;
+}
+
+.marko-podrobnosti hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+/* Povezava za vrnitev na ponudbo */
+.marko-nazaj {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.marko-nazaj:hover {
+    text-decoration: underline;
+}
+
+/* Prilagoditev za manjše zaslone */
+@media (max-width: 480px) {
+    .marko-podrobnosti {
+        padding: 20px;
+    }
+}
