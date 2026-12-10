@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ponastavitev gesla</title>
+
+    <link rel="stylesheet" href="../css/liza-uporabnik.css">
+    <script src="../js/liza-uporabnik.js" defer></script>
+</head>
+
+<body class="liza-uporabnik-stran">
+
+<div>
+    <form id="pozabljeno-form" class="liza-uporabnik-obrazec" action="#" method="post">
+
+        <div class="liza-uporabnik-vsebina">
+
+            <h1 class="liza-uporabnik-naslov">
+                Nastavitev novega gesla
+            </h1>
+
+            <p class="liza-uporabnik-besedilo">
+                Za ponastavitev gesla za dostop do vašega profila
+                vpišite vaš elektronski naslov in poslali vam bomo
+                povezavo za nastavitev novega gesla.
+            </p>
+
+            <label for="email"><b>Email</b></label>
+            <input id="pozabljeno-email"
+                type="email"
+                placeholder="Vnesi email"
+                name="email"
+                id="email"
+                class="liza-uporabnik-vnos"
+                required
+            >
+
+<p id="pozabljeno-sporocilo"
+   role="alert"
+   aria-live="polite"></p>
+
+            <button type="submit" class="liza-uporabnik-gumb">
+                Ponastavi geslo
+            </button>
+
+        </div>
+
+        <div class="liza-uporabnik-spodaj">
+            <p>
+                Že imate račun?
+                <a href="prijava.html" class="liza-uporabnik-povezava">
+                    Prijava
+                </a>.
+            </p>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
