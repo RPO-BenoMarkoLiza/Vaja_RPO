@@ -85,6 +85,12 @@ frontend/
 - **Prikaz izdelkov:** Na glavni strani so trenutno prikazani trije testni izdelki. Ob kliku na podrobnosti se prek URL-ja prenese ID izdelka, JavaScript pa ga prebere in na enotni predlogi (`izdelek.html`) dinamično prikaže ustrezne podatke.
 - **Timsko delo:** Struktura datotek in barvna shema sta usklajeni z Lizo. Uporabljajo se ločene CSS in JavaScript datoteke za preprečevanje konfliktov pri združevanju kode.
 
+#### Načrt za 3. razvojni cikel
+- Povezovanje front-enda z back-endom prek vmesnika REST API in pridobivanje dejanskih podatkov iz baze.
+- Implementacija izbire jezika in dodajanje slik izdelkov.
+- Nadaljnje testiranje in dopolnjevanje dokumentacije.
+
+
 ### 2. razvojni cikel – Razvoj front-enda (Elisabeth Sambolec)
 
 V drugem razvojnem ciklu je bil poudarek na uporabniških straneh (registracija, prijava, pozabljeno geslo in uporabniški profil).
@@ -108,7 +114,7 @@ V drugem razvojnem ciklu je bil poudarek na uporabniških straneh (registracija,
 
 #### Načrt za 3. razvojni cikel
 - Povezovanje front-enda z back-endom prek vmesnika REST API in pridobivanje dejanskih podatkov iz baze.
-- Implementacija izbire jezika in dodajanje slik izdelkov.
+- Izdelava košarice ter dodajanje ocen in mnenja izdelkom.
 - Nadaljnje testiranje in dopolnjevanje dokumentacije.
 
 ---
@@ -123,10 +129,5 @@ Za vsa vprašanja in podporo smo dosegljivi na e-poštnem naslovu: **esport@gmai
 - Elisabeth Sambolec
 
 *Zahvaljujemo se vsem, ki ste kakorkoli pripomogli pri izdelavi spletne trgovine s športno opremo.*
-
-
-
-### Status projekta
-Projekt je v izdelavi.
 
 
