@@ -117,6 +117,26 @@ V drugem razvojnem ciklu je bil poudarek na uporabniških straneh (registracija,
 - Izdelava košarice ter dodajanje ocen in mnenja izdelkom.
 - Nadaljnje testiranje in dopolnjevanje dokumentacije.
 
+
+### 2. razvojni cikel – Razvoj back-enda (Beno Zupanc)
+
+V drugem razvojnem ciklu je bil vzpostavljen celoten zaledni del (back-end) spletne trgovine s programskim vmesnikom REST API, podatkovno bazo in dokumentacijo za povezavo s front-endom.
+
+#### Opravljene naloge
+- **Uporabniki in varnost:** Implementacija registracije, prijave, odjave, urejanja uporabniškega profila, spremembe gesla ter ponastavitve pozabljenega gesla z enkratnimi povezavami (veljavnost 1 ura). Vzpostavljena je sejna avtentikacija (piškotki) in zaščita CSRF.
+- **Katalog izdelkov:** Izdelava javnih končnih točk za kategorije in izdelke s podporo za filtriranje po kategorijah, iskanje po besedilu in razvrščanje (po imenu, ceni ali datumu).
+- **Nakupovalna košarica in naročila:** Implementacija trajne košarice za prijavljene uporabnike (dodajanje, urejanje količin, brisanje) ter atomičnega zaključevanja nakupa s preverjanjem in odštevanjem zaloge, shranjevanjem posnetkov naročil (*snapshots*), pregledom preteklih naročil in preklicem naročila z vračilom zaloge.
+- **Večjezičnost:** Podpora za jezike **EN**, **ES** in **SL** prek piškotkov in glave `Accept-Language` ter možnost prevodov kategorij in izdelkov v skrbniškem vmesniku (Django Admin).
+- **Testiranje in dokumentacija:** Napisanih in uspešno opravljenih 42 avtomatiziranih testov, generirana pogodba OpenAPI (`openapi.yaml`), pripravljeni vizualni izvozi sheme podatkovne baze (DBML/SQL) ter spisana slovenska navodila za razvoj front-enda (`NAVODILA_ZA_FRONTEND.md`).
+
+#### Ključne tehnologije in orodja
+- **Zaledni sistem:** Python, Django, Django REST Framework, `drf-spectacular` (OpenAPI / Swagger).
+- **Podatkovna baza:** SQLite (lokalni razvoj), sheme izvožene v DBML in SQL.
+
+#### Načrt za 3. razvojni cikel
+- Podpora ekipi pri povezovanju uporabniškega vmesnika (front-enda) z zalednim API-jem.
+- Odpravljanje morebitnih napak ob integraciji, dopolnjevanje testov in končna ureditev projektne dokumentacije.
+
 ---
 
 ## Podpora in avtorji
