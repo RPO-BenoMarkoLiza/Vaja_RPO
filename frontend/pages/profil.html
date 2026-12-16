@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Moj profil</title>
+
+    <link rel="stylesheet" href="../css/liza-uporabnik.css">
+    <script src="../js/liza-uporabnik.js" defer></script>
+</head>
+
+<body class="liza-uporabnik-stran">
+
+    <form class="liza-uporabnik-obrazec liza-profil-obrazec">
+
+        <div class="liza-uporabnik-vsebina liza-profil-vsebina">
+
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtxunzUX1INX9qObPp4YLfpbV8VS67oBbhxXhOahIiLAaMRfL7B1BrFGg&s=10"
+                class="liza-profil-slika"
+                alt="Profilna slika uporabnika">
+
+            <h2 class="liza-uporabnik-naslov">Moj profil</h2>
+
+            <p class="liza-uporabnik-besedilo">
+                Tukaj lahko urejate svoje osebne in kontaktne podatke.
+            </p>
+
+            <hr class="liza-uporabnik-locilo">
+
+            <h3 class="liza-profil-podnaslov">Osebni podatki</h3>
+
+            <div class="liza-profil-polje">
+                <label for="ime" class="liza-uporabnik-oznaka">Ime</label>
+                <input type="text" id="ime" name="ime"
+                    class="liza-uporabnik-vnos" placeholder="Ana" required>
+            </div>
+
+            <div class="liza-profil-polje">
+                <label for="priimek" class="liza-uporabnik-oznaka">Priimek</label>
+                <input type="text" id="priimek" name="priimek"
+                    class="liza-uporabnik-vnos" placeholder="Novak" required>
+            </div>
+
+            <div class="liza-profil-polje">
+                <label for="email" class="liza-uporabnik-oznaka">E-pošta</label>
+                <input type="email" id="email" name="email"
+                    class="liza-uporabnik-vnos" placeholder="ana.novak@gmail.com" required>
+            </div>
+
+            <hr class="liza-uporabnik-locilo">
+
+            <h3 class="liza-profil-podnaslov">Podatki za dostavo</h3>
+
+            <div class="liza-profil-polje">
+                <label for="naslov" class="liza-uporabnik-oznaka">Naslov</label>
+                <input type="text" id="naslov" name="naslov"
+                    class="liza-uporabnik-vnos" placeholder="Ljubljanska ulica 15" required>
+            </div>
+
+            <div class="liza-profil-polje">
+                <label for="postna_stevilka" class="liza-uporabnik-oznaka">Poštna številka</label>
+                <input type="text" id="postna_stevilka" name="postna_stevilka"
+                    class="liza-uporabnik-vnos"
+                    pattern="[0-9]{4}" maxlength="4" minlength="4"
+                    inputmode="numeric" placeholder="1000" required>
+            </div>
+
+            <div class="liza-profil-polje">
+                <label for="posta" class="liza-uporabnik-oznaka">Pošta</label>
+                <input type="text" id="posta" name="posta"
+                    class="liza-uporabnik-vnos" placeholder="Ljubljana" required>
+            </div>
+
+            <div class="liza-profil-polje">
+                <label for="telefon" class="liza-uporabnik-oznaka">Telefon</label>
+                <input type="tel" id="telefon" name="telefon"
+                    class="liza-uporabnik-vnos" placeholder="040123456" required>
+            </div>
+
+            <div class="liza-profil-gumbi">
+                <button type="submit" class="liza-uporabnik-gumb">
+                    Shrani spremembe
+                </button>
+
+                <button type="reset"
+                    class="liza-uporabnik-gumb liza-profil-preklici">
+                    Prekliči
+                </button>
+            </div>
+
+        </div>
+    </form>
+
+</body>
+</html>

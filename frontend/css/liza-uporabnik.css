@@ -1,0 +1,209 @@
+/* LIZA - UPORABNISKI RACUN
+Prijava, registracija, pozabljeno geslo in profil uporabnika
+*/
+
+/* Splošna nastavitev */
+* {
+    box-sizing: border-box;
+}
+
+/* Ozadje in postavitev strani za vse*/
+.liza-uporabnik-stran {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: #e3e6ea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* Obrazec */
+.liza-uporabnik-obrazec {
+    width: 100%;
+    max-width: 450px;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Vsebina obrazca */
+.liza-uporabnik-vsebina {
+    padding: 25px;
+    background-color: white;
+}
+
+/* Naslov */
+.liza-uporabnik-naslov {
+    text-align: center;
+    color: #476fde;
+}
+
+/* Besedilo */
+.liza-uporabnik-besedilo {
+    color: #555;
+}
+
+/* Oznake vnosnih polj */
+.liza-uporabnik-oznaka {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Vnosna polja */
+.liza-uporabnik-vnos {
+    width: 100%;
+    padding: 15px;
+    margin: 5px 0 22px 0;
+    display: inline-block;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #f1f5f9;
+    font-size: 15px;
+}
+
+/* Aktivno vnosno polje */
+.liza-uporabnik-vnos:focus {
+    background-color: #fff;
+    border: 1px solid #476fde;
+    outline: none;
+}
+
+/* Ločilna črta */
+.liza-uporabnik-locilo {
+    border: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+/* Gumb */
+.liza-uporabnik-gumb {
+    background-color: #476fde;
+    color: white;
+    padding: 16px 20px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    opacity: 0.9;
+    font-size: 16px;
+}
+
+/* Efekt ob premiku miške */
+.liza-uporabnik-gumb:hover {
+    opacity: 1;
+    background-color: #476fde;
+}
+
+/* Povezave */
+.liza-uporabnik-povezava {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.liza-uporabnik-povezava:hover {
+    text-decoration: underline;
+}
+
+/* Spodnji del obrazca */
+.liza-uporabnik-spodaj {
+    background-color: #f1f5f9;
+    text-align: center;
+    padding: 15px;
+}
+
+.liza-uporabnik-spodaj p {
+    margin: 5px;
+    color: #555;
+}
+
+/* Pozabljeno geslo */
+.liza-uporabnik-pozabljeno {
+    text-align: right;
+    margin-top: -3px;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+/* Prilagoditev za manjše zaslone */
+@media (max-width: 480px) {
+    .liza-uporabnik-stran {
+        padding: 15px 10px;
+    }
+
+    .liza-uporabnik-vsebina {
+        padding: 20px;
+    }
+}
+
+
+
+
+
+
+/* PROFIL UPORABNIKA */
+
+.liza-profil-obrazec {
+    max-width: 650px;
+}
+
+/* Vsebina profila */
+.liza-profil-vsebina {
+    padding: 30px;
+}
+
+/* Profilna slika */
+.liza-profil-slika {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 20px;
+    border: 3px solid #e3e6ea;
+}
+
+/* Podnaslovi razdelkov */
+.liza-profil-podnaslov {
+    color: #476fde;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Razmiki med polji */
+.liza-profil-polje {
+    margin-bottom: 18px;
+}
+
+/* Gumba profila */
+.liza-profil-gumbi {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.liza-profil-gumbi .liza-uporabnik-gumb {
+    margin: 0;
+}
+
+/* Gumb prekliči */
+.liza-profil-preklici {
+    background-color: #64748b;
+}
+
+.liza-profil-preklici:hover {
+    background-color: #475569;
+}
+
+/* Prilagoditev za telefone */
+@media (max-width: 480px) {
+    .liza-profil-vsebina {
+        padding: 20px;
+    }
+
+    .liza-profil-gumbi {
+        flex-direction: column;
+    }
+}

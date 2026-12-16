@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Športna trgovina</title>
+
+    <link rel="stylesheet" href="css/marko-trgovina.css">
+</head>
+
+<body class="marko-trgovina-stran">
+
+    <!-- Glava spletne trgovine -->
+    <header class="marko-glava">
+        <h1>Športna trgovina</h1>
+        <p>Športna oprema za vsakogar</p>
+    </header>
+
+    <!-- Navigacijski meni -->
+    <nav class="marko-menu" aria-label="Glavni meni">
+
+        <div class="marko-menu-ponudba">
+            <a href="index.html">Domov</a>
+            <a href="#izdelki">Izdelki</a>
+        </div>
+
+        <div class="marko-menu-uporabnik">
+            <a href="pages/prijava.html">Prijava</a>
+            <a href="pages/registracija.html">Registracija</a>
+            <a href="pages/profil.html">Moj profil</a>
+            <a href="pages/kosarica.html">Košarica</a>
+        </div>
+
+    </nav>
+
+    <!-- Glavna vsebina -->
+    <main class="marko-vsebina">
+
+        <section class="marko-uvod">
+            <h2>Dobrodošli v naši športni trgovini</h2>
+
+            <p>
+                Na enem mestu poiščite športno opremo za trening,
+                rekreacijo in aktivno preživljanje prostega časa.
+            </p>
+
+            <a href="#izdelki" class="marko-gumb">
+                Oglej si ponudbo
+            </a>
+        </section>
+
+        <!-- Prostor za prikaz izdelkov -->
+        <section id="izdelki" class="marko-ponudba">
+            <h2>Naša ponudba</h2>
+
+            <div id="seznam-izdelkov" class="marko-izdelki">
+
+                <!-- Prvi izdelek -->
+                <article class="marko-izdelek">
+                    <h3>Nogometna žoga</h3>
+                    <p>Žoga za trening in rekreativno igranje nogometa.</p>
+                    <p class="marko-cena">24,99 €</p>
+                    <a href="pages/izdelek.html?id=1" class="marko-gumb">
+                    Podrobnosti
+                    </a>
+                </article>
+
+                <!-- Drugi izdelek -->
+                <article class="marko-izdelek">
+                    <h3>Tekaški copati</h3>
+                    <p>Udobni športni copati za vsakodnevni tek.</p>
+                    <p class="marko-cena">69,99 €</p>
+                    <a href="pages/izdelek.html?id=2" class="marko-gumb">
+                        Podrobnosti
+                        </a>
+                  </article>
+
+                <!-- Tretji izdelek -->
+                <article class="marko-izdelek">
+                    <h3>Fitnes uteži</h3>
+                    <p>Uteži za vadbo doma ali v fitnes centru.</p>
+                    <p class="marko-cena">34,99 €</p>
+                    <a href="pages/izdelek.html?id=3" class="marko-gumb">
+                    Podrobnosti
+                    </a>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Noga spletne trgovine -->
+    <footer class="marko-noga">
+        <p>Športna trgovina | Projekt RPO 2026</p>
+    </footer>
+
+</body>
+
+</html>
