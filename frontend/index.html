@@ -1,91 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="sl">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Športna trgovina</title>
-
-    <link rel="stylesheet" href="css/marko-trgovina.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>ESport</title>
+  <link rel="stylesheet" href="css/marko-trgovina.css">
+  <script src="js/marko-jezik.js" defer></script>
+  <script src="js/marko-dostopnost.js" defer></script>
 </head>
 
 <body class="marko-trgovina-stran">
 
-    <!-- Glava spletne trgovine -->
-    <header class="marko-glava">
-        <h1>Športna trgovina</h1>
-        <p>Športna oprema za vsakogar</p>
-    </header>
+<header class="marko-glava">
+    <h1>ESport</h1>
+    <p data-prevod="opis_trgovine">
+        Spletna trgovina s športno opremo
+    </p>
+</header>
 
     <!-- Navigacijski meni -->
-    <nav class="marko-menu" aria-label="Glavni meni">
+    <nav class="marko-menu">
 
-        <div class="marko-menu-ponudba">
-            <a href="index.html">Domov</a>
-            <a href="#izdelki">Izdelki</a>
-        </div>
+    <div class="marko-menu-ponudba">
+        <a href="index.html" data-prevod="domov">Domov</a>
+        <a href="pages/izdelki.html" data-prevod="izdelki">Izdelki</a>
+    </div>
 
-        <div class="marko-menu-uporabnik">
-            <a href="pages/prijava.html">Prijava</a>
-            <a href="pages/registracija.html">Registracija</a>
-            <a href="pages/profil.html">Moj profil</a>
-            <a href="pages/kosarica.html">Košarica</a>
-        </div>
+    <div class="marko-menu-uporabnik">
 
-    </nav>
+        <a href="pages/prijava.html" data-prevod="prijava">Prijava</a>
+
+        <a href="pages/registracija.html" data-prevod="registracija">Registracija</a>
+
+        <a href="pages/kosarica.html" data-prevod="kosarica">Košarica</a>
+
+        <label for="izbira-jezika" data-prevod="jezik">Jezik</label>
+
+        <select id="izbira-jezika" class="marko-izbira">
+            <option value="sl">Slovenščina</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+        </select>
+<label for="izbira-teme" data-prevod="tema">Tema</label>
+
+<select id="izbira-teme" class="marko-izbira">
+    <option value="obicajna" data-prevod="obicajna">
+        Običajna
+    </option>
+
+    <option value="kontrast" data-prevod="kontrast">
+        Visok kontrast
+    </option>
+
+    <option value="mono" data-prevod="mono">
+        Monokromatska
+    </option>
+</select>
+    </div>
+
+</nav>
 
     <!-- Glavna vsebina -->
     <main class="marko-vsebina">
 
-        <section class="marko-uvod">
-            <h2>Dobrodošli v naši športni trgovini</h2>
+        <!-- Kategorije izdelkov -->
+        <section class="marko-ponudba marko-ponudba-kategorije">
+           <h2 data-prevod="kategorije">Kategorije izdelkov</h2>
 
-            <p>
-                Na enem mestu poiščite športno opremo za trening,
-                rekreacijo in aktivno preživljanje prostega časa.
-            </p>
+            <div class="marko-kategorije">
 
-            <a href="#izdelki" class="marko-gumb">
-                Oglej si ponudbo
-            </a>
-        </section>
+    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=nogomet">
+        <img src="./marko-slike/nogomet.jpg" alt="Nogomet">
+       <h3 data-prevod="nogomet">Nogomet</h3>
+    </a>
 
-        <!-- Prostor za prikaz izdelkov -->
-        <section id="izdelki" class="marko-ponudba">
-            <h2>Naša ponudba</h2>
+    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=kosarka">
+        <img src="./marko-slike/kosarka.jpg" alt="Košarka">
+        <h3 data-prevod="kosarka">Košarka</h3>
+    </a>
 
-            <div id="seznam-izdelkov" class="marko-izdelki">
+    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=fitnes">
+        <img src="./marko-slike/fitnes.jpg" alt="Fitnes">
+        <h3 data-prevod="fitnes">Fitnes</h3>
+    </a>
 
-                <!-- Prvi izdelek -->
-                <article class="marko-izdelek">
-                    <h3>Nogometna žoga</h3>
-                    <p>Žoga za trening in rekreativno igranje nogometa.</p>
-                    <p class="marko-cena">24,99 €</p>
-                    <a href="pages/izdelek.html?id=1" class="marko-gumb">
-                    Podrobnosti
-                    </a>
-                </article>
+    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=tek">
+        <img src="./marko-slike/tek.jpg" alt="Tek">
+        <h3 data-prevod="tek">Tek</h3>
+    </a>
 
-                <!-- Drugi izdelek -->
-                <article class="marko-izdelek">
-                    <h3>Tekaški copati</h3>
-                    <p>Udobni športni copati za vsakodnevni tek.</p>
-                    <p class="marko-cena">69,99 €</p>
-                    <a href="pages/izdelek.html?id=2" class="marko-gumb">
-                        Podrobnosti
-                        </a>
-                  </article>
+    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=pohodnistvo">
+        <img src="./marko-slike/pohodnistvo.jpg" alt="Pohodništvo">
+       <h3 data-prevod="pohodnistvo">Pohodništvo</h3>
+    </a>
 
-                <!-- Tretji izdelek -->
-                <article class="marko-izdelek">
-                    <h3>Fitnes uteži</h3>
-                    <p>Uteži za vadbo doma ali v fitnes centru.</p>
-                    <p class="marko-cena">34,99 €</p>
-                    <a href="pages/izdelek.html?id=3" class="marko-gumb">
-                    Podrobnosti
-                    </a>
-                </article>
+    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=kolesarjenje">
+        <img src="./marko-slike/kolesarjenje.jpg" alt="Kolesarjenje">
+        <h3 data-prevod="kolesarjenje">Kolesarjenje</h3>
+    </a>
+
+</div>
 
             </div>
 
@@ -95,9 +109,8 @@
 
     <!-- Noga spletne trgovine -->
     <footer class="marko-noga">
-        <p>Športna trgovina | Projekt RPO 2026</p>
-    </footer>
+    <p>&copy; ESport 2026 (Beno,Liza,Marko)</p>
+</footer>
 
 </body>
-
 </html>

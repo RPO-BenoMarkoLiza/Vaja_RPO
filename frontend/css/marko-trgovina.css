@@ -255,3 +255,201 @@
         padding: 20px;
     }
 }
+
+/* Širina ponudbe kategorij na začetni strani */
+.marko-ponudba-kategorije {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px;
+}
+
+/* Seznam kategorij */
+.marko-kategorije {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+/* Kartica posamezne kategorije */
+.marko-kategorija {
+    background-color: #f1f5f9;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #476fde;
+    transition: transform 0.2s;
+}
+
+/* Slika kategorije */
+.marko-kategorija img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Naslov kategorije */
+.marko-kategorija h3 {
+    font-size: 16px;
+    margin: 8px 0 2px 0;
+}
+
+/* Efekt ob premiku miške */
+.marko-kategorija:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Prilagoditev kategorij za tablice */
+@media (max-width: 768px) {
+    .marko-kategorije {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Prilagoditev kategorij za telefone */
+@media (max-width: 480px) {
+    .marko-kategorije {
+        grid-template-columns: 1fr;
+ 
+    }
+}
+    /* Izbirni meni za jezik */
+.marko-izbira {
+    background-color: white;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Poravnava elementov v uporabniškem meniju */
+.marko-menu-uporabnik {
+    align-items: center;
+}
+
+/* Oznaka izbirnega menija */
+.marko-menu-uporabnik label {
+    color: white;
+    font-size: 15px;
+}
+/* Privzeta barvna tema */
+:root {
+    --barva-primarna: #476fde;
+    --barva-ozadja: #e3e6ea;
+    --barva-vsebine: #ffffff;
+    --barva-kartice: #f1f5f9;
+    --barva-besedila: #555555;
+    --barva-menija: #476fde;
+    --barva-menija-besedilo: #ffffff;
+    --barva-gumba-besedilo: #ffffff;
+    --barva-roba: #dddddd;
+}
+
+/* Visokokontrastna tema */
+html[data-tema="kontrast"] {
+    --barva-primarna: #ffff00;
+    --barva-ozadja: #000000;
+    --barva-vsebine: #151515;
+    --barva-kartice: #222222;
+    --barva-besedila: #ffffff;
+    --barva-menija: #000000;
+    --barva-menija-besedilo: #ffff00;
+    --barva-gumba-besedilo: #000000;
+    --barva-roba: #ffffff;
+}
+
+/* Monokromatska tema */
+html[data-tema="mono"] {
+    --barva-primarna: #222222;
+    --barva-ozadja: #dddddd;
+    --barva-vsebine: #ffffff;
+    --barva-kartice: #eeeeee;
+    --barva-besedila: #333333;
+    --barva-menija: #333333;
+    --barva-menija-besedilo: #ffffff;
+    --barva-gumba-besedilo: #ffffff;
+    --barva-roba: #aaaaaa;
+}
+
+/* Uporaba barvne teme */
+
+.marko-trgovina-stran {
+    background-color: var(--barva-ozadja);
+    color: var(--barva-besedila);
+}
+
+.marko-glava,
+.marko-uvod,
+.marko-ponudba,
+.marko-podrobnosti {
+    background-color: var(--barva-vsebine);
+}
+
+.marko-glava {
+    border-bottom-color: var(--barva-primarna);
+}
+
+.marko-glava h1,
+.marko-uvod h2,
+.marko-ponudba h2,
+.marko-izdelek h3,
+.marko-podrobnosti h2,
+.marko-podrobnosti h3,
+.marko-cena,
+.marko-nazaj {
+    color: var(--barva-primarna);
+}
+
+.marko-menu {
+    background-color: var(--barva-menija);
+    border-bottom: 1px solid var(--barva-roba);
+}
+
+.marko-menu a,
+.marko-menu-uporabnik label {
+    color: var(--barva-menija-besedilo);
+}
+
+.marko-kategorija,
+.marko-izdelek {
+    background-color: var(--barva-kartice);
+    color: var(--barva-primarna);
+    border-color: var(--barva-roba);
+}
+
+.marko-gumb {
+    background-color: var(--barva-primarna);
+    color: var(--barva-gumba-besedilo);
+}
+
+.marko-noga {
+    background-color: var(--barva-kartice);
+    border-color: var(--barva-roba);
+}
+
+.marko-izbira {
+    background-color: var(--barva-vsebine);
+    color: var(--barva-besedila);
+    border-color: var(--barva-roba);
+}
+
+/* Vidna označitev pri navigaciji s tipkovnico */
+.marko-trgovina-stran a:focus-visible,
+.marko-trgovina-stran button:focus-visible,
+.marko-trgovina-stran select:focus-visible,
+.marko-trgovina-stran input:focus-visible {
+    outline: 3px solid var(--barva-primarna);
+    outline-offset: 3px;
+}
+
+.marko-menu a:focus-visible,
+.marko-menu select:focus-visible {
+    outline-color: var(--barva-menija-besedilo);
+}
+
