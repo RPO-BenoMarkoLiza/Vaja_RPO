@@ -357,13 +357,12 @@ html[data-tema="kontrast"] {
     --barva-ozadja: #000000;
     --barva-vsebine: #151515;
     --barva-kartice: #222222;
-    --barva-besedila: #ffffff;
+    --barva-besedila: #ffff00;
     --barva-menija: #000000;
     --barva-menija-besedilo: #ffff00;
     --barva-gumba-besedilo: #000000;
-    --barva-roba: #ffffff;
+    --barva-roba: #ffff00;
 }
-
 /* Monokromatska tema */
 html[data-tema="mono"] {
     --barva-primarna: #222222;
@@ -451,5 +450,9 @@ html[data-tema="mono"] {
 .marko-menu a:focus-visible,
 .marko-menu select:focus-visible {
     outline-color: var(--barva-menija-besedilo);
+}
+/* Poudarjen okvir pri visokem kontrastu */
+html[data-tema="kontrast"] .marko-ponudba {
+    border: 1px solid var(--barva-roba);
 }
 
