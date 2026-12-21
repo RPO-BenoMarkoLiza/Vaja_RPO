@@ -1,79 +1,91 @@
-
 <!DOCTYPE html>
 <html lang="sl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Podrobnosti izdelka</title>
+    <title>Podrobnosti izdelka | ESport</title>
 
     <link rel="stylesheet" href="../css/marko-trgovina.css">
+    <script src="../js/esport-api.js" defer></script>
+    <script src="../js/marko-jezik.js" defer></script>
+    <script src="../js/marko-dostopnost.js" defer></script>
     <script src="../js/marko-izdelek.js" defer></script>
 </head>
 
 <body class="marko-trgovina-stran">
 
-    <!-- Glava spletne trgovine -->
-    <header class="marko-glava">
-        <h1>Športna trgovina</h1>
-        <p>Športna oprema za vsakogar</p>
-    </header>
+<header class="marko-glava">
+    <h1>ESport</h1>
+    <p data-prevod="opis_trgovine">Spletna trgovina s športno opremo</p>
+</header>
 
-    <!-- Navigacijski meni -->
-    <nav class="marko-menu" aria-label="Glavni meni">
+<nav class="marko-menu" aria-label="Glavni meni">
 
-        <div class="marko-menu-ponudba">
-            <a href="../index.html">Domov</a>
-            <a href="../index.html#izdelki">Izdelki</a>
+    <div class="marko-menu-ponudba">
+        <a href="../index.html" data-prevod="domov">Domov</a>
+        <a href="izdelki.html" data-prevod="izdelki">Izdelki</a>
+    </div>
+
+    <div class="marko-menu-uporabnik">
+        <a href="prijava.html" data-prevod="prijava" data-seja="prijava">Prijava</a>
+        <a href="registracija.html" data-prevod="registracija" data-seja="registracija">Registracija</a>
+        <a href="kosarica.html" data-prevod="kosarica">Košarica</a>
+
+        <label for="izbira-jezika" data-prevod="jezik">Jezik</label>
+        <select id="izbira-jezika" class="marko-izbira">
+            <option value="sl">Slovenščina</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+        </select>
+
+        <label for="izbira-teme" data-prevod="tema">Tema</label>
+        <select id="izbira-teme" class="marko-izbira">
+            <option value="obicajna" data-prevod="obicajna">Običajna</option>
+            <option value="kontrast" data-prevod="kontrast">Visok kontrast</option>
+            <option value="mono" data-prevod="mono">Monokromatska</option>
+        </select>
+    </div>
+
+</nav>
+
+<main class="marko-vsebina">
+
+    <section class="marko-podrobnosti esport-podrobnosti">
+
+        <a href="izdelki.html" class="marko-nazaj" data-prevod="nazaj">&larr; Nazaj na izdelke</a>
+
+        <div class="esport-podrobnosti-mreza">
+            <img id="izdelek-slika" class="esport-podrobnosti-slika" src="" alt="" hidden>
+
+            <div>
+                <h2 id="izdelek-ime">Podrobnosti izdelka</h2>
+                <p id="izdelek-ocena" class="esport-ocena"></p>
+                <p id="izdelek-opis"></p>
+
+                <hr>
+
+                <h3 data-prevod="informacije">Informacije o izdelku</h3>
+
+                <p><strong data-prevod="kategorija">Kategorija</strong>: <span id="izdelek-kategorija"></span></p>
+                <p><strong data-prevod="zaloga">Zaloga</strong>: <span id="izdelek-zaloga"></span></p>
+
+                <p id="izdelek-cena" class="marko-cena"></p>
+            </div>
         </div>
 
-        <div class="marko-menu-uporabnik">
-            <a href="prijava.html">Prijava</a>
-            <a href="registracija.html">Registracija</a>
-            <a href="profil.html">Moj profil</a>
-            <a href="kosarica.html">Košarica</a>
-        </div>
+        <hr>
 
-    </nav>
+        <h3 data-prevod="ocene">Ocene in mnenja</h3>
+        <ul id="izdelek-mnenja" class="esport-mnenja"></ul>
 
-    <!-- Podrobnosti izbranega izdelka -->
-    <main class="marko-vsebina">
+    </section>
 
-        <section class="marko-podrobnosti">
+</main>
 
-            <a href="../index.html#izdelki" class="marko-nazaj">
-                &larr; Nazaj na ponudbo
-            </a>
-
-            <h2 id="izdelek-ime">Podrobnosti izdelka</h2>
-
-            <p id="izdelek-opis"></p>
-
-            <hr>
-
-            <h3>Informacije o izdelku</h3>
-
-            <p>
-                <strong>Kategorija:</strong>
-                <span id="izdelek-kategorija"></span>
-            </p>
-
-            <p>
-                <strong>Namen uporabe:</strong>
-                <span id="izdelek-uporaba"></span>
-            </p>
-
-            <p id="izdelek-cena" class="marko-cena"></p>
-
-        </section>
-
-    </main>
-
-    <!-- Noga spletne trgovine -->
-    <footer class="marko-noga">
-        <p>Športna trgovina | Projekt RPO 2026</p>
-    </footer>
+<footer class="marko-noga">
+    <p>&copy; ESport 2026 (Beno,Liza,Marko)</p>
+</footer>
 
 </body>
-
 </html>

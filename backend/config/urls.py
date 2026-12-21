@@ -14,8 +14,10 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf import settings
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
+from django.views.static import serve
 
 from drf_spectacular.views import (
     SpectacularAPIView,
@@ -36,4 +38,17 @@ urlpatterns = [
     path("api/auth/", include("apps.accounts.urls")),
     path("api/cart/", include("apps.cart.urls")),
     path("api/orders/", include("apps.orders.urls")),
+    path("api/stores/", include("apps.stores.urls")),
 ]
+
+
+def serve_frontend(request, path=""):
+    # Directory URLs (/, /pages/) fall back to their index.html.
+    if path == "" or path.endswith("/"):
+        path += "index.html"
+    return serve(request, path, document_root=settings.FRONTEND_DIR)
+
+
+if settings.SERVE_FRONTEND:
+    # Development only: the static HTML/CSS/JS frontend on the same origin as the API.
+    urlpatterns += [re_path(r"^(?P<path>(?!api/|admin/).*)$", serve_frontend, name="frontend")]

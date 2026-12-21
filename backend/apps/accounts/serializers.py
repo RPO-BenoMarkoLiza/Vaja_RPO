@@ -16,8 +16,14 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ('id', 'username', 'email', 'first_name', 'last_name')
+        fields = ('id', 'username', 'email', 'first_name', 'last_name',
+                  'phone', 'address', 'postal_code', 'city')
         read_only_fields = ('id', 'username')
+
+    def validate_postal_code(self, value):
+        if value and not (value.isdigit() and len(value) == 4):
+            raise serializers.ValidationError(_('Postal code must have exactly four digits.'))
+        return value
 
     def update(self, instance, validated_data):
         try:
@@ -48,8 +54,14 @@ class RegisterSerializer(UserSerializer):
     class Meta(UserSerializer.Meta):
         fields = UserSerializer.Meta.fields + ('password',)
         read_only_fields = ('id',)
+        # The frontend registers with email only; the email then becomes the username.
+        extra_kwargs = {'username': {'required': False}}
 
     def validate(self, attrs):
+        if not attrs.get('username'):
+            attrs['username'] = attrs['email']
+            if User.objects.filter(username__iexact=attrs['username']).exists():
+                raise serializers.ValidationError({'email': _('This email address is already in use.')})
         try:
             password_validation.validate_password(attrs['password'], User(**attrs))
         except DjangoValidationError as exc:
@@ -65,11 +77,20 @@ class RegisterSerializer(UserSerializer):
 
 
 class LoginSerializer(serializers.Serializer):
-    username = serializers.CharField()
+    username = serializers.CharField(required=False, help_text='Username or email address.')
+    email = serializers.EmailField(required=False, help_text='Alternative to username.')
     password = serializers.CharField(write_only=True, trim_whitespace=False)
 
     def validate(self, attrs):
-        user = authenticate(request=self.context['request'], **attrs)
+        identifier = attrs.get('username') or attrs.get('email')
+        if not identifier:
+            raise serializers.ValidationError(_('Enter a username or email address.'))
+        request = self.context['request']
+        user = authenticate(request=request, username=identifier, password=attrs['password'])
+        if user is None and '@' in identifier:
+            match = User.objects.filter(email__iexact=identifier).first()
+            if match is not None:
+                user = authenticate(request=request, username=match.username, password=attrs['password'])
         if user is None:
             raise serializers.ValidationError(_('Invalid username or password.'))
         attrs['user'] = user

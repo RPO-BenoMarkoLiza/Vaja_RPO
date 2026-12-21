@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'apps.catalog.apps.CatalogConfig',
     'apps.cart',
     'apps.orders',
+    'apps.stores.apps.StoresConfig',
 ]
 
 MIDDLEWARE = [
@@ -164,7 +165,13 @@ SPECTACULAR_SETTINGS = {
 
 AUTH_USER_MODEL = "accounts.User"
 
-# Serve the frontend on the same origin (or use its development proxy).
+# The frontend folder is served by Django on the same origin as the API, so session
+# cookies and CSRF work without CORS: open http://localhost:8000/ after runserver.
+FRONTEND_DIR = Path(os.environ.get('FRONTEND_DIR', BASE_DIR.parent / 'frontend'))
+SERVE_FRONTEND = os.environ.get('SERVE_FRONTEND', str(DEBUG)).lower() == 'true'
+
 FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:8000')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'webstore@localhost')
 PASSWORD_RESET_TIMEOUT = 3600
+# Frontend page that reads ?uid=...&token=... and asks for the new password.
+PASSWORD_RESET_PATH = os.environ.get('PASSWORD_RESET_PATH', '/pages/pozabljeno-geslo.html')

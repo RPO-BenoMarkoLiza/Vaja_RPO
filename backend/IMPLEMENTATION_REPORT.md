@@ -255,3 +255,32 @@ skladnja JavaScripta z `node --check`, obstoječa nastavitev za razvojno streže
 statičnih datotek in uspešen odziv `/api/products/` z zahtevanimi polji.
 `git diff --check` je uspešen. Primer ni bil preizkušen v brskalniku na računalnikih
 Marka in Lize; prvotna priprava njunega okolja je opisana kot korak skupaj z Benom.
+
+
+## 2026-12-21 — Cycle 3: remaining backend issues and frontend connection
+
+Branch `backend` was fast-forwarded to `main` (PR #65) before this work.
+
+| Issue | Change |
+| --- | --- |
+| #41 Seznam poslovalnic – BACKEND | New `stores` app: `Store` model, admin, public `GET /api/stores/` (optional `city`) and `/api/stores/{id}/`. |
+| #44 Ocena in mnenje – BACKEND | `Review` model (rating 1–5, comment, one per user and product, DB constraints); public `GET` and authenticated, CSRF-protected `POST /api/products/{id}/reviews/`; products expose `rating_average` and `review_count`; authors shown by first name only. |
+| #46 Slike produktov – BACKEND | Product and category `image` accept a URL or a path served with the frontend (e.g. `/marko-slike/tek.jpg`). |
+| #19 Menu, #21/#24 Opisi – BACKEND | Categories expose `slug` and `image` for the menu and category tiles; products can be filtered with `category_slug`; translated descriptions already present. |
+| #29 Prijava, #31 Registracija/profil – BACKEND | Login accepts an email address; registration works with email + password only (username defaults to the email); profile has `phone`, `address`, `postal_code` (4 digits) and `city` for Liza's profile form. |
+| #33 Pozabljeno geslo – BACKEND | Reset link now opens the existing frontend page `pages/pozabljeno-geslo.html?uid=…&token=…` (`PASSWORD_RESET_PATH`). |
+| #27, #35, #37 Košarica, naročila, jezik – BACKEND | Already complete in cycle 2; verified again by the test suite. |
+| Integration | Django serves `frontend/` at `/` in development (same origin, no CORS). Shared `frontend/js/esport-api.js`; new `pages/izdelki.html`; product detail, registration, login, forgotten password, profile and language selection now use the API. |
+| Demo data | `python manage.py seed_demo [--users]`: 6 categories, 18 products (SL/EN/ES), 3 stores, demo customer and reviews. |
+
+Deferred to cycle 4 (frontend, see board): cart page (#28), order history page (#36),
+review form (#45), store list page (#42), individual product photos (#47).
+
+### Verification
+
+- `python manage.py test`: **54 tests passed** (42 from cycle 2 + 12 new); OpenAPI now has **21 routes** (was 18).
+- `python manage.py check` and `makemigrations --check`: no issues.
+- `spectacular --validate --fail-on-warn`: OpenAPI regenerated without warnings.
+- Manual browser check on <http://localhost:8000/>: category list → product list and
+  search → product detail with reviews; email login, profile load/save, logout;
+  SL/EN switching re-fetches translated product names.

@@ -203,6 +203,21 @@ V drugem razvojnem ciklu je bil vzpostavljen celoten zaledni del (back-end) sple
 - Podpora ekipi pri povezovanju uporabniškega vmesnika (front-enda) z zalednim API-jem.
 - Odpravljanje morebitnih napak ob integraciji, dopolnjevanje testov in končna ureditev projektne dokumentacije.
 
+### 3. razvojni cikel – Back-end in povezava s front-endom (Beno Zupanc)
+
+V tretjem razvojnem ciklu so bile zaključene vse odprte naloge zalednega dela in vzpostavljena povezava med front-endom in back-endom.
+
+#### Opravljene naloge
+- **Povezava front-end ↔ back-end:** Django v razvojnem načinu streže mapo `frontend/` na istem naslovu kot API (<http://localhost:8000/>), zato sejni piškotki in zaščita CSRF delujejo brez dodatnih nastavitev. Skupna datoteka `frontend/js/esport-api.js` vsebuje klic API-ja, CSRF in prikaz prijavljenega uporabnika.
+- **Izdelki:** nova stran `pages/izdelki.html` (kategorije, iskanje), podrobnosti izdelka s slikami in ocenami iz baze; ob zamenjavi jezika se naložijo prevedena imena.
+- **Uporabniki:** registracija in prijava z e-poštnim naslovom, pozabljeno geslo (povezava odpre obstoječo stran za novo geslo), profil s podatki za dostavo (naslov, poštna številka, pošta, telefon).
+- **Nove končne točke:** seznam poslovalnic (`/api/stores/`), ocene in mnenja (`/api/products/{id}/reviews/`), filtriranje po kategoriji (`category_slug`), slike kategorij.
+- **Testni podatki:** ukaz `python manage.py seed_demo --users` (6 kategorij, 18 izdelkov v treh jezikih, 3 poslovalnice, demo uporabnik in ocene).
+- **Testiranje:** 54 avtomatiziranih testov (12 novih), posodobljena pogodba OpenAPI (21 poti).
+
+#### Prenos v 4. razvojni cikel
+Zaradi bolezni Lize se front-end košarice (#28), pregled starih naročil (#36) in obrazec za oceno (#45) prenesejo v 4. cikel; back-end za vse tri je že pripravljen.
+
 ---
 
 ## Podpora in avtorji

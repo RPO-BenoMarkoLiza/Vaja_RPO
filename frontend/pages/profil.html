@@ -7,12 +7,13 @@
     <title>Moj profil</title>
 
     <link rel="stylesheet" href="../css/liza-uporabnik.css">
+    <script src="../js/esport-api.js" defer></script>
     <script src="../js/liza-uporabnik.js" defer></script>
 </head>
 
 <body class="liza-uporabnik-stran">
 
-    <form class="liza-uporabnik-obrazec liza-profil-obrazec">
+    <form id="profil-form" class="liza-uporabnik-obrazec liza-profil-obrazec">
 
         <div class="liza-uporabnik-vsebina liza-profil-vsebina">
 
@@ -79,6 +80,8 @@
                     class="liza-uporabnik-vnos" placeholder="040123456" required>
             </div>
 
+            <p id="profil-sporocilo" role="alert" aria-live="polite"></p>
+
             <div class="liza-profil-gumbi">
                 <button type="submit" class="liza-uporabnik-gumb">
                     Shrani spremembe
@@ -90,6 +93,12 @@
                 </button>
             </div>
 
+        </div>
+
+        <div class="liza-uporabnik-spodaj">
+            <p>
+                <a href="../index.html" class="liza-uporabnik-povezava">Nazaj v trgovino</a>
+            </p>
         </div>
     </form>
 

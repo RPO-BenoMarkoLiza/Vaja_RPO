@@ -456,3 +456,82 @@ html[data-tema="kontrast"] .marko-ponudba {
     border: 1px solid var(--barva-roba);
 }
 
+
+/* ESPORT - SEZNAM IN PODROBNOSTI IZDELKOV IZ BACKENDA */
+.esport-orodja {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.esport-filtri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.esport-filter {
+    border: 1px solid var(--barva-primarna);
+    background: var(--barva-vsebine);
+    color: var(--barva-primarna);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.esport-filter[aria-pressed="true"] {
+    background: var(--barva-primarna);
+    color: var(--barva-gumba-besedilo);
+}
+
+.esport-iskanje {
+    min-width: 220px;
+}
+
+.esport-stanje {
+    text-align: center;
+}
+
+.esport-izdelek-slika {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.esport-ocena {
+    color: #e0a100;
+    min-height: 1em;
+}
+
+.esport-podrobnosti-mreza {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.esport-podrobnosti-slika {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.esport-mnenja {
+    list-style: none;
+    padding: 0;
+}
+
+.esport-mnenja li {
+    border-bottom: 1px solid var(--barva-roba);
+    padding: 8px 0;
+}
+
+@media (max-width: 700px) {
+    .esport-podrobnosti-mreza {
+        grid-template-columns: 1fr;
+    }
+}

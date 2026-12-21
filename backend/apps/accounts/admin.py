@@ -3,4 +3,9 @@ from django.contrib.auth.admin import UserAdmin
 
 from .models import User
 
-admin.site.register(User, UserAdmin)
+
+@admin.register(User)
+class StoreUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        ('Delivery', {'fields': ('phone', 'address', 'postal_code', 'city')}),
+    )

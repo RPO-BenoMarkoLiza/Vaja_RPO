@@ -10,6 +10,29 @@ const izbiraJezika = document.getElementById("izbira-jezika");
 // Podprti jeziki
 const jeziki = ["sl", "en", "es"];
 
+// Nazadnje naloženi prevodi (uporabijo jih tudi strani, ki vsebino dodajo kasneje)
+let trenutniPrevodi = {};
+
+// Prevod vseh elementov z oznako data-prevod znotraj podanega dela strani
+function prevediElemente(koren) {
+    koren.querySelectorAll("[data-prevod]").forEach(element => {
+        const kljuc = element.dataset.prevod;
+
+        if (trenutniPrevodi[kljuc] !== undefined) {
+            element.textContent = trenutniPrevodi[kljuc];
+        }
+    });
+
+    // Prevod besedila v vnosnih poljih (placeholder)
+    koren.querySelectorAll("[data-prevod-placeholder]").forEach(element => {
+        const kljuc = element.dataset.prevodPlaceholder;
+
+        if (trenutniPrevodi[kljuc] !== undefined) {
+            element.placeholder = trenutniPrevodi[kljuc];
+        }
+    });
+}
+
 // Funkcija za zamenjavo jezika
 async function zamenjajJezik(jezik) {
 
@@ -28,14 +51,8 @@ async function zamenjajJezik(jezik) {
 
         const prevodi = await odgovor.json();
 
-        // Prevod posameznih elementov
-        document.querySelectorAll("[data-prevod]").forEach(element => {
-            const kljuc = element.dataset.prevod;
-
-            if (prevodi[kljuc] !== undefined) {
-                element.textContent = prevodi[kljuc];
-            }
-        });
+        trenutniPrevodi = prevodi;
+        prevediElemente(document);
 
         // Nastavitev jezika dokumenta
         document.documentElement.lang = jezik;
@@ -47,6 +64,11 @@ async function zamenjajJezik(jezik) {
             izbiraJezika.value = jezik;
         }
 
+        // Jezik sporočimo še backendu, da vrača prevedena imena in opise izdelkov
+        if (typeof apiZahteva === "function" && preberiPiskotek("django_language") !== jezik) {
+            await apiZahteva("/auth/language/", { metoda: "POST", podatki: { language: jezik } });
+        }
+
     } catch (napaka) {
         console.error(napaka);
     }
@@ -54,12 +76,16 @@ async function zamenjajJezik(jezik) {
 
 // Zamenjava jezika ob izbiri
 if (izbiraJezika) {
-    izbiraJezika.addEventListener("change", function () {
-        zamenjajJezik(this.value);
+    izbiraJezika.addEventListener("change", async function () {
+        await zamenjajJezik(this.value);
+
+        // Strani z izdelki ob tem dogodku ponovno naložijo prevedene podatke
+        document.dispatchEvent(new CustomEvent("esport-jezik", { detail: this.value }));
     });
 }
 
 // Nalaganje predhodno izbranega jezika
 const shranjenJezik = localStorage.getItem("esport-jezik") || "sl";
 
-zamenjajJezik(shranjenJezik);
+// Obljuba, na katero počakajo strani z izdelki (da backend že pozna izbrani jezik)
+const jezikNalozen = zamenjajJezik(shranjenJezik);
