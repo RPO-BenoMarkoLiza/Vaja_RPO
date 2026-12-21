@@ -4,6 +4,7 @@ from .views import (
     CategoryListView,
     ProductListView,
     ProductDetailView,
+    ProductReviewListView,
 )
 
 app_name = "catalog"
@@ -23,5 +24,10 @@ urlpatterns = [
         "products/<int:pk>/",
         ProductDetailView.as_view(),
         name="product-detail",
+    ),
+    path(
+        "products/<int:pk>/reviews/",
+        ProductReviewListView.as_view(),
+        name="product-reviews",
     ),
 ]

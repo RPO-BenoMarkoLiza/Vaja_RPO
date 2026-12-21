@@ -1,0 +1,128 @@
+"""Fill an empty development database with ESport demo data.
+
+    python manage.py seed_demo            # categories, products, stores
+    python manage.py seed_demo --users    # + demo customer and sample reviews
+
+Safe to run repeatedly: rows are matched by slug/name and updated in place.
+"""
+from decimal import Decimal
+
+from django.core.management.base import BaseCommand
+from django.db import transaction
+
+from apps.accounts.models import User
+from apps.catalog.models import Category, Product, Review
+from apps.stores.models import Store
+
+# slug: (sl, en, es)
+CATEGORIES = {
+    'nogomet': ('Nogomet', 'Football', 'Fútbol'),
+    'kosarka': ('Košarka', 'Basketball', 'Baloncesto'),
+    'fitnes': ('Fitnes', 'Fitness', 'Fitness'),
+    'tek': ('Tek', 'Running', 'Running'),
+    'pohodnistvo': ('Pohodništvo', 'Hiking', 'Senderismo'),
+    'kolesarjenje': ('Kolesarjenje', 'Cycling', 'Ciclismo'),
+}
+
+# (category, sl name, en name, es name, sl description, en description, price, stock)
+PRODUCTS = [
+    ('nogomet', 'Nogometna žoga Pro', 'Pro football', 'Balón de fútbol Pro',
+     'Žoga velikosti 5 za trening in tekme na travnatih igriščih.',
+     'Size 5 ball for training and matches on grass pitches.', '24.99', 40),
+    ('nogomet', 'Nogometni čevlji Strike', 'Strike football boots', 'Botas de fútbol Strike',
+     'Lahki čevlji s čepi za naravno travo.', 'Lightweight boots with studs for natural grass.', '89.99', 15),
+    ('nogomet', 'Vratarske rokavice Grip', 'Grip goalkeeper gloves', 'Guantes de portero Grip',
+     'Rokavice z lateks dlanjo za zanesljiv oprijem.', 'Latex palm gloves for a secure grip.', '29.99', 25),
+    ('kosarka', 'Košarkarska žoga Street', 'Street basketball', 'Balón de baloncesto Street',
+     'Vzdržljiva žoga za igro na prostem.', 'Durable ball for outdoor play.', '27.99', 30),
+    ('kosarka', 'Košarkarski copati Jump', 'Jump basketball shoes', 'Zapatillas de baloncesto Jump',
+     'Visoki copati z blažilnim podplatom.', 'High-top shoes with a cushioned sole.', '109.99', 12),
+    ('kosarka', 'Košarkarski koš Home', 'Home basketball hoop', 'Canasta Home',
+     'Nastavljiv koš za dvorišče.', 'Adjustable hoop for the backyard.', '149.00', 5),
+    ('fitnes', 'Nastavljive uteži 20 kg', 'Adjustable dumbbells 20 kg', 'Mancuernas ajustables 20 kg',
+     'Par uteži z nastavljivo težo od 2 do 20 kg.', 'Pair of dumbbells adjustable from 2 to 20 kg.', '119.99', 10),
+    ('fitnes', 'Podloga za jogo', 'Yoga mat', 'Esterilla de yoga',
+     'Nedrseča podloga debeline 6 mm.', 'Non-slip 6 mm mat.', '24.99', 50),
+    ('fitnes', 'Elastični trakovi (set)', 'Resistance bands (set)', 'Bandas elásticas (set)',
+     'Pet trakov različnih jakosti.', 'Five bands of different strengths.', '19.99', 60),
+    ('tek', 'Tekaški copati Air', 'Air running shoes', 'Zapatillas de running Air',
+     'Udobni copati za vsakodnevni tek.', 'Comfortable shoes for daily runs.', '69.99', 35),
+    ('tek', 'Tekaška majica DryFit', 'DryFit running shirt', 'Camiseta de running DryFit',
+     'Zračna majica, ki hitro odvaja znoj.', 'Breathable shirt that wicks sweat.', '22.99', 45),
+    ('tek', 'Športna ura Pace', 'Pace sports watch', 'Reloj deportivo Pace',
+     'Ura z GPS in merilnikom srčnega utripa.', 'Watch with GPS and heart-rate monitor.', '179.00', 8),
+    ('pohodnistvo', 'Pohodni nahrbtnik 30 l', 'Hiking backpack 30 l', 'Mochila de senderismo 30 l',
+     'Nahrbtnik z dežno prevleko in hrbtnim sistemom.', 'Backpack with rain cover and back system.', '64.99', 20),
+    ('pohodnistvo', 'Pohodni čevlji Trail', 'Trail hiking boots', 'Botas de senderismo Trail',
+     'Vodoodporni čevlji za gorske poti.', 'Waterproof boots for mountain trails.', '129.99', 14),
+    ('pohodnistvo', 'Pohodne palice', 'Trekking poles', 'Bastones de trekking',
+     'Lahke aluminijaste palice, nastavljive dolžine.', 'Light adjustable aluminium poles.', '39.99', 22),
+    ('kolesarjenje', 'Kolesarska čelada Aero', 'Aero cycling helmet', 'Casco de ciclismo Aero',
+     'Lahka čelada s prezračevanjem.', 'Lightweight ventilated helmet.', '59.99', 18),
+    ('kolesarjenje', 'Kolesarske rokavice', 'Cycling gloves', 'Guantes de ciclismo',
+     'Rokavice z gelnimi blazinicami.', 'Gloves with gel padding.', '17.99', 40),
+    ('kolesarjenje', 'Kolesarska luč LED', 'LED bike light', 'Luz LED para bicicleta',
+     'Polnilni komplet sprednje in zadnje luči.', 'Rechargeable front and rear light set.', '29.99', 33),
+]
+
+STORES = [
+    ('ESport Novo mesto', 'Glavni trg 12', '8000', 'Novo mesto', '07 332 10 10',
+     'Pon–Pet 8–20, Sob 8–14', '45.803500', '15.168900'),
+    ('ESport Ljubljana BTC', 'Šmartinska cesta 152', '1000', 'Ljubljana', '01 585 20 20',
+     'Pon–Sob 9–21', '46.066900', '14.543600'),
+    ('ESport Maribor', 'Gosposka ulica 5', '2000', 'Maribor', '02 250 30 30',
+     'Pon–Pet 8–19, Sob 8–13', '46.558000', '15.645700'),
+]
+
+DEMO_REVIEWS = [
+    ('Nogometna žoga Pro', 5, 'Odlična žoga, drži obliko tudi po več treningih.'),
+    ('Tekaški copati Air', 4, 'Zelo udobni, malo ožji v prstih.'),
+    ('Pohodni nahrbtnik 30 l', 5, 'Prava velikost za enodnevne ture.'),
+]
+
+
+class Command(BaseCommand):
+    help = 'Load ESport demo categories, products and stores (and optionally demo users and reviews).'
+
+    def add_arguments(self, parser):
+        parser.add_argument('--users', action='store_true',
+                            help='Also create the demo customer demo@esport.si and sample reviews.')
+
+    @transaction.atomic
+    def handle(self, *args, **options):
+        categories = {}
+        for slug, (sl, en, es) in CATEGORIES.items():
+            category, _ = Category.objects.update_or_create(slug=slug, defaults={
+                'name': sl, 'name_sl': sl, 'name_en': en, 'name_es': es,
+                'image': f'/marko-slike/{slug}.jpg'})
+            categories[slug] = category
+
+        for slug, sl, en, es, desc_sl, desc_en, price, stock in PRODUCTS:
+            Product.objects.update_or_create(name=sl, defaults={
+                'category': categories[slug], 'name_sl': sl, 'name_en': en, 'name_es': es,
+                'description': desc_sl, 'description_sl': desc_sl, 'description_en': desc_en,
+                'price': Decimal(price), 'stock': stock, 'is_active': True,
+                # Per-product photos follow in cycle 4 (#47); until then the category photo is used.
+                'image': f'/marko-slike/{slug}.jpg'})
+
+        for name, address, postal_code, city, phone, hours, lat, lng in STORES:
+            Store.objects.update_or_create(name=name, defaults={
+                'address': address, 'postal_code': postal_code, 'city': city, 'phone': phone,
+                'email': 'esport@gmail.com', 'opening_hours': hours,
+                'latitude': Decimal(lat), 'longitude': Decimal(lng)})
+
+        if options['users']:
+            user, created = User.objects.get_or_create(username='demo@esport.si', defaults={
+                'email': 'demo@esport.si', 'first_name': 'Ana', 'last_name': 'Novak',
+                'address': 'Ljubljanska cesta 15', 'postal_code': '8000', 'city': 'Novo mesto',
+                'phone': '040123456'})
+            if created:
+                user.set_password('DemoEsport2026!')
+                user.save()
+            for product_name, rating, comment in DEMO_REVIEWS:
+                Review.objects.update_or_create(product=Product.objects.get(name=product_name), user=user,
+                                                defaults={'rating': rating, 'comment': comment})
+
+        self.stdout.write(self.style.SUCCESS(
+            f'Seeded {len(CATEGORIES)} categories, {len(PRODUCTS)} products and {len(STORES)} stores'
+            + (' plus demo user and reviews.' if options['users'] else '.')))

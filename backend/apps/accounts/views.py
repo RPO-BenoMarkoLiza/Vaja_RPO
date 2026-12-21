@@ -121,7 +121,7 @@ class PasswordResetView(PublicAuthView):
                 continue
             query = urlencode({'uid': urlsafe_base64_encode(force_bytes(user.pk)),
                                'token': default_token_generator.make_token(user)})
-            link = settings.FRONTEND_URL.rstrip('/') + '/reset-password?' + query
+            link = settings.FRONTEND_URL.rstrip('/') + settings.PASSWORD_RESET_PATH + '?' + query
             send_mail(_('Reset your password'),
                       _('Use this link to reset your password:') + '\n' + link,
                       settings.DEFAULT_FROM_EMAIL, [user.email])

@@ -7,14 +7,19 @@ The existing pinned dependencies in `requirements.txt` are preserved.
 ## Run locally
 
 ```bash
-cd /home/beno/fis/RPO/Vaja_RPO/backend
-source .venv/bin/activate
+cd Vaja_RPO/backend
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 # For a new environment: python -m venv .venv, activate, then:
 # python -m pip install -r requirements.txt
 python manage.py migrate
-python manage.py createsuperuser  # only if you need a new admin account
+python manage.py seed_demo --users # demo categories, products, stores, reviews
+python manage.py createsuperuser   # only if you need a new admin account
 python manage.py runserver
 ```
+
+- **Web store (frontend + API on one origin): <http://localhost:8000/>**
+- Demo customer (local development only, created by `seed_demo --users`):
+  `demo@esport.si` / `DemoEsport2026!`
 
 - Admin: <http://localhost:8000/admin/>
 - Interactive API: <http://localhost:8000/api/docs/>
@@ -29,7 +34,10 @@ silently bypass stock accounting. Customers cancel through the API.
 
 ## Frontend integration
 
-Serve the frontend and `/api/` from the same origin. With a separate frontend dev
+With `DEBUG=true` Django serves the `../frontend` folder itself at `/`
+(`SERVE_FRONTEND`, `FRONTEND_DIR` settings), so the shop and `/api/` share one origin
+and no Live Server is needed. The shared browser helper is `frontend/js/esport-api.js`
+(`apiZahteva`, `trenutniUporabnik`). With a separate frontend dev
 server, proxy `/api/` to Django and use relative URLs. No CORS package is necessary
 for this arrangement. Do not mix `localhost` and `127.0.0.1` for cookie requests.
 The API uses a `sessionid` cookie, not JWT or HTTP Basic authentication.
@@ -77,17 +85,19 @@ All endpoints use trailing slashes. Do not rely on redirects for POST requests.
 | Method | Path under `/api/` | Purpose |
 | --- | --- | --- |
 | GET | `auth/csrf/` | Bootstrap CSRF cookie/token |
-| POST | `auth/register/` | username, email, password; optional first_name/last_name; logs in; 201 |
-| POST | `auth/login/` | username/password; returns safe user profile |
+| POST | `auth/register/` | email, password; optional username (defaults to email), names, delivery fields; logs in; 201 |
+| POST | `auth/login/` | email (or username) + password; returns safe user profile |
 | POST | `auth/logout/` | End session; 204 |
-| GET, PATCH | `auth/me/` | Read profile; edit email/first_name/last_name |
+| GET, PATCH | `auth/me/` | Read profile; edit email, names, phone, address, postal_code (4 digits), city |
 | POST | `auth/password/change/` | old_password, new_password; keeps current session |
 | POST | `auth/password/reset/` | email; same response for known/unknown accounts |
 | POST | `auth/password/reset/confirm/` | uid, token, new_password |
 | GET, POST | `auth/language/` | Read or select language using `{ "language": "sl" }` |
-| GET | `categories/` | Public category array |
-| GET | `products/` | Public active products; category, search, ordering filters |
+| GET | `categories/` | Public category array with slug and image |
+| GET | `products/` | Public active products; category (id), category_slug, search, ordering; rating_average, review_count |
 | GET | `products/{id}/` | Public active product details |
+| GET, POST | `products/{id}/reviews/` | Public reviews; logged-in users add one review (rating 1–5, comment) |
+| GET | `stores/`, `stores/{id}/` | Public store list (optional `city` filter) and details |
 | GET, DELETE | `cart/` | Read cart or clear it (204) |
 | POST | `cart/items/` | product_id, quantity; adds to existing quantity; 200 full cart |
 | PATCH, DELETE | `cart/items/{id}/` | Set quantity or remove item (204) |
@@ -148,7 +158,7 @@ editing translations, install GNU gettext and run `python manage.py compilemessa
 
 The console email backend prints reset links in the Django server terminal during
 development. No external email is sent. Links target
-`FRONTEND_URL/reset-password?uid=...&token=...`; schoolmates need to implement that
+`FRONTEND_URL/pages/pozabljeno-geslo.html?uid=...&token=...` (`PASSWORD_RESET_PATH`); schoolmates need to implement that
 frontend screen and submit its token plus the new password to the confirm endpoint.
 Links expire after one hour and become invalid after use. Resetting a password
 invalidates old login sessions; changing a password preserves the current session.

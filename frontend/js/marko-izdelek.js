@@ -1,49 +1,70 @@
-
 // MARKO - PODROBNOSTI IZDELKOV
-
-// Začasni podatki za testiranje
-const izdelki = [
-    {
-        id: 1,
-        ime: "Nogometna žoga",
-        opis: "Kakovostna nogometna žoga za trening in rekreativno igranje nogometa na zunanjih igriščih.",
-        kategorija: "Nogomet",
-        uporaba: "Trening in rekreacija",
-        cena: "24,99 €"
-    },
-    {
-        id: 2,
-        ime: "Tekaški copati",
-        opis: "Udobni in lahki športni copati, primerni za vsakodnevni tek in rekreativno vadbo.",
-        kategorija: "Tek",
-        uporaba: "Tek in športna vadba",
-        cena: "69,99 €"
-    },
-    {
-        id: 3,
-        ime: "Fitnes uteži",
-        opis: "Uteži za krepitev mišic in izvajanje različnih vaj doma ali v fitnes centru.",
-        kategorija: "Fitnes",
-        uporaba: "Vadba za moč",
-        cena: "34,99 €"
-    }
-];
+// Podatki se berejo iz backenda: GET /api/products/<id>/ in /api/products/<id>/reviews/
 
 // Pridobivanje ID-ja izdelka iz spletnega naslova
 const parametri = new URLSearchParams(window.location.search);
 const idIzdelka = Number(parametri.get("id"));
 
-// Iskanje izbranega izdelka
-const izbraniIzdelek = izdelki.find(izdelek => izdelek.id === idIzdelka);
+async function naloziIzdelek() {
+    try {
+        const izdelek = await apiZahteva("/products/" + idIzdelka + "/");
 
-// Prikaz podatkov izbranega izdelka
-if (izbraniIzdelek) {
-    document.querySelector("#izdelek-ime").textContent = izbraniIzdelek.ime;
-    document.querySelector("#izdelek-opis").textContent = izbraniIzdelek.opis;
-    document.querySelector("#izdelek-kategorija").textContent = izbraniIzdelek.kategorija;
-    document.querySelector("#izdelek-uporaba").textContent = izbraniIzdelek.uporaba;
-    document.querySelector("#izdelek-cena").textContent = izbraniIzdelek.cena;
-} else {
-    document.querySelector("#izdelek-ime").textContent = "Izdelek ni bil najden";
-    document.querySelector("#izdelek-opis").textContent = "Vrnite se na ponudbo in izberite izdelek.";
+        document.title = izdelek.name + " | ESport";
+        document.querySelector("#izdelek-ime").textContent = izdelek.name;
+        document.querySelector("#izdelek-opis").textContent = izdelek.description;
+        document.querySelector("#izdelek-kategorija").textContent = izdelek.category.name;
+        document.querySelector("#izdelek-cena").textContent = oblikujCeno(izdelek.price);
+
+        const zaloga = document.querySelector("#izdelek-zaloga");
+        zaloga.dataset.prevod = izdelek.stock > 0 ? "na_zalogi" : "ni_zaloge";
+        zaloga.textContent = izdelek.stock > 0 ? izdelek.stock + " kos" : "ni na zalogi";
+        if (izdelek.stock > 0) {
+            zaloga.removeAttribute("data-prevod");
+        }
+
+        const slika = document.querySelector("#izdelek-slika");
+        slika.src = izdelek.image || "../marko-slike/" + izdelek.category.slug + ".jpg";
+        slika.alt = izdelek.name;
+        slika.hidden = false;
+
+        document.querySelector("#izdelek-ocena").textContent = izdelek.review_count
+            ? zvezdice(izdelek.rating_average) + " " + izdelek.rating_average + " / 5 (" + izdelek.review_count + ")"
+            : "";
+
+        await naloziMnenja();
+
+        if (typeof prevediElemente === "function") {
+            prevediElemente(document);
+        }
+    } catch (napaka) {
+        document.querySelector("#izdelek-ime").textContent = "Izdelek ni bil najden";
+        document.querySelector("#izdelek-opis").textContent = "Vrnite se na ponudbo in izberite izdelek.";
+    }
 }
+
+async function naloziMnenja() {
+    const mnenja = await apiZahteva("/products/" + idIzdelka + "/reviews/");
+    const seznam = document.querySelector("#izdelek-mnenja");
+    seznam.innerHTML = "";
+
+    if (mnenja.length === 0) {
+        const prazno = document.createElement("li");
+        prazno.dataset.prevod = "ni_ocen";
+        prazno.textContent = "Izdelek še nima ocen.";
+        seznam.appendChild(prazno);
+        return;
+    }
+
+    mnenja.forEach(mnenje => {
+        const vrstica = document.createElement("li");
+        const glava = document.createElement("strong");
+        glava.textContent = zvezdice(mnenje.rating) + "  " + mnenje.author;
+        const besedilo = document.createElement("p");
+        besedilo.textContent = mnenje.comment;
+        vrstica.append(glava, besedilo);
+        seznam.appendChild(vrstica);
+    });
+}
+
+(typeof jezikNalozen !== "undefined" ? jezikNalozen : Promise.resolve()).then(naloziIzdelek);
+document.addEventListener("esport-jezik", naloziIzdelek);
