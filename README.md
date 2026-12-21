@@ -4,6 +4,16 @@
 
 Izdelava kompletne spletne trgovine s športno opremo za pedagoške namene, pri predmetu RPO na RST MAG FIŠ UNM.
 
+**Status projekta:** V izdelavi
+
+## Opis spletne trgovine
+
+Spletna trgovina vsebuje navigacijski meni z zavihki **Domov**, **Izdelki**, **Prijava**, **Registracija**, **Moj profil** in **Košarica**. Na začetni strani je prikazana ponudba športne opreme.
+
+### Uporabniki: prijava, registracija in pozabljeno geslo
+Uporabniki se lahko v spletni trgovini registrirajo z vnosom e-poštnega naslova, gesla in potrditve gesla. Prijavijo se z e-poštnim naslovom in geslom. Če geslo pozabijo, lahko zaprosijo za novega, pri čemer na svoj e-poštni naslov prejmejo povezavo za ponastavitev. V uporabniškem profilu je mogoče dodati ali spremeniti profilno sliko, ime, priimek, e-poštni naslov, naslov za dostavo in telefonsko številko.
+
+
 ## Funkcionalnosti
 
 Funkcionalnosti se delijo na **obvezne** (ocena 6) in **neobvezne** (ocena >6)
@@ -73,6 +83,21 @@ uporabniškega vmesnika spletne trgovine s športno opremo.
 
 ### Struktura mojih datotek
 
+## Poročila o razvoju
+
+### 2. razvojni cikel – Razvoj front-enda (Marko Hlačar)
+
+V drugem razvojnem ciklu je bil poudarek na izdelavi uporabniškega vmesnika spletne trgovine.
+
+#### Opravljene naloge
+- Izdelava glavne strani in navigacijskega menija.
+- Prikaz seznama izdelkov s cenami in kratkimi opisi.
+- Dinamični prikaz podrobnosti posameznega izdelka.
+- Oblikovanje uporabniškega vmesnika s CSS in prilagajanje različnim velikostim zaslona (odzivni dizajn).
+- Lokalno testiranje prikaza izdelkov in navigacije prek razširitve Live Server.
+
+#### Struktura datotek
+```text
 frontend/
 ├── index.html
 ├── css/
@@ -120,3 +145,75 @@ da zmanjšava možnost konfliktov pri razvoju.
 Trenutno frontend uporablja testne podatke.
 Povezava z backendom je predvidena v naslednjem
 razvojnem ciklu.
+```
+
+#### Način delovanja in sodelovanje
+- **Prikaz izdelkov:** Na glavni strani so trenutno prikazani trije testni izdelki. Ob kliku na podrobnosti se prek URL-ja prenese ID izdelka, JavaScript pa ga prebere in na enotni predlogi (`izdelek.html`) dinamično prikaže ustrezne podatke.
+- **Timsko delo:** Struktura datotek in barvna shema sta usklajeni z Lizo. Uporabljajo se ločene CSS in JavaScript datoteke za preprečevanje konfliktov pri združevanju kode.
+
+#### Načrt za 3. razvojni cikel
+- Povezovanje front-enda z back-endom prek vmesnika REST API in pridobivanje dejanskih podatkov iz baze.
+- Implementacija izbire jezika in dodajanje slik izdelkov.
+- Nadaljnje testiranje in dopolnjevanje dokumentacije.
+
+
+### 2. razvojni cikel – Razvoj front-enda (Elisabeth Sambolec)
+
+V drugem razvojnem ciklu je bil poudarek na uporabniških straneh (registracija, prijava, pozabljeno geslo in uporabniški profil).
+
+#### Opravljene naloge
+- Priprava strukture datotek za uporabniški del front-enda.
+- Izdelava HTML-obrazcev za registracijo, prijavo in ponastavitev pozabljenega gesla.
+- Oblikovanje uporabniškega vmesnika in postavitev elementov s CSS.
+- Priprava skript v JavaScriptu za preverjanje (validacijo) in upravljanje obrazcev.
+- Začetek izdelave uporabniškega profila z možnostjo pregleda in urejanja osebnih podatkov (ime, priimek, e-poštni naslov, naslov za dostavo, telefonska številka).
+- Združevanje datotek v skupno vejo `frontend` na GitHubu in odprtje zahtevka za združitev (*Pull Request*).
+
+#### Izzivi in rešitve
+
+| Težava | Rešitev |
+| :--- | :--- |
+| Možnost konfliktov pri združevanju CSS-stilov z Markovo kodo. | Uporaba specifičnih CSS-razredov (npr. `liza-uporabnik-besedilo`) in unikatnih identifikatorjev (npr. `registracija-email`). |
+| Usklajevanje lastne kode s skupno strukturo projekta. | Delo v skupni veji `frontend` in uporaba zahtevkov *Pull Request* na GitHubu. |
+| Nejasnosti pri delu z GitHubom (veje, `commit`, `push`, *Pull Request*). | Postopno izvajanje ukazov in sprotno preverjanje stanja repozitorija. |
+| Zagon zalednega dela (Django back-end). | Vzpostavitev virtualnega okolja `.venv` in namestitev vseh potrebnih knjižnic pred zagonom. |
+
+#### Načrt za 3. razvojni cikel
+- Povezovanje front-enda z back-endom prek vmesnika REST API in pridobivanje dejanskih podatkov iz baze.
+- Izdelava košarice ter dodajanje ocen in mnenja izdelkom.
+- Nadaljnje testiranje in dopolnjevanje dokumentacije.
+
+
+### 2. razvojni cikel – Razvoj back-enda (Beno Zupanc)
+
+V drugem razvojnem ciklu je bil vzpostavljen celoten zaledni del (back-end) spletne trgovine s programskim vmesnikom REST API, podatkovno bazo in dokumentacijo za povezavo s front-endom.
+
+#### Opravljene naloge
+- **Uporabniki in varnost:** Implementacija registracije, prijave, odjave, urejanja uporabniškega profila, spremembe gesla ter ponastavitve pozabljenega gesla z enkratnimi povezavami (veljavnost 1 ura). Vzpostavljena je sejna avtentikacija (piškotki) in zaščita CSRF.
+- **Katalog izdelkov:** Izdelava javnih končnih točk za kategorije in izdelke s podporo za filtriranje po kategorijah, iskanje po besedilu in razvrščanje (po imenu, ceni ali datumu).
+- **Nakupovalna košarica in naročila:** Implementacija trajne košarice za prijavljene uporabnike (dodajanje, urejanje količin, brisanje) ter atomičnega zaključevanja nakupa s preverjanjem in odštevanjem zaloge, shranjevanjem posnetkov naročil (*snapshots*), pregledom preteklih naročil in preklicem naročila z vračilom zaloge.
+- **Večjezičnost:** Podpora za jezike **EN**, **ES** in **SL** prek piškotkov in glave `Accept-Language` ter možnost prevodov kategorij in izdelkov v skrbniškem vmesniku (Django Admin).
+- **Testiranje in dokumentacija:** Napisanih in uspešno opravljenih 42 avtomatiziranih testov, generirana pogodba OpenAPI (`openapi.yaml`), pripravljeni vizualni izvozi sheme podatkovne baze (DBML/SQL) ter spisana slovenska navodila za razvoj front-enda (`NAVODILA_ZA_FRONTEND.md`).
+
+#### Ključne tehnologije in orodja
+- **Zaledni sistem:** Python, Django, Django REST Framework, `drf-spectacular` (OpenAPI / Swagger).
+- **Podatkovna baza:** SQLite (lokalni razvoj), sheme izvožene v DBML in SQL.
+
+#### Načrt za 3. razvojni cikel
+- Podpora ekipi pri povezovanju uporabniškega vmesnika (front-enda) z zalednim API-jem.
+- Odpravljanje morebitnih napak ob integraciji, dopolnjevanje testov in končna ureditev projektne dokumentacije.
+
+---
+
+## Podpora in avtorji
+
+Za vsa vprašanja in podporo smo dosegljivi na e-poštnem naslovu: **esport@gmail.com**
+
+**Avtorji:**
+- Beno Zupanc
+- Marko Hlačar
+- Elisabeth Sambolec
+
+*Zahvaljujemo se vsem, ki ste kakorkoli pripomogli pri izdelavi spletne trgovine s športno opremo.*
+
+
