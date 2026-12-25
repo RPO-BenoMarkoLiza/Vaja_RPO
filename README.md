@@ -14,10 +14,10 @@ Django REST API v ozadju, čist HTML, CSS in JavaScript na sprednji strani – b
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-6BA539?logo=openapiinitiative&logoColor=white)
 
-![Testi](https://img.shields.io/badge/testi-54%20uspe%C5%A1nih-2E9E5B)
-![API](https://img.shields.io/badge/API-21%20poti-476FDE)
+![Testi](https://img.shields.io/badge/testi-76%20%2B%2041%20v%20brskalniku-2E9E5B)
+![API](https://img.shields.io/badge/API-22%20poti-476FDE)
 ![Jeziki](https://img.shields.io/badge/jeziki-SL%20%C2%B7%20EN%20%C2%B7%20ES-476FDE)
-![Status](https://img.shields.io/badge/status-3.%20razvojni%20cikel-orange)
+![Status](https://img.shields.io/badge/status-6.%20razvojni%20cikel-orange)
 
 <img src="docs/slike/domov.jpg" alt="Začetna stran ESport" width="820">
 
@@ -43,9 +43,11 @@ Django REST API v ozadju, čist HTML, CSS in JavaScript na sprednji strani – b
 
 ## O projektu
 
-**ESport** je spletna trgovina s športno opremo, izdelana za pedagoške namene. Kupec lahko brska po kategorijah in izdelkih,
-bere ocene drugih kupcev, si ustvari račun, uredi podatke za dostavo in izbere jezik ter barvno temo strani.
-Zaledni del že podpira tudi košarico, oddajo in preklic naročil, ocene izdelkov in seznam poslovalnic.
+**ESport** je spletna trgovina s športno opremo, izdelana za pedagoške namene. Kupec brska po kategorijah in izdelkih,
+napolni košarico, odda naročilo in ga plača s testno kartico ali ob dostavi. Nato spremlja naročilo do dostave in
+odda oceno izdelka. Izbere lahko jezik in barvno temo strani. Zaposleni obdelujejo naročila v administraciji.
+
+Plačilo je **simulirano**. Trgovina ne sprejema pravih kartic in ne pošilja podatkov nobenemu ponudniku plačil.
 
 Projekt razvijamo po agilnem pristopu v **razvojnih ciklih**: naloge vodimo na tabli GitHub Project, jih ocenjujemo z metodo
 **Planning Poker**, večje naloge razčlenimo na podnaloge, vsako spremembo pa pred združitvijo pregleda drug član skupine.
@@ -53,6 +55,8 @@ Projekt razvijamo po agilnem pristopu v **razvojnih ciklih**: naloge vodimo na t
 ## Funkcionalnosti
 
 Funkcionalnosti se delijo na **obvezne** (ocena 6) in **neobvezne** (ocena > 6).
+✅ pomeni, da funkcionalnost deluje v kodi. Cikli 4–6 še čakajo na pregled in združitev v `main`;
+stanje posameznih nalog je v dokumentu [Spremljanje razvoja po Scrumu](docs/SCRUM.md).
 
 | Funkcionalnost | Vrsta | Backend | Frontend |
 | --- | --- | :---: | :---: |
@@ -60,12 +64,16 @@ Funkcionalnosti se delijo na **obvezne** (ocena 6) in **neobvezne** (ocena > 6).
 | Uporabniki: registracija, prijava, pozabljeno geslo, profil | obvezna | ✅ | ✅ |
 | Produkti: meni, seznam, opisi, informacije | obvezna | ✅ | ✅ |
 | Izbira jezika (SL, EN, ES) | obvezna | ✅ | ✅ |
-| Košarica | obvezna | ✅ | 🕓 4. cikel |
-| Naročila: oddaja, pregled preteklih, preklic | obvezna | ✅ | 🕓 4. cikel |
+| Košarica: spustna košarica v glavi in stran košarice | obvezna | ✅ | ✅ |
+| Naročila: oddaja, pregled preteklih, preklic | obvezna | ✅ | ✅ |
 | Dokumentacija | obvezna | ✅ | ✅ |
-| Ocene in mnenja o produktu | neobvezna | ✅ | prikaz ✅, obrazec 🕓 4. cikel |
-| Slike produktov | neobvezna | ✅ | kategorije ✅, posamezni izdelki 🕓 4. cikel |
-| Seznam poslovalnic | neobvezna | ✅ | 🕓 4. cikel |
+| Ocene in mnenja o produktu: prikaz in obrazec | neobvezna | ✅ | ✅ |
+| Slike produktov: vsak izdelek ima svojo ilustracijo | neobvezna | ✅ | ✅ |
+| Seznam poslovalnic z izbiro kraja in povezavo na zemljevid | neobvezna | ✅ | ✅ |
+| Simulirano plačilo: testna kartica ali plačilo ob dostavi | dodatno | ✅ | ✅ |
+| Sledenje naročilu: časovnica s časom vsakega koraka | dodatno | ✅ | ✅ |
+| Obdelava naročil v administraciji Django | dodatno | ✅ | – |
+| Iskanje brez strešic, razvrščanje, filter zaloge | dodatno | – | ✅ |
 | Barvne teme (običajna, visok kontrast, monokromatska) | dodatno | – | ✅ |
 
 ## Posnetki zaslona
@@ -73,10 +81,16 @@ Funkcionalnosti se delijo na **obvezne** (ocena 6) in **neobvezne** (ocena > 6).
 | Seznam izdelkov | Podrobnosti izdelka z ocenami |
 | --- | --- |
 | <img src="docs/slike/izdelki_sl.jpg" alt="Seznam izdelkov" width="420"> | <img src="docs/slike/izdelek.jpg" alt="Podrobnosti izdelka" width="420"> |
+| **Košarica** | **Blagajna** |
+| <img src="docs/slike/kosarica.jpg" alt="Košarica" width="420"> | <img src="docs/slike/blagajna.jpg" alt="Blagajna" width="420"> |
+| **Naročilo s časovnico** | **Obdelava naročil v administraciji** |
+| <img src="docs/slike/narocilo.jpg" alt="Naročilo s časovnico" width="420"> | <img src="docs/slike/administracija.jpg" alt="Obdelava naročil v administraciji" width="420"> |
 | **Visokokontrastna tema** | **Angleški jezik** |
 | <img src="docs/slike/domov_kontrast.jpg" alt="Visokokontrastna tema" width="420"> | <img src="docs/slike/izdelki_en.jpg" alt="Trgovina v angleščini" width="420"> |
-| **Profil s podatki za dostavo** | **Dokumentacija API (Swagger)** |
-| <img src="docs/slike/profil.jpg" alt="Profil uporabnika" width="300"> | <img src="docs/slike/swagger_novo.jpg" alt="Swagger" width="420"> |
+| **Poslovalnice** | **Profil s podatki za dostavo** |
+| <img src="docs/slike/poslovalnice.jpg" alt="Seznam poslovalnic" width="420"> | <img src="docs/slike/profil.jpg" alt="Profil uporabnika" width="420"> |
+| **Dokumentacija API (Swagger)** | |
+| <img src="docs/slike/swagger_novo.jpg" alt="Poti za naročila v Swaggerju" width="420"> | |
 
 ## Tehnologije in arhitektura
 
@@ -109,26 +123,85 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python manage.py migrate
-python manage.py seed_demo --users   # testne kategorije, izdelki, poslovalnice in ocene
+python manage.py seed_demo --users   # testni izdelki, poslovalnice, računa, ocene in naročila
 python manage.py runserver
 ```
 
 Nato odpri **<http://localhost:8000/>**.
 
+Dokler cikli 4–6 niso združeni v `main`, je najnovejša različica v veji `6-cikel`. Po kloniranju zaženi `git switch 6-cikel`.
+
 | Naslov | Vsebina |
 | --- | --- |
 | <http://localhost:8000/> | spletna trgovina |
-| <http://localhost:8000/api/docs/> | interaktivna dokumentacija API (Swagger) |
-| <http://localhost:8000/admin/> | administracija (račun ustvariš z `python manage.py createsuperuser`) |
+| <http://localhost:8000/admin/> | administracija za zaposlene |
+| <http://localhost:8000/api/docs/> | interaktivna dokumentacija API (Swagger, potrebuje internet) |
+
+### Testna računa
+
+| Vloga | E-pošta | Geslo |
+| --- | --- | --- |
+| Kupec | `demo@esport.si` | `DemoEsport2026!` |
+| Zaposleni (administracija) | `admin@esport.si` | `AdminEsport2026!` |
+
+Računa ustvari ukaz `seed_demo --users`. **Gesli sta javni, zato sta računa samo za predstavitev na lastnem računalniku.**
+Račun zaposlenega nastane le v razvojnem načinu (`DJANGO_DEBUG=true`, privzeto).
+Če razvojni način kasneje izklopiš, račun z znanim geslom ostane v bazi. Pred objavo ga izbriši ali mu spremeni geslo.
+
+### Testne kartice
+
+Vnesi poljuben prihodnji datum in poljubne tri števke CVC. Druge številke trgovina zavrne.
+
+| Številka | Izid |
+| --- | --- |
+| `4242 4242 4242 4242` | plačilo uspe |
+| `4000 0000 0000 0002` | kartica je zavrnjena |
+| `4000 0000 0000 9995` | na kartici ni dovolj sredstev |
+
+### Testna naročila in obstoječa baza
+
+`seed_demo --users` ustvari štiri naročila: dostavljeno, preklicano, odposlano in neplačano.
+Ustvari jih **samo, če kupec `demo@esport.si` še nima naročil in ima prazno košarico**. Sicer izpiše
+`Demo orders skipped: demo@esport.si already has cart items or orders.` in naročil ne spreminja.
+
+Če bazo že imaš in želiš testna naročila, začni z novo bazo. Staro bazo **preimenuj in jo obdrži kot varnostno kopijo**:
+
+1. Ustavi strežnik s **Ctrl + C**.
+2. V mapi `backend` premakni datoteko `db.sqlite3` v mapo `.local` pod novim imenom. Git te mape ne spremlja.
+   Izberi ime, ki v mapi še ne obstaja, da ne prepišeš starejše kopije.
+3. Ustvari novo bazo in znova zaženi strežnik.
+
+```bash
+mkdir .local                                  # samo prvič
+mv db.sqlite3 .local/db-pred-predstavitvijo.sqlite3
+python manage.py migrate
+python manage.py seed_demo --users
+python manage.py runserver
+```
+
+### Zagon brez razvojnega načina
+
+Privzete nastavitve so namenjene razvoju. Z `DJANGO_DEBUG=false` velja:
+
+- `DJANGO_SECRET_KEY` je obvezen. Brez njega se aplikacija ne zažene.
+- Django ne streže mape `frontend/`, razen če nastaviš `SERVE_FRONTEND=true`.
+- Piškotka za sejo in CSRF potujeta samo po HTTPS.
+- `seed_demo --users` ne ustvari računa zaposlenega.
+
+Podrobnosti so v [navodilih za backend](backend/README.md#password-recovery-and-configuration).
 
 ## Uporaba
 
-- **Brskanje:** na začetni strani izberi kategorijo ali odpri *Izdelki*; izdelke lahko filtriraš po kategoriji in iščeš med tipkanjem.
-- **Račun:** *Registracija* zahteva le e-poštni naslov in geslo. Po prijavi se v meniju pojavita *Moj profil* in *Odjava*.
-- **Testni račun** (ustvari ga `seed_demo --users`, samo za lokalni razvoj): `demo@esport.si` / `DemoEsport2026!`
+- **Brskanje:** na začetni strani izberi kategorijo ali odpri *Izdelki*. Izdelke lahko filtriraš in razvrstiš. Na seznamu se rezultati spreminjajo že med tipkanjem.
+- **Račun:** *Registracija* zahteva le e-poštni naslov in geslo. Po prijavi so v meniju *Račun* na voljo *Moj profil*, *Moja naročila* in *Odjava*.
+- **Nakup:** *Dodaj v košarico* zahteva prijavo. Na blagajni preveri naslov in izberi način plačila. S kartico plačaš na strani naročila.
+- **Zavrnjena kartica:** naročilo ostane odprto, zato lahko poskusiš z drugo kartico.
+- **Preklic:** kupec lahko prekliče naročilo, dokler ga trgovina ne začne obdelovati. Zaloga se vrne, plačilo s kartico pa se zabeleži kot vrnjeno.
+- **Mnenje:** prijavljen kupec odda eno oceno in mnenje za vsak izdelek.
 - **Pozabljeno geslo:** v razvoju se e-pošta izpiše v terminal strežnika; povezava odpre stran za vnos novega gesla.
-- **Jezik in tema:** izbira v meniju se shrani v brskalnik in velja tudi ob naslednjem obisku.
-- **Urejanje izdelkov:** v administraciji Django (kategorije, izdelki, prevodi, zaloga, poslovalnice, ocene).
+- **Jezik in tema:** izbira na vrhu strani se shrani v brskalnik in velja tudi ob naslednjem obisku.
+- **Obdelava naročil:** v administraciji odpri *Orders*, označi naročila in izberi dejanje: *Označi kot v obdelavi*, *Označi kot poslano*, *Označi kot dostavljeno* ali *Prekliči in vrni izdelke na zalogo*.
+- **Urejanje izdelkov:** v administraciji odpri *Products*. Ceno in aktivnost lahko spremeniš kar na seznamu, zalogo pa na strani posameznega izdelka. Tam urejaš tudi prevode.
 
 ## Struktura projekta
 
@@ -139,20 +212,24 @@ Vaja_RPO/
 │   │   ├── accounts/   # uporabniki, prijava, profil, jezik
 │   │   ├── catalog/    # kategorije, izdelki, ocene, ukaz seed_demo
 │   │   ├── cart/       # košarica
-│   │   ├── orders/     # naročila
+│   │   ├── orders/     # naročila, plačila, zgodovina naročila
 │   │   └── stores/     # poslovalnice
 │   ├── config/         # nastavitve in URL-ji
+│   ├── e2e/            # testi v brskalniku (Playwright)
 │   ├── openapi.yaml    # pogodba API
 │   └── README.md       # podrobna navodila za backend
 ├── frontend/
 │   ├── index.html      # začetna stran
-│   ├── pages/          # izdelki, izdelek, prijava, registracija, profil ...
-│   ├── js/             # esport-api.js, marko-*.js, liza-uporabnik.js
-│   ├── css/
+│   ├── pages/          # izdelki, košarica, blagajna, naročilo, poslovalnice, profil ...
+│   ├── js/             # skupno ogrodje, klici API-ja in skripte posameznih strani
+│   ├── css/            # esport.css (skupne barve in gradniki) in slogi strani
 │   ├── marko-jeziki/   # prevodi vmesnika (sl, en, es)
-│   └── marko-slike/
+│   ├── marko-slike/    # fotografije kategorij
+│   └── slike/izdelki/  # ilustracije izdelkov (SVG)
 └── docs/
     ├── POROCILA.md     # poročila članov po ciklih
+    ├── PREDSTAVITEV.md # scenarij za petminutno predstavitev
+    ├── SCRUM.md        # spremljanje razvoja po ciklih
     └── slike/          # posnetki zaslona
 ```
 
@@ -162,10 +239,10 @@ Vse poti so pod `/api/`. Celoten opis je v [Swaggerju](http://localhost:8000/api
 
 | Področje | Poti |
 | --- | --- |
-| Uporabniki | `auth/csrf/`, `auth/register/`, `auth/login/`, `auth/logout/`, `auth/me/`, `auth/password/…`, `auth/language/` |
+| Uporabniki | `auth/csrf/`, `auth/register/`, `auth/login/`, `auth/logout/`, `auth/me/`, `auth/password/change/`, `auth/password/reset/`, `auth/password/reset/confirm/`, `auth/language/` |
 | Katalog | `categories/`, `products/`, `products/{id}/`, `products/{id}/reviews/` |
 | Košarica | `cart/`, `cart/items/`, `cart/items/{id}/` |
-| Naročila | `orders/`, `orders/{id}/`, `orders/{id}/cancel/` |
+| Naročila | `orders/`, `orders/{id}/`, `orders/{id}/pay/`, `orders/{id}/cancel/` |
 | Poslovalnice | `stores/`, `stores/{id}/` |
 
 Za klice iz brskalnika uporabi skupni modul [`frontend/js/esport-api.js`](frontend/js/esport-api.js):
@@ -179,13 +256,26 @@ await apiZahteva("/auth/login/", { metoda: "POST", podatki: { email, password } 
 
 ```bash
 cd backend
-python manage.py test          # 54 testov
+python manage.py test          # 76 testov zalednega dela
 python manage.py check
+python manage.py makemigrations --check --dry-run
 python manage.py spectacular --file openapi.yaml --validate --fail-on-warn
 ```
 
-Testi pokrivajo registracijo in prijavo, zaščito CSRF, profil, ponastavitev gesla, košarico, oddajo in preklic naročil
-z zalogo, prevode, ocene, poslovalnice in streženje frontenda. Frontend preverjamo ročno v brskalniku (vse tri teme in jezike).
+Testi v brskalniku potrebujejo še knjižnico Playwright in brskalnik Chromium:
+
+```bash
+pip install -r requirements-dev.txt
+python -m playwright install chromium
+python manage.py test e2e --pattern "e2e_*.py"   # 41 testov v brskalniku
+```
+
+Testi uporabljajo svojo začasno bazo. Datoteke `db.sqlite3` ne spreminjajo.
+
+- **Zaledni del:** registracija in prijava, zaščita CSRF, profil, ponastavitev gesla, košarica, oddaja, plačilo, obdelava in
+  preklic naročil z zalogo, prevodi, ocene, poslovalnice, testni podatki in streženje frontenda.
+- **Brskalnik:** iskanje in filtri, spustna košarica, blagajna, zavrnjena kartica, časovnica naročila, mnenja, poslovalnice,
+  profil, angleški prevodi na vseh straneh in visokokontrastna tema.
 
 ## Prispevanje
 
@@ -221,16 +311,33 @@ Naloga je **končana**, ko je koda združena v `main`, pregledana in je kartica 
 - [ ] Seznam produktov in slike posameznih izdelkov → prenos v 4. cikel
 - [ ] Košarica, pregled naročil, obrazec za oceno (frontend) → prenos v 4. cikel (bolezen)
 
-### 🕓 4. cikel – nakupna pot
-- [ ] Košarica in oddaja naročila (frontend)
-- [ ] Pregled preteklih naročil in preklic
-- [ ] Obrazec za oceno in mnenje
-- [ ] Katalog z vsemi izdelki in njihovimi slikami
-- [ ] Seznam poslovalnic, prevodi vseh podstrani
-- [ ] Produkcijske nastavitve in integracijski testi
+Cikli 4–6 so v kodi končani. Čakajo še na pregled in združitev v `main`.
+
+### 🔍 4. cikel – nakup in plačilo
+- [x] Stran košarice, gumb »Dodaj v košarico« in števec v meniju
+- [x] Blagajna: naslov, način plačila, obrazec za kartico
+- [x] Simulirano plačilo s testnimi karticami, plačilo ob dostavi, vračilo ob preklicu
+- [x] Moja naročila, podrobnosti in preklic
+- [x] Avtomatski testi v brskalniku
+
+### 🔍 5. cikel – sledenje naročilom in prenova videza
+- [x] Stanja naročila, obdelava v administraciji in časovnica za kupca
+- [x] Obrazec za oceno in mnenje
+- [x] Stran s poslovalnicami
+- [x] Prenova videza, spustna košarica, iskanje, razvrščanje in filter zaloge
+- [x] Enoten meni, prevodi in teme na vseh straneh
+- [x] Slika za vsak izdelek in španski opisi
+
+### 🔍 6. cikel – zaključek in predstavitev
+- [x] Testna naročila v različnih stanjih in račun zaposlenega
+- [x] Varne nastavitve zunaj razvojnega načina
+- [x] Posodobljena dokumentacija in posnetki zaslona
+- [x] Scenarij predstavitve
+- [ ] Pregled in združitev ciklov 4–6 v `main`
 
 ## Dokumentacija
 
+- [Scenarij predstavitve](docs/PREDSTAVITEV.md)
 - [Navodila za backend in seznam API-poti](backend/README.md)
 - [Poročilo o implementaciji in preverjanju](backend/IMPLEMENTATION_REPORT.md)
 - [Pogodba OpenAPI](backend/openapi.yaml)

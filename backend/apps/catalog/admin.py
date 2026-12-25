@@ -23,7 +23,8 @@ class ProductAdmin(admin.ModelAdmin):
 
     list_filter = ("category", "is_active")
     search_fields = ("name", "description")
-    list_editable = ("price", "stock", "is_active")
+    # The list saves every row as it was shown, so an editable stock would undo orders placed meanwhile.
+    list_editable = ("price", "is_active")
     ordering = ("name",)
 
 

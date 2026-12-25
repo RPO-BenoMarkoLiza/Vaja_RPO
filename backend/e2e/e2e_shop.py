@@ -165,7 +165,7 @@ class TrgovinaTests(BrskalnikTestCase):
             '/': '#domov-novo', '/pages/izdelki.html': '#izdelki-seznam article >> nth=0',
             f'/pages/izdelek.html?id={zoga.pk}': '#izdelek-sorodni', '/pages/kosarica.html': '#kosarica-vsebina',
             '/pages/blagajna.html': '#blagajna-obrazec', f'/pages/narocilo.html?id={narocilo.pk}': '#placilo-obrazec',
-            '/pages/stara-narocila.html': '#narocila-seznam li',
+            '/pages/stara-narocila.html': f'#narocila-seznam li:has-text("Naročilo št. {narocilo.pk}")',
         }.items():
             with self.subTest(pot=pot):
                 self.stran.goto(pot)

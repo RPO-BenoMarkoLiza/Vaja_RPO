@@ -28,7 +28,7 @@ Podrobna poročila za 2. in 3. cikel so v [POROCILA.md](POROCILA.md).
 | 3 | 10. 12.–21. 12. 2026 | Povezava frontenda z backendom | ✅ Končano, del nalog prenesen |
 | 4 | *določi ekipa* | Kupec lahko kupi in plača | 🔍 V pregledu |
 | 5 | *določi ekipa* | Naročilu lahko sledimo do dostave, trgovina ima nov videz | 🔍 V pregledu |
-| 6 | *določi ekipa* | Trgovina je pripravljena za predstavitev | 🕓 Načrtovano |
+| 6 | *določi ekipa* | Trgovina je pripravljena za predstavitev | 🔍 V pregledu |
 
 Obdobja ciklov 1–3 so povzeta po datumih nalog in združitev na GitHubu.
 
@@ -160,19 +160,26 @@ Obdobja ciklov 1–3 so povzeta po datumih nalog in združitev na GitHubu.
 - Dvojni klik na »Odstrani« je odstranil dva izdelka.
 - Pri 10 ali več kosih se je stran na telefonu pomikala vstran.
 
-## 6. cikel – zaključek in predstavitev 🕓
+## 6. cikel – zaključek in predstavitev 🔍
 
 **Cilj:** trgovino zaženemo po navodilih in jo predstavimo brez priprav.
 
 | ID | Naloga | GitHub | Nosilec | Točke | Stanje | Pregledal/-a |
 | --- | --- | --- | --- | :---: | --- | --- |
-| 6.3 | Testna naročila v vseh stanjih in varne nastavitve | nova | Beno | 3 | Načrtovano | |
-| 6.4 | Posodobljena dokumentacija in posnetki zaslona | nova | Beno | 3 | Načrtovano | |
-| 6.5 | Scenarij predstavitve | nova | Liza | 2 | Načrtovano | |
+| 6.3 | Testna naročila v vseh stanjih in varne nastavitve | nova | Beno | 3 | V pregledu | |
+| 6.4 | Posodobljena dokumentacija in posnetki zaslona | nova | Beno | 3 | V pregledu | |
+| 6.5 | Scenarij predstavitve | nova | Liza | 2 | V pregledu | |
 
 **Predstavitev ob koncu cikla:** celoten nakup po scenariju, v petih minutah.
 
-**Rezultat:** *izpolnimo ob koncu cikla*
+**Rezultat:**
+
+- Ukaz `seed_demo --users` ustvari kupca, zaposlenega in štiri naročila: oddano, odposlano, dostavljeno in preklicano.
+- Brez razvojnega načina aplikacija zahteva svoj skrivni ključ in uporablja varne piškotke.
+- Navodila, posnetki zaslona in [scenarij predstavitve](PREDSTAVITEV.md) ustrezajo sedanji trgovini.
+- 76 testov zalednega dela in 41 testov v brskalniku uspe.
+
+**Napaka, najdena in popravljena med pregledom kode:** shranjevanje seznama izdelkov v administraciji je lahko povrnilo zalogo, ki so jo kupci medtem že kupili. Zalogo zdaj urejamo na strani posameznega izdelka.
 
 ---
 
@@ -184,7 +191,7 @@ Obdobja ciklov 1–3 so povzeta po datumih nalog in združitev na GitHubu.
 | 3 | 54 | 21 | – |
 | 4 | 63 + 13 v brskalniku | 22 | 0 od 29, vse v pregledu |
 | 5 | 71 + 41 v brskalniku | 22 | 0 od 45, vse v pregledu |
-| 6 | | | od 8 |
+| 6 | 76 + 41 v brskalniku | 22 | 0 od 8, vse v pregledu |
 
 ## Retrospektive
 

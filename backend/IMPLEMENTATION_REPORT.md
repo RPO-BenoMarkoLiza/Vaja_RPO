@@ -284,3 +284,40 @@ review form (#45), store list page (#42), individual product photos (#47).
 - Manual browser check on <http://localhost:8000/>: category list → product list and
   search → product detail with reviews; email login, profile load/save, logout;
   SL/EN switching re-fetches translated product names.
+
+
+## Cycles 4 to 6: purchase, order tracking and demo
+
+These cycles are finished in code and not yet merged to `main`. The tasks, their owners
+and their state are in `docs/SCRUM.md`.
+
+| Area | Change |
+| --- | --- |
+| Payment (cycle 4) | `Order` has `payment_method` and `payment_status`; new `Payment` model (migration `orders/0002_payment`). New route `POST /api/orders/{id}/pay/` with three test cards in `payment_gateway.py`. A declined card returns 402 and is stored; the customer can try again. Only the last four card digits are stored. |
+| Order services (cycles 4 and 5) | `orders/services.py` holds `place_order`, `pay_order`, `advance_order` and `cancel_order`. Views, admin and `seed_demo` use the same functions. |
+| Order tracking (cycle 5) | Statuses `processing`, `shipped` and `delivered`; `OrderStatusEvent` stores each step (migration `orders/0003_order_tracking` also fills the history of older orders). Admin actions move an order one step or cancel it with stock return and refund. |
+| Frontend (cycles 4 and 5) | Cart page and cart dropdown, checkout, order page with card form and timeline, order list, review form, store list. Shared header and footer, three languages and three themes on all pages. |
+| Catalog (cycle 5) | One SVG illustration per product and Spanish product descriptions in `seed_demo`. |
+| Demo data (cycle 6) | `seed_demo --users` creates four orders for the demo customer when that customer has no orders and an empty cart. It creates the staff account `admin@esport.si` only when `DEBUG` is on. A second run keeps the stock that orders have changed. |
+| Settings (cycle 6) | `DJANGO_DEBUG=false` requires `DJANGO_SECRET_KEY` and marks the session and CSRF cookies as `Secure`. |
+| Product admin (cycle 6) | Stock is no longer editable in the product list, because saving the list could restore stock that was sold in the meantime. |
+| Browser tests (cycles 4 and 5) | Playwright tests in `e2e/`, with `requirements-dev.txt`. `requirements.txt` is unchanged. |
+| Documentation (cycle 6) | Updated READMEs, frontend guide and screenshots; new demo script `docs/PREDSTAVITEV.md`. |
+
+### Verification
+
+- `python manage.py test`: **76 tests passed** (54 from cycle 3 + 22 new).
+- `python manage.py test e2e --pattern "e2e_*.py"`: **41 browser tests passed** in Chromium.
+- `python manage.py check` and `makemigrations --check --dry-run`: no issues.
+- `spectacular --validate --fail-on-warn`: no warnings. OpenAPI now has **22 routes** (was 21).
+- The quick start from the root README was run in a clean copy with a new virtual environment.
+  The demo script was then run in Chromium against that copy; every step showed the text it names.
+
+### Known limits
+
+- Payment is simulated. There is no real payment provider, shipping charge, tax or real email delivery.
+- An unpaid card order keeps its stock until the customer or staff cancel it.
+- Two simultaneous payments of one order are not tested. SQLite allows one writer at a time.
+- Only Chromium is tested.
+- In admin, model names, field names and order statuses are in English. The order actions
+  and messages are translated.
