@@ -3,17 +3,52 @@ Registracija, prijava, pozabljeno geslo in profil.
 Obrazci so povezani z backendom prek js/esport-api.js (apiZahteva). */
 
 
-// Pomožna funkcija za prikaz sporočila pod obrazcem
-function prikaziSporocilo(element, besedilo, uspeh) {
-    element.style.color = uspeh ? "green" : "red";
+// Sporočilo pod obrazcem. Zaradi oznake data-prevod se ob zamenjavi jezika prevede samo.
+function prikaziSporocilo(element, kljuc, uspeh) {
+    element.dataset.prevod = kljuc;
+    element.textContent = prevod(kljuc);
+    element.classList.toggle("esport-uspeh", uspeh);
+}
+
+// Besedilo brez ključa prevoda (napaka iz API-ja) ali prazno sporočilo
+function prikaziBesedilo(element, besedilo) {
+    delete element.dataset.prevod;
     element.textContent = besedilo;
+    element.classList.remove("esport-uspeh");
+}
+
+// Oddaja obrazca: med zahtevo gumb ni aktiven, napako iz API-ja izpišemo nad njim.
+// Funkcija oddaj dobi element za sporočilo in pošlje podatke.
+function obOddaji(obrazec, oddaj) {
+    const sporocilo = obrazec.querySelector(".esport-sporocilo");
+    const gumb = obrazec.querySelector("button[type='submit']");
+
+    obrazec.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        prikaziBesedilo(sporocilo, "");
+        gumb.disabled = true;
+        try {
+            await oddaj(sporocilo);
+        } catch (napaka) {
+            prikaziBesedilo(sporocilo, napaka.message);
+        } finally {
+            gumb.disabled = false;
+        }
+    });
+
+    // Napaka iz API-ja je v prejšnjem jeziku, prevoda zanjo pa nimamo
+    document.addEventListener("esport-jezik", function() {
+        if (!sporocilo.dataset.prevod) {
+            prikaziBesedilo(sporocilo, "");
+        }
+    });
 }
 
 
 // Stran, na katero se uporabnik vrne po prijavi ali registraciji (?naprej=izdelek.html?id=1).
 // Dovolimo samo strani iz mape pages, da povezava ne more voditi na tuje spletno mesto.
 const naprej = new URLSearchParams(window.location.search).get("naprej");
-const veljavenNaprej = /^[a-z-]+\.html(\?[A-Za-z0-9=&_-]*)?$/.test(naprej || "") ? naprej : null;
+const veljavenNaprej = /^[a-z-]+\.html(\?[A-Za-z0-9=&_%+.*-]*)?$/.test(naprej || "") ? naprej : null;
 
 // Cilj ohranimo tudi pri prehodu med prijavo in registracijo
 if (veljavenNaprej) {
@@ -27,45 +62,23 @@ if (veljavenNaprej) {
 const registracijaForm = document.querySelector("#registracija-form");
 
 if (registracijaForm) {
-    registracijaForm.addEventListener("submit", async function(event) {
-
-        // Preprečimo oddajo obrazca, da lahko preverimo vnesene podatke
-        event.preventDefault();
-
-        // Pridobitev vnesenih vrednosti
+    obOddaji(registracijaForm, async function(sporocilo) {
         const email = document.querySelector("#registracija-email").value.trim();
         const geslo = document.querySelector("#registracija-geslo").value;
-        const ponovitev = document.querySelector("#registracija-ponovitev").value;
 
-        // Prikazovanje sporočila o napaki ali uspehu
-        const sporocilo = document.querySelector("#registracija-sporocilo");
-        sporocilo.textContent = ""; // Izbris prejšnjega sporočila
-
-        // Preverjanje, ali se gesli ujemata
-        if (geslo !== ponovitev) {
-            prikaziSporocilo(sporocilo, "Gesli se ne ujemata.", false);
-            return;
-        }
-
-        // Preverjanje dolžine gesla
-        if (geslo.length < 8) {
-            prikaziSporocilo(sporocilo, "Geslo mora vsebovati vsaj 8 znakov.", false);
+        if (geslo !== document.querySelector("#registracija-ponovitev").value) {
+            prikaziSporocilo(sporocilo, "gesli_razlicni", false);
             return;
         }
 
         // Ustvarjanje računa na backendu (uporabnik je nato samodejno prijavljen)
-        try {
-            await apiZahteva("/auth/register/", {
-                metoda: "POST",
-                podatki: { email: email, password: geslo }
-            });
-            prikaziSporocilo(sporocilo, "Račun je ustvarjen. Preusmerjam ...", true);
-            setTimeout(() => { window.location.href = veljavenNaprej || "profil.html"; }, 800);
-        } catch (napaka) {
-            prikaziSporocilo(sporocilo, napaka.message, false);
-        }
+        await apiZahteva("/auth/register/", {
+            metoda: "POST",
+            podatki: { email: email, password: geslo }
+        });
+        prikaziSporocilo(sporocilo, "racun_ustvarjen", true);
+        setTimeout(() => { window.location.href = veljavenNaprej || "profil.html"; }, 800);
     });
-
 }
 
 
@@ -73,10 +86,7 @@ if (registracijaForm) {
 const prijavaForm = document.querySelector("#prijava-form");
 
 if (prijavaForm) {
-    prijavaForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const sporocilo = document.querySelector("#prijava-sporocilo");
+    obOddaji(prijavaForm, async function(sporocilo) {
         const email = document.querySelector("#prijava-email").value.trim();
         const geslo = document.querySelector("#prijava-geslo").value;
 
@@ -85,13 +95,17 @@ if (prijavaForm) {
                 metoda: "POST",
                 podatki: { email: email, password: geslo }
             });
-            prikaziSporocilo(sporocilo, "Prijava je uspela.", true);
-            setTimeout(() => { window.location.href = veljavenNaprej || "../index.html"; }, 600);
         } catch (napaka) {
-            prikaziSporocilo(sporocilo, "Napačen email ali geslo.", false);
+            // Pri drugih napakah (npr. napaka strežnika) podatki za prijavo niso nujno napačni
+            if (napaka.status !== 400) {
+                throw napaka;
+            }
+            prikaziSporocilo(sporocilo, "prijava_napacna", false);
+            return;
         }
+        prikaziSporocilo(sporocilo, "prijava_uspela", true);
+        setTimeout(() => { window.location.href = veljavenNaprej || "../index.html"; }, 600);
     });
-
 }
 
 
@@ -100,47 +114,32 @@ if (prijavaForm) {
 const pozabljenoForm = document.querySelector("#pozabljeno-form");
 
 if (pozabljenoForm) {
+    const novoGesloForm = document.querySelector("#novo-geslo-form");
     const parametri = new URLSearchParams(window.location.search);
     const uid = parametri.get("uid");
     const zeton = parametri.get("token");
-    const poljeEmail = document.querySelector("#pozabljeno-email");
 
     if (uid && zeton) {
-        // Email ni potreben, namesto njega vprašamo za novo geslo
-        poljeEmail.type = "password";
-        poljeEmail.placeholder = "Vnesi novo geslo";
-        poljeEmail.minLength = 8;
-        poljeEmail.previousElementSibling.innerHTML = "<b>Novo geslo</b>";
-        pozabljenoForm.querySelector(".liza-uporabnik-besedilo").textContent =
-            "Vpišite novo geslo za svoj račun.";
-        pozabljenoForm.querySelector("button[type='submit']").textContent = "Shrani novo geslo";
+        pozabljenoForm.hidden = true;
+        novoGesloForm.hidden = false;
     }
 
-    pozabljenoForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const sporocilo = document.querySelector("#pozabljeno-sporocilo");
-
-        try {
-            if (uid && zeton) {
-                await apiZahteva("/auth/password/reset/confirm/", {
-                    metoda: "POST",
-                    podatki: { uid: uid, token: zeton, new_password: poljeEmail.value }
-                });
-                prikaziSporocilo(sporocilo, "Geslo je spremenjeno. Zdaj se lahko prijavite.", true);
-            } else {
-                await apiZahteva("/auth/password/reset/", {
-                    metoda: "POST",
-                    podatki: { email: poljeEmail.value.trim() }
-                });
-                prikaziSporocilo(sporocilo,
-                    "Če račun obstaja, smo na email poslali povezavo za ponastavitev gesla.", true);
-            }
-        } catch (napaka) {
-            prikaziSporocilo(sporocilo, napaka.message, false);
-        }
+    obOddaji(pozabljenoForm, async function(sporocilo) {
+        await apiZahteva("/auth/password/reset/", {
+            metoda: "POST",
+            podatki: { email: document.querySelector("#pozabljeno-email").value.trim() }
+        });
+        prikaziSporocilo(sporocilo, "povezava_poslana", true);
     });
 
+    obOddaji(novoGesloForm, async function(sporocilo) {
+        await apiZahteva("/auth/password/reset/confirm/", {
+            metoda: "POST",
+            podatki: { uid: uid, token: zeton, new_password: document.querySelector("#novo-geslo").value }
+        });
+        novoGesloForm.reset();
+        prikaziSporocilo(sporocilo, "geslo_spremenjeno", true);
+    });
 }
 
 
@@ -159,7 +158,6 @@ if (profilForm) {
         posta: "city",
         telefon: "phone"
     };
-    const sporocilo = document.querySelector("#profil-sporocilo");
 
     function izpolniObrazec(uporabnik) {
         Object.entries(poljaProfila).forEach(([idPolja, poljeApi]) => {
@@ -170,27 +168,20 @@ if (profilForm) {
     // Neprijavljenega uporabnika preusmerimo na prijavo
     trenutniUporabnik().then(uporabnik => {
         if (!uporabnik) {
-            window.location.href = "prijava.html";
+            naPrijavo();
             return;
         }
         izpolniObrazec(uporabnik);
     });
 
-    profilForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
+    obOddaji(profilForm, async function(sporocilo) {
         const podatki = {};
         Object.entries(poljaProfila).forEach(([idPolja, poljeApi]) => {
             podatki[poljeApi] = document.getElementById(idPolja).value.trim();
         });
 
-        try {
-            const uporabnik = await apiZahteva("/auth/me/", { metoda: "PATCH", podatki: podatki });
-            izpolniObrazec(uporabnik);
-            prikaziSporocilo(sporocilo, "Spremembe so shranjene.", true);
-        } catch (napaka) {
-            prikaziSporocilo(sporocilo, napaka.message, false);
-        }
+        izpolniObrazec(await apiZahteva("/auth/me/", { metoda: "PATCH", podatki: podatki }));
+        prikaziSporocilo(sporocilo, "spremembe_shranjene", true);
     });
 
     // Gumb Prekliči vrne shranjene podatke
@@ -200,6 +191,6 @@ if (profilForm) {
         if (uporabnik) {
             izpolniObrazec(uporabnik);
         }
-        sporocilo.textContent = "";
+        prikaziBesedilo(profilForm.querySelector(".esport-sporocilo"), "");
     });
 }

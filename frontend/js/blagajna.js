@@ -1,5 +1,5 @@
 // ESPORT - BLAGAJNA
-// Podatki: GET /api/cart/ in GET /api/auth/me/, oddaja naročila: POST /api/orders/
+// Podatki: košarica iz dogodka "esport-kosarica" in GET /api/auth/me/, oddaja naročila: POST /api/orders/
 // S kartico se plača šele na strani naročila (narocilo.html).
 
 const stanjeBlagajne = document.getElementById("blagajna-stanje");
@@ -12,10 +12,11 @@ const sporociloBlagajne = document.getElementById("blagajna-sporocilo");
 // Naslov iz profila vpišemo samo enkrat, da ne prepišemo uporabnikovih sprememb
 let naslovIzpolnjen = false;
 
-function izpolniNaslov(uporabnik) {
+async function izpolniNaslov() {
     if (naslovIzpolnjen) {
         return;
     }
+    const uporabnik = await apiZahteva("/auth/me/");
     const polja = obrazecBlagajne.elements;
     polja.full_name.value = (uporabnik.first_name + " " + uporabnik.last_name).trim();
     polja.address.value = uporabnik.address;
@@ -30,15 +31,16 @@ function vrsticaBlagajne(vrstica) {
     if (!vrstica.is_available) {
         const zaloga = document.createElement("strong");
         zaloga.textContent = prevod("razprodano");
-        element.firstChild.append(" – ", zaloga);
+        element.firstChild.append(zaloga);
     }
     return element;
 }
 
-async function naloziBlagajno() {
+document.addEventListener("esport-kosarica", async function ({ detail: { kosarica, napaka: napakaKosarice } }) {
     try {
-        const [kosarica, uporabnik] = await Promise.all([apiZahteva("/cart/"), apiZahteva("/auth/me/")]);
-
+        if (napakaKosarice) {
+            throw napakaKosarice;
+        }
         // Oddaja naročila izprazni košarico in sama odpre stran naročila
         if (gumbOddaje.disabled) {
             return;
@@ -48,7 +50,7 @@ async function naloziBlagajno() {
             return;
         }
 
-        izpolniNaslov(uporabnik);
+        await izpolniNaslov();
         vrsticeBlagajne.replaceChildren(...kosarica.items.map(vrsticaBlagajne));
         skupajBlagajne.textContent = oblikujCeno(kosarica.total);
         stanjeBlagajne.hidden = true;
@@ -62,7 +64,7 @@ async function naloziBlagajno() {
         stanjeBlagajne.hidden = false;
         stanjeBlagajne.textContent = prevod("podatki_napaka") + " " + napaka.message;
     }
-}
+});
 
 obrazecBlagajne.addEventListener("submit", async function (dogodek) {
     dogodek.preventDefault();
@@ -85,16 +87,11 @@ obrazecBlagajne.addEventListener("submit", async function (dogodek) {
         gumbOddaje.disabled = false;
         // Če je naročilo zavrnil API, se je košarica ali zaloga lahko spremenila
         if (napaka.status) {
-            naloziBlagajno();
+            osveziKosarico();
         }
     }
 });
 
-// Ob zamenjavi jezika naložimo prevedena imena
 document.addEventListener("esport-jezik", function () {
     sporociloBlagajne.textContent = "";
-    naloziBlagajno();
 });
-
-// Prvo nalaganje strani (ko je jezik nastavljen tudi na backendu)
-jezikNalozen.then(naloziBlagajno);

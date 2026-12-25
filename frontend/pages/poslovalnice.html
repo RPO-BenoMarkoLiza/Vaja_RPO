@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poslovalnice | ESport</title>
+
+    <link rel="stylesheet" href="../css/esport.css">
+    <link rel="stylesheet" href="../css/marko-trgovina.css">
+    <link rel="stylesheet" href="../css/poslovalnice.css">
+    <script src="../js/esport-ogrodje.js" defer></script>
+    <script src="../js/esport-api.js" defer></script>
+    <script src="../js/marko-jezik.js" defer></script>
+    <script src="../js/marko-dostopnost.js" defer></script>
+    <script src="../js/esport-kosarica.js" defer></script>
+    <script src="../js/poslovalnice.js" defer></script>
+</head>
+
+<body class="marko-trgovina-stran">
+
+<header id="esport-glava"></header>
+
+<main class="marko-vsebina esport-sirina">
+
+    <div class="marko-orodja">
+        <h1 data-prevod="poslovalnice">Poslovalnice</h1>
+        <div class="marko-orodja-razvrsti">
+            <label for="poslovalnice-kraj" data-prevod="kraj">Kraj</label>
+            <select id="poslovalnice-kraj" class="marko-izbira">
+                <option value="" data-prevod="vsi_kraji">Vsi kraji</option>
+            </select>
+        </div>
+    </div>
+
+    <p id="poslovalnice-stanje" class="esport-stanje" aria-live="polite" data-prevod="nalagam_poslovalnice">Nalagam poslovalnice ...</p>
+
+    <ul id="poslovalnice-seznam" class="poslovalnice"></ul>
+
+    <!-- Vrstica seznama, podatke vpiše poslovalnice.js -->
+    <template id="poslovalnica">
+        <li>
+            <div>
+                <h2></h2>
+                <address></address>
+            </div>
+            <dl>
+                <div>
+                    <dt data-prevod="odpiralni_cas">Odpiralni čas</dt>
+                    <dd class="poslovalnica-cas"></dd>
+                </div>
+                <div>
+                    <dt data-prevod="telefon">Telefon</dt>
+                    <dd><a class="poslovalnica-telefon"></a></dd>
+                </div>
+            </dl>
+            <a class="poslovalnica-zemljevid marko-gumb esport-gumb-obroba" target="_blank" rel="noopener">
+                <span data-prevod="zemljevid">Pokaži na zemljevidu</span><span class="skrito"></span>
+            </a>
+        </li>
+    </template>
+
+</main>
+
+<footer id="esport-noga"></footer>
+
+</body>
+</html>

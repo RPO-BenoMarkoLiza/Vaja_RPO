@@ -69,3 +69,24 @@ msgstr "Tega naročila ni mogoče plačati s kartico."
 
 msgid "This order can no longer be cancelled."
 msgstr "Tega naročila ni več mogoče preklicati."
+
+msgid "This order has not been paid yet."
+msgstr "To naročilo še ni plačano."
+
+msgid "This step does not follow the current status of the order."
+msgstr "Ta korak ne sledi trenutnemu stanju naročila."
+
+msgid "Orders updated: %(count)d."
+msgstr "Število posodobljenih naročil: %(count)d."
+
+msgid "Mark as processing"
+msgstr "Označi kot v obdelavi"
+
+msgid "Mark as shipped"
+msgstr "Označi kot poslano"
+
+msgid "Mark as delivered"
+msgstr "Označi kot dostavljeno"
+
+msgid "Cancel and return the items to stock"
+msgstr "Prekliči in vrni izdelke na zalogo"

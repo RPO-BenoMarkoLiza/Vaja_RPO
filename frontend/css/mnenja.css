@@ -1,0 +1,56 @@
+/* ESPORT - ODDAJA MNENJA NA STRANI IZDELKA (plošča, polja in gumbi so v esport.css) */
+
+.esport-mnenje {
+    display: grid;
+    gap: 16px;
+}
+
+#mnenje-gost .marko-gumb {
+    margin-top: 12px;
+}
+
+/* Ocena: pet izbirnih gumbov v obliki zvezdic. Do izbrane so polne, ostale prazne. */
+.esport-ocenjevanje {
+    display: flex;
+    min-width: 0;
+    margin: 0 0 0 -8px;
+    padding: 0;
+    border: 0;
+}
+
+.esport-ocenjevanje legend {
+    padding: 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.esport-ocenjevanje input[type="radio"] {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    appearance: none;
+    color: var(--barva-zvezdic);
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.esport-ocenjevanje input::before {
+    content: "☆";
+}
+
+.esport-ocenjevanje input:is(:checked, :has(~ :checked))::before {
+    content: "★";
+}
+
+.esport-ocenjevanje input:hover {
+    background-color: var(--barva-vsebine);
+}
+
+/* Besedilo uporabnika: ohranimo nove vrstice, predolge besede pa prelomimo */
+.esport-mnenja li p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}

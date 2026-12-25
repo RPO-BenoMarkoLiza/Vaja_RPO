@@ -1,7 +1,7 @@
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
-from .models import Order, OrderItem, Payment
+from .models import Order, OrderItem, OrderStatusEvent, Payment
 from .payment_gateway import TEST_CARDS
 
 
@@ -21,16 +21,24 @@ class PaymentSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
+class OrderStatusEventSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderStatusEvent
+        fields = ('status', 'created_at')
+        read_only_fields = fields
+
+
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)
     payments = PaymentSerializer(many=True, read_only=True)
+    history = OrderStatusEventSerializer(many=True, read_only=True)
     total = serializers.DecimalField(max_digits=16, decimal_places=2, read_only=True)
     currency = serializers.SerializerMethodField()
 
     class Meta:
         model = Order
         fields = ('id', 'status', 'payment_method', 'payment_status', 'full_name', 'address', 'city', 'postal_code', 'country',
-                  'created_at', 'cancelled_at', 'items', 'payments', 'total', 'currency')
+                  'created_at', 'cancelled_at', 'items', 'payments', 'history', 'total', 'currency')
         read_only_fields = fields
 
     def get_currency(self, obj) -> str:

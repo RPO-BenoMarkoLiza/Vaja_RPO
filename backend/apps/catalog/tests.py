@@ -1,5 +1,8 @@
 from decimal import Decimal
+from io import StringIO
 
+from django.conf import settings
+from django.core.management import call_command
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -130,3 +133,21 @@ class CatalogTests(APITestCase):
         sl = self.client.get(url, {'category': 0}, HTTP_ACCEPT_LANGUAGE='sl')
         self.assertEqual(str(es.data['category']), 'Debe ser un entero positivo.')
         self.assertEqual(str(sl.data['category']), 'Vrednost mora biti pozitivno celo število.')
+
+
+class SeedDemoTests(APITestCase):
+
+    def test_products_have_their_own_picture_and_a_spanish_description(self):
+        call_command('seed_demo', stdout=StringIO())
+        url = reverse('catalog:product-list')
+        sl = self.client.get(url, HTTP_ACCEPT_LANGUAGE='sl').data
+        es = self.client.get(url, HTTP_ACCEPT_LANGUAGE='es').data
+
+        images = {item['image'] for item in sl}
+        self.assertEqual(len(images), 18)
+        for image in images:
+            self.assertTrue(image.startswith('/slike/izdelki/'), image)
+            self.assertTrue((settings.FRONTEND_DIR / image.lstrip('/')).is_file(), image)
+
+        slovenian = {item['id']: item['description'] for item in sl}
+        self.assertEqual([item['name'] for item in es if item['description'] == slovenian[item['id']]], [])

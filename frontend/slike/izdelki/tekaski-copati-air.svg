@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="tla" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#fafbfc"/><stop offset="1" stop-color="#e6eaef"/>
+    </radialGradient>
+    <linearGradient id="volumen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1626" stop-opacity=".26"/>
+    </linearGradient>
+    <filter id="mehko" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <clipPath id="zgornji"><path d="M64 204C56 172 58 142 64 116C68 102 84 98 93 108C104 126 128 134 149 124C162 117 170 106 178 92C184 83 196 82 203 90C224 118 254 140 290 150C326 159 350 172 354 200L354 214L64 214Z"/></clipPath>
+    <pattern id="mreza" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="2" cy="2" r="1.5" fill="#fff" opacity=".4"/><circle cx="6" cy="6" r="1.5" fill="#fff" opacity=".4"/></pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#tla)"/>
+  <ellipse cx="206" cy="254" rx="150" ry="9" fill="#1a2738" opacity="0.36" filter="url(#mehko)"/>
+  <g transform="translate(-12 -14) scale(1.05)">
+  <path d="M203 90C224 118 254 140 290 150" fill="none" stroke="#17336b" stroke-width="13" stroke-linecap="round"/>
+  <path d="M176 98C177 84 180 72 189 69C198 67 206 76 209 92L212 104L186 112Z" fill="#17336b"/>
+  <path d="M64 204C56 172 58 142 64 116C68 102 84 98 93 108C104 126 128 134 149 124C162 117 170 106 178 92C184 83 196 82 203 90C224 118 254 140 290 150C326 159 350 172 354 200L354 214L64 214Z" fill="#2f6fe4"/>
+  <g clip-path="url(#zgornji)">
+    <path d="M64 204C56 172 58 142 64 116C68 102 84 98 93 108C104 126 128 134 149 124C162 117 170 106 178 92C184 83 196 82 203 90C224 118 254 140 290 150C326 159 350 172 354 200L354 214L64 214Z" fill="url(#mreza)"/>
+    <path d="M50 90H110C100 128 114 172 150 220H50Z" fill="#17336b"/>
+    <path d="M178 90C180 130 164 176 154 220H200C204 190 228 164 270 144L200 84Z" fill="#1d4fb0"/>
+    <path d="M112 212C160 196 212 186 240 140" fill="none" stroke="#ff6250" stroke-width="12"/>
+    <path d="M280 220C288 184 316 166 360 164V220Z" fill="#17336b"/>
+    <path d="M56 150Q70 146 86 150V166Q70 162 56 166Z" fill="#ff6250"/>
+  </g>
+  <path d="M71 116C75 105 85 104 91 111C103 130 128 138 150 127C164 120 173 109 181 95" fill="none" stroke="#0f2450" stroke-width="7" stroke-linecap="round"/>
+  <path d="M64 204C56 172 58 142 64 116C68 102 84 98 93 108C104 126 128 134 149 124C162 117 170 106 178 92C184 83 196 82 203 90C224 118 254 140 290 150C326 159 350 172 354 200L354 214L64 214Z" fill="url(#volumen)"/>
+  <g fill="#17293c"><circle cx="181.5" cy="101.6" r="4.3"/><circle cx="196.8" cy="120.2" r="4.3"/><circle cx="214.5" cy="137" r="4.3"/><circle cx="234.4" cy="151.5" r="4.3"/><circle cx="256.4" cy="163.4" r="4.3"/></g>
+  <path d="M207.9 91.5L181.5 101.6M221.7 106.9L196.8 120.2M237.5 120.6L214.5 137M255.1 132.2L234.4 151.5M274.3 141.5L256.4 163.4" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M57 200C57 190 64 188 72 192C122 207 176 210 232 204C280 199 318 193 348 184C360 182 364 192 360 204C352 226 330 238 300 239H96C70 239 52 230 54 214Z" fill="#fff"/>
+  <path d="M54 214C104 228 190 228 250 220C300 213 332 206 361 200C354 226 330 238 300 239H96C70 239 53 230 54 214Z" fill="#d5deea"/>
+  <path d="M90 214h26M132 217h26M174 217h26" stroke="#2f6fe4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M56 224C68 234 82 236 96 236H300C324 236 344 226 357 211C350 234 330 246 300 247H96C72 247 58 240 56 224Z" fill="#ff6250"/>
+  </g>
+</svg>

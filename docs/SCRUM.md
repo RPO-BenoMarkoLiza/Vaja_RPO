@@ -27,7 +27,7 @@ Podrobna poročila za 2. in 3. cikel so v [POROCILA.md](POROCILA.md).
 | 2 | 21. 11.–10. 12. 2026 | Gradniki: API, baza, osnovne strani | ✅ Končano |
 | 3 | 10. 12.–21. 12. 2026 | Povezava frontenda z backendom | ✅ Končano, del nalog prenesen |
 | 4 | *določi ekipa* | Kupec lahko kupi in plača | 🔍 V pregledu |
-| 5 | *določi ekipa* | Naročilu lahko sledimo do dostave | 🕓 Načrtovano |
+| 5 | *določi ekipa* | Naročilu lahko sledimo do dostave, trgovina ima nov videz | 🔍 V pregledu |
 | 6 | *določi ekipa* | Trgovina je pripravljena za predstavitev | 🕓 Načrtovano |
 
 Obdobja ciklov 1–3 so povzeta po datumih nalog in združitev na GitHubu.
@@ -122,22 +122,43 @@ Obdobja ciklov 1–3 so povzeta po datumih nalog in združitev na GitHubu.
 | 4000 0000 0000 0002 | kartica je zavrnjena |
 | 4000 0000 0000 9995 | na kartici ni dovolj sredstev |
 
-## 5. cikel – sledenje naročilom 🕓
+## 5. cikel – sledenje naročilom in prenova videza 🔍
 
-**Cilj:** trgovina obdela naročilo do dostave, kupec pa vidi vsak korak.
+**Cilj:** trgovina obdela naročilo do dostave, kupec pa vidi vsak korak. Trgovina deluje in izgleda kot prava spletna trgovina.
 
 | ID | Naloga | GitHub | Nosilec | Točke | Stanje | Pregledal/-a |
 | --- | --- | --- | --- | :---: | --- | --- |
-| 5.1 | Stanja naročila in zgodovina sprememb | nova | Beno | 5 | Načrtovano | |
-| 5.2 | Obdelava naročil v administraciji | nova | Beno | 3 | Načrtovano | |
-| 5.3 | Časovnica naročila za kupca | nova | Liza | 3 | Načrtovano | |
-| 5.4 | Obrazec za oceno in mnenje | #45 | Liza | 3 | Načrtovano | |
-| 5.5 | Stran s poslovalnicami | #42 | Marko | 3 | Načrtovano | |
-| 5.6 | Enoten meni, prevodi in teme na vseh straneh | #20 | Marko | 5 | Načrtovano | |
+| 5.1 | Stanja naročila in zgodovina sprememb | nova | Beno | 5 | V pregledu | |
+| 5.2 | Obdelava naročil v administraciji | nova | Beno | 3 | V pregledu | |
+| 5.3 | Časovnica naročila za kupca | nova | Liza | 3 | V pregledu | |
+| 5.4 | Obrazec za oceno in mnenje | #45 | Liza | 3 | V pregledu | |
+| 5.5 | Stran s poslovalnicami | #42 | Marko | 3 | V pregledu | |
+| 5.6 | Enoten meni, prevodi in teme na vseh straneh | #20 | Marko | 5 | V pregledu | |
+| 5.7 | Prenova videza: glava, domača stran, kartice izdelkov, noga | nova | Marko | 8 | V pregledu | |
+| 5.8 | Spustna košarica z urejanjem količin | nova | Liza | 5 | V pregledu | |
+| 5.9 | Iskanje, razvrščanje in filter zaloge | nova | Marko | 3 | V pregledu | |
+| 5.10 | Slika za vsak izdelek (prej 6.1) | #18 | Marko | 5 | V pregledu | |
+| 5.11 | Španski opisi izdelkov (prej 6.2) | #22 | Marko | 2 | V pregledu | |
 
-**Predstavitev ob koncu cikla:** naročilo gre skozi obdelavo, odpremo in dostavo, kupec odda oceno.
+**Predstavitev ob koncu cikla:** spustna košarica, naročilo gre skozi obdelavo, odpremo in dostavo, kupec odda oceno.
 
-**Rezultat:** *izpolnimo ob koncu cikla*
+**Rezultat:**
+
+- Zaposleni v administraciji premika naročilo po korakih, kupec vidi časovnico s časom vsakega koraka.
+- Košarico kupec ureja v spustnem meniju na vsaki strani, razen na blagajni.
+- Vse strani imajo isto glavo in nogo, tri jezike in tri barvne teme ter delujejo na telefonu.
+- Vsak od 18 izdelkov ima svojo ilustracijo in opis v treh jezikih.
+- Kupec odda oceno in mnenje, poišče poslovalnico in razvrsti izdelke.
+- 71 testov zalednega dela in 41 testov v brskalniku uspe.
+
+**Sprememba načrta:** prenova videza je bila dodana med ciklom. Slike izdelkov in španski opisi so zato prestavljeni iz 6. cikla.
+
+**Napake, najdene in popravljene med pregledom kode:**
+
+- Gumb »+« v košarici se je med hitrim klikanjem premaknil.
+- Pri zelo hitrih klikih je starejši odgovor strežnika prepisal novo količino.
+- Dvojni klik na »Odstrani« je odstranil dva izdelka.
+- Pri 10 ali več kosih se je stran na telefonu pomikala vstran.
 
 ## 6. cikel – zaključek in predstavitev 🕓
 
@@ -145,8 +166,6 @@ Obdobja ciklov 1–3 so povzeta po datumih nalog in združitev na GitHubu.
 
 | ID | Naloga | GitHub | Nosilec | Točke | Stanje | Pregledal/-a |
 | --- | --- | --- | --- | :---: | --- | --- |
-| 6.1 | Slika za vsak izdelek | #18 | Marko | 5 | Načrtovano | |
-| 6.2 | Španski opisi izdelkov | #22 | Marko | 2 | Načrtovano | |
 | 6.3 | Testna naročila v vseh stanjih in varne nastavitve | nova | Beno | 3 | Načrtovano | |
 | 6.4 | Posodobljena dokumentacija in posnetki zaslona | nova | Beno | 3 | Načrtovano | |
 | 6.5 | Scenarij predstavitve | nova | Liza | 2 | Načrtovano | |
@@ -164,8 +183,8 @@ Obdobja ciklov 1–3 so povzeta po datumih nalog in združitev na GitHubu.
 | 2 | 42 | – | – |
 | 3 | 54 | 21 | – |
 | 4 | 63 + 13 v brskalniku | 22 | 0 od 29, vse v pregledu |
-| 5 | | | od 22 |
-| 6 | | | od 15 |
+| 5 | 71 + 41 v brskalniku | 22 | 0 od 45, vse v pregledu |
+| 6 | | | od 8 |
 
 ## Retrospektive
 
@@ -183,5 +202,5 @@ Naloge so na tabli še odprte, čeprav so narejene. Pred zaprtjem jih nosilec pr
 
 - **Backend (Beno):** #14, #19, #21, #24 (podvojena #21), #27, #29, #31, #33, #35, #37, #41, #44, #46
 - **Frontend (Marko):** #22, #26
-- **Prevod:** #67, popravljen v `es.json`; ime kategorije v `seed_demo.py` je še »Running« in ga uredi naloga 6.2
+- **Prevod:** #67, popravljen v `es.json`; ime kategorije v `seed_demo.py` je popravljeno v nalogi 5.11
 - **Testni vnosi za brisanje:** #3, #4

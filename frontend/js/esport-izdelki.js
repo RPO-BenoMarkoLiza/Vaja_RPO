@@ -1,158 +1,127 @@
-// ESPORT - SEZNAM IZDELKOV IZ BACKENDA
-// Podatki: GET /api/categories/ in GET /api/products/?category_slug=...&search=...
+// ESPORT - SEZNAM IZDELKOV
+// Podatki: GET /api/categories/ in GET /api/products/
+//
+// Vse izdelke naložimo enkrat za vsak jezik. Iščemo in razvrščamo v brskalniku, ker SQLite
+// velikih in malih črk zunaj ASCII ne izenači ("Žoga" ne bi našla "žoga").
+// Izbrani filtri so v naslovu strani: ?kategorija=nogomet&iskanje=žoga&razvrsti=cena-gor&zaloga=1
 
-const parametriStrani = new URLSearchParams(window.location.search);
-let izbranaKategorija = parametriStrani.get("kategorija") || "";
-let iskalniNiz = "";
+const filtri = new URLSearchParams(window.location.search);
 
+const razvrstitve = {
+    "ime": (a, b) => a.name.localeCompare(b.name, document.documentElement.lang),
+    "cena-gor": (a, b) => a.price - b.price,
+    "cena-dol": (a, b) => b.price - a.price,
+    "novo": (a, b) => b.id - a.id
+};
+
+const naslovSeznama = document.getElementById("izdelki-naslov");
+const seznamKategorij = document.getElementById("izdelki-kategorije");
 const seznamIzdelkov = document.getElementById("izdelki-seznam");
 const stanjeSeznama = document.getElementById("izdelki-stanje");
-const naslovSeznama = document.getElementById("izdelki-naslov");
-const filtriKategorij = document.getElementById("izdelki-kategorije");
-const poljeIskanja = document.getElementById("izdelki-iskanje");
+const steviloIzdelkov = document.getElementById("izdelki-stevilo");
+const praznoIskanje = document.getElementById("izdelki-prazno");
+const izbiraRazvrstitve = document.getElementById("izdelki-razvrsti");
+const samoNaZalogi = document.getElementById("izdelki-zaloga");
+const poljeIskanja = document.getElementById("iskanje");
 
-// Obvestilo o dodajanju v košarico, vidno na dnu zaslona
-const obvestilo = document.createElement("p");
-obvestilo.className = "esport-obvestilo";
-obvestilo.setAttribute("aria-live", "polite");
-seznamIzdelkov.after(obvestilo);
+let kategorije = [];
+let izdelki = [];
+let kartice = new Map();
 
-let zamikObvestila;
-async function dodajSKartice(idIzdelka) {
-    await dodajVKosarico(idIzdelka, 1, obvestilo);
-    clearTimeout(zamikObvestila);
-    zamikObvestila = setTimeout(() => { obvestilo.textContent = ""; }, 5000);
+// Besedilo brez velikih črk in strešic, da "zoga" najde "Žoga"
+function zaIskanje(besedilo) {
+    return besedilo.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
-// Gumbi za kategorije (prvi gumb prikaže vse izdelke)
-async function naloziKategorije() {
-    const kategorije = await apiZahteva("/categories/");
-    filtriKategorij.innerHTML = "";
+function nastaviFilter(ime, vrednost) {
+    if (vrednost) {
+        filtri.set(ime, vrednost);
+    } else {
+        filtri.delete(ime);
+    }
+    const niz = filtri.toString();
+    history.replaceState(null, "", window.location.pathname + (niz ? "?" + niz : ""));
+    oznaciMeni();
+    prikaziIzdelke();
+}
 
-    const vse = [{ slug: "", name: null }].concat(kategorije);
-    vse.forEach(kategorija => {
-        const gumb = document.createElement("button");
-        gumb.type = "button";
-        gumb.className = "esport-filter";
-        if (kategorija.name) {
-            gumb.textContent = kategorija.name;
-        } else {
-            gumb.dataset.prevod = "vsi_izdelki";
-            gumb.textContent = "Vsi izdelki";
-        }
-        gumb.setAttribute("aria-pressed", String(kategorija.slug === izbranaKategorija));
-        gumb.addEventListener("click", function () {
-            izbranaKategorija = kategorija.slug;
-            history.replaceState(null, "", kategorija.slug ? "?kategorija=" + kategorija.slug : "izdelki.html");
-            naloziKategorije();
-            naloziIzdelke();
-        });
-        filtriKategorij.appendChild(gumb);
+function prikaziIzdelke() {
+    const izbrana = filtri.get("kategorija") || "";
+    const besede = zaIskanje(filtri.get("iskanje") || "").split(/\s+/);
+    const razvrsti = razvrstitve[filtri.get("razvrsti")] || razvrstitve["ime"];
 
-        if (kategorija.slug && kategorija.slug === izbranaKategorija) {
-            naslovSeznama.removeAttribute("data-prevod");
-            naslovSeznama.textContent = kategorija.name;
-        }
+    const najdeni = izdelki
+        .filter(izdelek => !izbrana || izdelek.category.slug === izbrana)
+        .filter(izdelek => !filtri.has("zaloga") || izdelek.stock > 0)
+        .filter(izdelek => {
+            const besedilo = zaIskanje([izdelek.name, izdelek.description, izdelek.category.name].join(" "));
+            return besede.every(beseda => besedilo.includes(beseda));
+        })
+        .sort(razvrsti);
+
+    seznamIzdelkov.replaceChildren(...najdeni.map(izdelek => kartice.get(izdelek.id)));
+    steviloIzdelkov.textContent = prevod("stevilo_izdelkov") + ": " + najdeni.length;
+    praznoIskanje.hidden = najdeni.length > 0;
+
+    const kategorija = kategorije.find(ena => ena.slug === izbrana);
+    naslovSeznama.textContent = kategorija ? kategorija.name : prevod("vsi_izdelki");
+    seznamKategorij.querySelectorAll("button").forEach(gumb => {
+        gumb.setAttribute("aria-pressed", String(gumb.value === izbrana));
     });
-
-    if (!izbranaKategorija) {
-        naslovSeznama.dataset.prevod = "vsi_izdelki";
-    }
-
-    if (typeof prevediElemente === "function") {
-        prevediElemente(document);
-    }
 }
 
-// Kartica posameznega izdelka
-function karticaIzdelka(izdelek) {
-    const kartica = document.createElement("article");
-    kartica.className = "marko-izdelek";
+function gumbKategorije(oznaka, ime, stevilo) {
+    const gumb = document.createElement("button");
+    gumb.type = "button";
+    gumb.value = oznaka;
+    gumb.append(ime);
+    const napis = document.createElement("span");
+    napis.textContent = stevilo;
+    gumb.append(napis);
+    gumb.addEventListener("click", () => nastaviFilter("kategorija", oznaka));
 
-    const slika = document.createElement("img");
-    slika.src = slikaIzdelka(izdelek);
-    slika.alt = izdelek.name;
-    slika.className = "esport-izdelek-slika";
-
-    const ime = document.createElement("h3");
-    ime.textContent = izdelek.name;
-
-    const ocena = document.createElement("p");
-    ocena.className = "esport-ocena";
-    ocena.textContent = izdelek.review_count
-        ? zvezdice(izdelek.rating_average) + " (" + izdelek.review_count + ")"
-        : "";
-
-    const cena = document.createElement("p");
-    cena.className = "marko-cena";
-    cena.textContent = oblikujCeno(izdelek.price);
-
-    const povezava = document.createElement("a");
-    povezava.className = "marko-gumb";
-    povezava.href = "izdelek.html?id=" + izdelek.id;
-    povezava.dataset.prevod = "podrobnosti";
-    povezava.textContent = "Podrobnosti";
-
-    const dodaj = document.createElement("button");
-    dodaj.type = "button";
-    dodaj.className = "marko-gumb";
-    dodaj.disabled = izdelek.stock === 0;
-    dodaj.dataset.prevod = izdelek.stock > 0 ? "dodaj_v_kosarico" : "razprodano";
-    dodaj.addEventListener("click", () => dodajSKartice(izdelek.id));
-
-    const gumbi = document.createElement("div");
-    gumbi.className = "esport-gumbi";
-    gumbi.append(povezava, dodaj);
-
-    kartica.append(slika, ime, ocena, cena, gumbi);
-    return kartica;
+    const vrstica = document.createElement("li");
+    vrstica.append(gumb);
+    return vrstica;
 }
 
 async function naloziIzdelke() {
-    const parametri = new URLSearchParams();
-    if (izbranaKategorija) {
-        parametri.set("category_slug", izbranaKategorija);
-    }
-    if (iskalniNiz) {
-        parametri.set("search", iskalniNiz);
-    }
-
     try {
-        const izdelki = await apiZahteva("/products/?" + parametri.toString());
-        seznamIzdelkov.innerHTML = "";
-        izdelki.forEach(izdelek => seznamIzdelkov.appendChild(karticaIzdelka(izdelek)));
-
-        stanjeSeznama.hidden = izdelki.length > 0;
-        stanjeSeznama.dataset.prevod = "ni_izdelkov";
-        stanjeSeznama.textContent = "Ni izdelkov, ki bi ustrezali iskanju.";
-
-        if (typeof prevediElemente === "function") {
-            prevediElemente(document);
-        }
+        [kategorije, izdelki] = await Promise.all([apiZahteva("/categories/"), apiZahteva("/products/")]);
     } catch (napaka) {
         stanjeSeznama.hidden = false;
-        stanjeSeznama.textContent = "Izdelkov ni bilo mogoče naložiti: " + napaka.message;
+        stanjeSeznama.textContent = prevod("podatki_napaka") + " " + napaka.message;
+        return;
     }
+    kartice = new Map(izdelki.map(izdelek => [izdelek.id, karticaIzdelka(izdelek)]));
+    seznamKategorij.replaceChildren(
+        gumbKategorije("", prevod("vsi_izdelki"), izdelki.length),
+        ...kategorije.map(kategorija => gumbKategorije(kategorija.slug, kategorija.name,
+            izdelki.filter(izdelek => izdelek.category.slug === kategorija.slug).length)));
+    stanjeSeznama.hidden = true;
+    prikaziIzdelke();
 }
 
-// Iskanje med tipkanjem (z majhnim zamikom)
-let zamikIskanja;
-poljeIskanja.addEventListener("input", function () {
-    clearTimeout(zamikIskanja);
-    zamikIskanja = setTimeout(() => {
-        iskalniNiz = poljeIskanja.value.trim();
-        naloziIzdelke();
-    }, 300);
+poljeIskanja.value = filtri.get("iskanje") || "";
+izbiraRazvrstitve.value = filtri.get("razvrsti") in razvrstitve ? filtri.get("razvrsti") : "ime";
+samoNaZalogi.checked = filtri.has("zaloga");
+
+// Polje v glavi na tej strani filtrira že med tipkanjem, Enter pa ohrani kategorijo in razvrstitev
+poljeIskanja.addEventListener("input", () => nastaviFilter("iskanje", poljeIskanja.value.trim()));
+poljeIskanja.form.addEventListener("submit", dogodek => dogodek.preventDefault());
+izbiraRazvrstitve.addEventListener("change", () => nastaviFilter("razvrsti", izbiraRazvrstitve.value));
+samoNaZalogi.addEventListener("change", () => nastaviFilter("zaloga", samoNaZalogi.checked ? "1" : ""));
+
+document.getElementById("izdelki-pocisti").addEventListener("click", function () {
+    poljeIskanja.value = "";
+    samoNaZalogi.checked = false;
+    filtri.delete("kategorija");
+    filtri.delete("zaloga");
+    nastaviFilter("iskanje", "");
 });
 
 // Ob zamenjavi jezika naložimo prevedena imena
-document.addEventListener("esport-jezik", function () {
-    naloziKategorije();
-    naloziIzdelke();
-});
+document.addEventListener("esport-jezik", naloziIzdelke);
 
 // Prvo nalaganje strani (ko je jezik nastavljen tudi na backendu)
-(typeof jezikNalozen !== "undefined" ? jezikNalozen : Promise.resolve()).then(() => {
-    naloziKategorije();
-    naloziIzdelke();
-});
+jezikNalozen.then(naloziIzdelke);

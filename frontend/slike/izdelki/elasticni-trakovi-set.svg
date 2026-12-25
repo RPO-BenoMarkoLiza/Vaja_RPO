@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="tla" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#fafbfc"/><stop offset="1" stop-color="#e6eaef"/>
+    </radialGradient>
+    <linearGradient id="volumen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1626" stop-opacity=".26"/>
+    </linearGradient>
+    <filter id="mehko" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#tla)"/>
+  <g transform="translate(14 18) scale(.93)">
+  <g fill="none" stroke="#1a2738" opacity=".32" filter="url(#mehko)" transform="translate(4 12)"><path d="M112 104C64 319.9 336 319.9 288 104M126 104C92 242.6 308 242.6 274 104M140 104C120 168 280 168 260 104" stroke-width="14"/><path d="M52 70L98 18M348 70L302 18" stroke-width="26" stroke-linecap="round"/></g>
+  <path d="M112 104C64 319.9 336 319.9 288 104" fill="none" stroke="#12171d" stroke-width="17" stroke-linecap="round"/>
+  <path d="M112 104C64 319.9 336 319.9 288 104" fill="none" stroke="#2a333d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M112 104C64 319.9 336 319.9 288 104" fill="none" stroke="#fff" stroke-width="2" opacity=".45" transform="translate(-1 -2)"/>
+  <path d="M119 104C78 280 322 280 281 104" fill="none" stroke="#07404a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M119 104C78 280 322 280 281 104" fill="none" stroke="#0c5f6b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M119 104C78 280 322 280 281 104" fill="none" stroke="#fff" stroke-width="2" opacity=".45" transform="translate(-1 -2)"/>
+  <path d="M126 104C92 242.6 308 242.6 274 104" fill="none" stroke="#0a6a5e" stroke-width="13" stroke-linecap="round"/>
+  <path d="M126 104C92 242.6 308 242.6 274 104" fill="none" stroke="#12a08f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M126 104C92 242.6 308 242.6 274 104" fill="none" stroke="#fff" stroke-width="2" opacity=".45" transform="translate(-1 -2)"/>
+  <path d="M133 104C106 205.3 294 205.3 267 104" fill="none" stroke="#2f9f90" stroke-width="11" stroke-linecap="round"/>
+  <path d="M133 104C106 205.3 294 205.3 267 104" fill="none" stroke="#5fdccb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M133 104C106 205.3 294 205.3 267 104" fill="none" stroke="#fff" stroke-width="2" opacity=".45" transform="translate(-1 -2)"/>
+  <path d="M140 104C120 168 280 168 260 104" fill="none" stroke="#c98500" stroke-width="9" stroke-linecap="round"/>
+  <path d="M140 104C120 168 280 168 260 104" fill="none" stroke="#ffb524" stroke-width="6" stroke-linecap="round"/>
+  <path d="M140 104C120 168 280 168 260 104" fill="none" stroke="#fff" stroke-width="2" opacity=".45" transform="translate(-1 -2)"/>
+  <path d="M140 98v14M260 98v14M133 98v14M267 98v14M126 98v14M274 98v14M119 98v14M281 98v14M112 98v14M288 98v14" stroke="#2a333d" stroke-width="6" stroke-linecap="round"/>
+  <g transform="">
+    <path d="M126 92L58 62M126 92L92 26" fill="none" stroke="#12a08f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M52 70L98 18" stroke="#2a333d" stroke-width="25" stroke-linecap="round"/>
+    <path d="M56 58L88 22" stroke="#66727f" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="126" cy="94" r="15" fill="none" stroke="#a9b4bf" stroke-width="6"/>
+  </g>
+  <g transform="translate(400 0) scale(-1 1)">
+    <path d="M126 92L58 62M126 92L92 26" fill="none" stroke="#12a08f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M52 70L98 18" stroke="#2a333d" stroke-width="25" stroke-linecap="round"/>
+    <path d="M56 58L88 22" stroke="#66727f" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="126" cy="94" r="15" fill="none" stroke="#a9b4bf" stroke-width="6"/>
+  </g>
+  </g>
+</svg>

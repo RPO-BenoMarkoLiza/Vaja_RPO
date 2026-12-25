@@ -112,6 +112,19 @@ Table "orders_orderitem" {
   }
 }
 
+Table "orders_orderstatusevent" {
+  "id" INTEGER [pk, not null]
+  "status" varchar(12) [not null]
+  "created_at" datetime [not null]
+  "changed_by_id" bigint
+  "order_id" bigint [not null]
+
+  indexes {
+    ("changed_by_id") [name: 'orders_orderstatusevent_changed_by_id_fea60226']
+    ("order_id") [name: 'orders_orderstatusevent_order_id_c81bad02']
+  }
+}
+
 Table "orders_payment" {
   "id" INTEGER [pk, not null]
   "status" varchar(12) [not null]
@@ -131,4 +144,6 @@ Ref: "catalog_product"."category_id" > "catalog_category"."id"
 Ref: "orders_order"."user_id" > "accounts_user"."id"
 Ref: "orders_orderitem"."order_id" > "orders_order"."id"
 Ref: "orders_orderitem"."product_id" > "catalog_product"."id"
+Ref: "orders_orderstatusevent"."changed_by_id" > "accounts_user"."id"
+Ref: "orders_orderstatusevent"."order_id" > "orders_order"."id"
 Ref: "orders_payment"."order_id" > "orders_order"."id"

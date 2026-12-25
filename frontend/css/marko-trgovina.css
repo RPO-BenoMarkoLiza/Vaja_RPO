@@ -1,590 +1,552 @@
+/* MARKO - SPLETNA TRGOVINA
+   Začetna stran, seznam in podrobnosti izdelkov (barve in gumbi so v esport.css) */
 
-/* MARKO - SPLETNA TRGOVINA */
-
-/* Splošna nastavitev */
-* {
-    box-sizing: border-box;
-}
-
-/* Ozadje in postavitev strani */
-.marko-trgovina-stran {
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    min-height: 100vh;
-    background: #e3e6ea;
-    color: #555;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Glava spletne trgovine */
-.marko-glava {
-    background-color: white;
-    padding: 25px;
-    text-align: center;
-    border-bottom: 3px solid #476fde;
-}
-
-.marko-glava h1 {
-    color: #476fde;
-    margin: 0 0 10px 0;
-}
-
-.marko-glava p {
-    margin: 0;
-}
-
-/* Glavna vsebina */
 .marko-vsebina {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 30px 20px;
     flex: 1;
+    padding-top: 32px;
 }
 
-/* Uvodni del trgovine */
-.marko-uvod {
-    background-color: white;
-    border-radius: 12px;
-    padding: 45px 30px;
-    text-align: center;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-    margin-bottom: 30px;
-}
-
-.marko-uvod h2 {
-    color: #476fde;
-    margin-top: 0;
-}
-
-.marko-uvod p {
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-/* Gumb */
-.marko-gumb {
-    display: inline-block;
-    background-color: #476fde;
-    color: white;
-    padding: 16px 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    cursor: pointer;
-    opacity: 0.9;
-    font-size: 16px;
-}
-
-.marko-gumb:hover {
-    opacity: 1;
-}
-
-/* Ponudba izdelkov */
-.marko-ponudba {
-    background-color: white;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-}
-
-.marko-ponudba h2 {
-    color: #476fde;
-    margin-top: 0;
-}
-
-/* Noga spletne trgovine */
-.marko-noga {
-    background-color: #f1f5f9;
-    text-align: center;
-    padding: 15px;
-    border-top: 1px solid #ddd;
-}
-
-/* Prilagoditev za manjše zaslone */
-@media (max-width: 480px) {
-    .marko-glava {
-        padding: 20px 15px;
-    }
-
-    .marko-vsebina {
-        padding: 15px 10px;
-    }
-
-    .marko-uvod {
-        padding: 25px 20px;
-    }
-
-    .marko-ponudba {
-        padding: 20px;
-    }
-}
-
-/* Seznam izdelkov */
+/* KARTICA IZDELKA */
 .marko-izdelki {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
-/* Kartica posameznega izdelka */
 .marko-izdelek {
-    background-color: #f1f5f9;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 20px;
+    position: relative;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--barva-roba);
+    border-radius: 8px;
+    background-color: var(--barva-vsebine);
+    transition: border-color 0.15s;
+}
+
+.marko-izdelek:hover {
+    border-color: var(--barva-besedila-tiha);
+}
+
+.marko-izdelek-povezava {
+    color: var(--barva-besedila);
+    text-decoration: none;
+}
+
+/* Obroba fokusa mora biti znotraj kartice, ker ta skrije vse, kar sega čez rob */
+.marko-trgovina-stran .marko-izdelek-povezava:focus-visible {
+    outline-offset: -3px;
+}
+
+.marko-izdelek img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: var(--barva-slike);
 }
 
 .marko-izdelek h3 {
-    color: #476fde;
-    margin-top: 0;
+    margin: 14px 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-wrap: balance;
 }
 
-.marko-izdelek p {
-    line-height: 1.5;
-}
-
-/* Cena izdelka */
-.marko-cena {
-    font-size: 20px;
-    font-weight: bold;
-    color: #476fde;
-}
-
-/* Gumb za podrobnosti izdelka */
-.marko-izdelek .marko-gumb {
-    border: none;
-    margin-top: auto;
-    font-family: inherit;
-    text-align: center;
-}
-
-/* Prikaz izdelkov na telefonu */
-@media (max-width: 480px) {
-    .marko-izdelki {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Navigacijski meni */
-.marko-menu {
-    background-color: #476fde;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 30px;
-    gap: 15px;
-}
-
-/* Skupini povezav v meniju */
-.marko-menu-ponudba,
-.marko-menu-uporabnik {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-/* Povezave navigacijskega menija */
-.marko-menu a {
-    color: white;
-    text-decoration: none;
-    padding: 12px 16px;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-/* Efekt ob premiku miške */
-.marko-menu a:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-/* Prilagoditev menija za manjše zaslone */
-@media (max-width: 768px) {
-    .marko-menu {
-        flex-direction: column;
-        padding: 10px;
-    }
-
-    .marko-menu-ponudba,
-    .marko-menu-uporabnik {
-        justify-content: center;
-    }
-}
-
-/* Podrobnosti posameznega izdelka */
-.marko-podrobnosti {
-    background-color: white;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-}
-
-.marko-podrobnosti h2,
-.marko-podrobnosti h3 {
-    color: #476fde;
-}
-
-.marko-podrobnosti p {
-    line-height: 1.6;
-}
-
-.marko-podrobnosti hr {
-    border: 0;
-    border-top: 1px solid #ddd;
-    margin: 25px 0;
-}
-
-/* Povezava za vrnitev na ponudbo */
-.marko-nazaj {
-    color: #2563eb;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.marko-nazaj:hover {
+.marko-izdelek-povezava:hover h3 {
     text-decoration: underline;
 }
 
-/* Prilagoditev za manjše zaslone */
-@media (max-width: 480px) {
-    .marko-podrobnosti {
-        padding: 20px;
+.marko-izdelek-podatki {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 4px 16px 0;
+    color: var(--barva-besedila-tiha);
+    font-size: 14px;
+}
+
+.marko-izdelek-nakup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding: 12px 12px 12px 16px;
+}
+
+.marko-izdelek-nakup .marko-cena {
+    font-size: 20px;
+}
+
+.marko-izdelek .esport-gumb-ikona {
+    width: 48px;
+    padding: 0;
+}
+
+.marko-izdelek-oznaka {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: var(--barva-gumba);
+    color: var(--barva-gumba-besedilo);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ZAČETNA STRAN */
+.marko-uvod {
+    display: grid;
+    grid-template-columns: 1fr 560px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--barva-menija);
+    color: var(--barva-menija-besedilo);
+}
+
+/* V tej temi je ozadje strani enako ozadju uvoda */
+html[data-tema="kontrast"] .marko-uvod {
+    border: 1px solid var(--barva-roba);
+}
+
+.marko-uvod-besedilo {
+    align-self: center;
+    padding: 40px 48px;
+}
+
+.marko-uvod h1 {
+    max-width: 12em;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+.marko-uvod p {
+    max-width: 30em;
+    margin: 16px 0 28px;
+    color: var(--barva-menija-tiha);
+    font-size: 18px;
+}
+
+.marko-uvod .marko-gumb {
+    min-height: 48px;
+    padding: 8px 28px;
+    background-color: var(--barva-menija-besedilo);
+    color: var(--barva-menija);
+}
+
+.marko-uvod .marko-gumb:focus-visible {
+    outline-color: var(--barva-menija-besedilo);
+}
+
+.marko-uvod img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.marko-dejstva {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--barva-roba);
+}
+
+.marko-dejstva li {
+    display: flex;
+    gap: 14px;
+}
+
+.marko-dejstva .esport-ikona {
+    width: 28px;
+    height: 28px;
+    color: var(--barva-primarna);
+}
+
+.marko-dejstva p {
+    color: var(--barva-besedila-tiha);
+    font-size: 15px;
+}
+
+/* Trije ocenjeni izdelki zapolnijo celo vrsto */
+@media (min-width: 1101px) {
+    #domov-ocenjeno .marko-izdelki:has(> :nth-child(3):last-child) {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-/* Širina ponudbe kategorij na začetni strani */
-.marko-ponudba-kategorije {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 18px;
+/* Razdelek z naslovom */
+.marko-ponudba {
+    margin-top: 48px;
 }
 
-/* Seznam kategorij */
+.marko-ponudba h2 {
+    margin-bottom: 20px;
+}
+
+.marko-ponudba-glava {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
 .marko-kategorije {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
 }
 
-/* Kartica posamezne kategorije */
 .marko-kategorija {
-    background-color: #f1f5f9;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 10px;
-    text-align: center;
+    color: var(--barva-besedila);
     text-decoration: none;
-    color: #476fde;
-    transition: transform 0.2s;
 }
 
-/* Slika kategorije */
 .marko-kategorija img {
+    display: block;
     width: 100%;
-    height: 115px;
-    object-fit: cover;
-    border-radius: 6px;
+    height: auto;
+    border-radius: 8px;
 }
 
-/* Naslov kategorije */
 .marko-kategorija h3 {
+    margin-top: 10px;
     font-size: 16px;
-    margin: 8px 0 2px 0;
+    font-weight: 600;
 }
 
-/* Efekt ob premiku miške */
-.marko-kategorija:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+.marko-kategorija:hover h3 {
+    text-decoration: underline;
 }
 
-/* Prilagoditev kategorij za tablice */
-@media (max-width: 768px) {
+/* SEZNAM IZDELKOV: levo kategorije, desno izdelki */
+.marko-seznam {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+}
+
+.marko-seznam .marko-izdelki {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.marko-filtri {
+    position: sticky;
+    top: 148px;
+    align-self: start;
+}
+
+.marko-filtri h2 {
+    margin: 8px 0 12px;
+    font-size: 16px;
+}
+
+.marko-filtri button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--barva-besedila);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.marko-filtri button:hover {
+    background-color: var(--barva-kartice);
+}
+
+.marko-filtri button span {
+    color: var(--barva-besedila-tiha);
+}
+
+.marko-filtri button[aria-pressed="true"] {
+    background-color: var(--barva-primarna-svetla);
+    color: var(--barva-primarna);
+    font-weight: 600;
+}
+
+.marko-filtri button[aria-pressed="true"] span {
+    color: inherit;
+}
+
+.marko-orodja {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+}
+
+.marko-orodja h1 {
+    flex-basis: 100%;
+}
+
+#izdelki-stevilo {
+    margin-right: auto;
+    color: var(--barva-besedila-tiha);
+}
+
+.marko-orodja-zaloga,
+.marko-orodja-razvrsti {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.marko-orodja-razvrsti select {
+    min-width: 0;
+}
+
+.marko-orodja-zaloga {
+    cursor: pointer;
+}
+
+/* PODROBNOSTI IZDELKA */
+.esport-drobtine ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    color: var(--barva-besedila-tiha);
+    font-size: 15px;
+}
+
+.esport-drobtine li + li::before {
+    content: "/";
+    margin: 0 10px;
+}
+
+.esport-drobtine a:not(:hover) {
+    text-decoration: none;
+}
+
+.marko-podrobnosti {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.marko-podrobnosti > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: var(--barva-slike);
+}
+
+.marko-podrobnosti .marko-cena {
+    margin: 16px 0;
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.esport-ocena {
+    margin-top: 8px;
+    color: var(--barva-besedila-tiha);
+}
+
+#izdelek-zaloga {
+    margin-top: 20px;
+}
+
+.marko-nakup {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+    margin-top: 12px;
+}
+
+.marko-nakup label {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.marko-nakup .esport-kolicina {
+    height: 48px;
+}
+
+.marko-nakup .esport-kolicina button {
+    width: 42px;
+}
+
+.marko-podrobnosti .esport-sporocilo {
+    margin-top: 10px;
+}
+
+.marko-pogoji {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--barva-roba);
+    color: var(--barva-besedila-tiha);
+    font-size: 15px;
+}
+
+.marko-pogoji li + li {
+    margin-top: 6px;
+}
+
+#izdelek-ni-mnenj {
+    color: var(--barva-besedila-tiha);
+}
+
+.esport-mnenja li {
+    padding: 16px 0;
+    border-top: 1px solid var(--barva-roba);
+}
+
+.esport-mnenja li p:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 4px;
+}
+
+.esport-mnenja li p:first-child > :last-child {
+    color: var(--barva-besedila-tiha);
+    font-size: 14px;
+}
+
+/* TABLICA IN TELEFON */
+@media (max-width: 1100px) {
+    .marko-uvod {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .marko-uvod h1 {
+        font-size: 38px;
+    }
+
     .marko-kategorije {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .marko-izdelki {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .marko-seznam {
+        grid-template-columns: 190px 1fr;
+        gap: 24px;
+    }
+
+    .marko-seznam .marko-izdelki {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Prilagoditev kategorij za telefone */
-@media (max-width: 480px) {
-    .marko-kategorije {
-        grid-template-columns: 1fr;
- 
+@media (max-width: 768px) {
+    .marko-vsebina {
+        padding-top: 20px;
     }
-}
-    /* Izbirni meni za jezik */
-.marko-izbira {
-    background-color: white;
-    color: #555;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 8px 12px;
-    font-family: inherit;
-    font-size: 15px;
-    cursor: pointer;
-}
 
-/* Poravnava elementov v uporabniškem meniju */
-.marko-menu-uporabnik {
-    align-items: center;
-}
-
-/* Oznaka izbirnega menija */
-.marko-menu-uporabnik label {
-    color: white;
-    font-size: 15px;
-}
-/* Privzeta barvna tema */
-:root {
-    --barva-primarna: #476fde;
-    --barva-ozadja: #e3e6ea;
-    --barva-vsebine: #ffffff;
-    --barva-kartice: #f1f5f9;
-    --barva-besedila: #555555;
-    --barva-menija: #476fde;
-    --barva-menija-besedilo: #ffffff;
-    --barva-gumba-besedilo: #ffffff;
-    --barva-roba: #dddddd;
-}
-
-/* Visokokontrastna tema */
-html[data-tema="kontrast"] {
-    --barva-primarna: #ffff00;
-    --barva-ozadja: #000000;
-    --barva-vsebine: #151515;
-    --barva-kartice: #222222;
-    --barva-besedila: #ffff00;
-    --barva-menija: #000000;
-    --barva-menija-besedilo: #ffff00;
-    --barva-gumba-besedilo: #000000;
-    --barva-roba: #ffff00;
-}
-/* Monokromatska tema */
-html[data-tema="mono"] {
-    --barva-primarna: #222222;
-    --barva-ozadja: #dddddd;
-    --barva-vsebine: #ffffff;
-    --barva-kartice: #eeeeee;
-    --barva-besedila: #333333;
-    --barva-menija: #333333;
-    --barva-menija-besedilo: #ffffff;
-    --barva-gumba-besedilo: #ffffff;
-    --barva-roba: #aaaaaa;
-}
-
-/* Uporaba barvne teme */
-
-.marko-trgovina-stran {
-    background-color: var(--barva-ozadja);
-    color: var(--barva-besedila);
-}
-
-.marko-glava,
-.marko-uvod,
-.marko-ponudba,
-.marko-podrobnosti {
-    background-color: var(--barva-vsebine);
-}
-
-.marko-glava {
-    border-bottom-color: var(--barva-primarna);
-}
-
-.marko-glava h1,
-.marko-uvod h2,
-.marko-ponudba h2,
-.marko-izdelek h3,
-.marko-podrobnosti h2,
-.marko-podrobnosti h3,
-.marko-cena,
-.marko-nazaj {
-    color: var(--barva-primarna);
-}
-
-.marko-menu {
-    background-color: var(--barva-menija);
-    border-bottom: 1px solid var(--barva-roba);
-}
-
-.marko-menu a,
-.marko-menu-uporabnik label {
-    color: var(--barva-menija-besedilo);
-}
-
-.marko-kategorija,
-.marko-izdelek {
-    background-color: var(--barva-kartice);
-    color: var(--barva-primarna);
-    border-color: var(--barva-roba);
-}
-
-.marko-gumb {
-    background-color: var(--barva-primarna);
-    color: var(--barva-gumba-besedilo);
-}
-
-.marko-noga {
-    background-color: var(--barva-kartice);
-    border-color: var(--barva-roba);
-}
-
-.marko-izbira {
-    background-color: var(--barva-vsebine);
-    color: var(--barva-besedila);
-    border-color: var(--barva-roba);
-}
-
-/* Vidna označitev pri navigaciji s tipkovnico */
-.marko-trgovina-stran a:focus-visible,
-.marko-trgovina-stran button:focus-visible,
-.marko-trgovina-stran select:focus-visible,
-.marko-trgovina-stran input:focus-visible {
-    outline: 3px solid var(--barva-primarna);
-    outline-offset: 3px;
-}
-
-.marko-menu a:focus-visible,
-.marko-menu select:focus-visible {
-    outline-color: var(--barva-menija-besedilo);
-}
-/* Poudarjen okvir pri visokem kontrastu */
-html[data-tema="kontrast"] .marko-ponudba {
-    border: 1px solid var(--barva-roba);
-}
-
-
-/* ESPORT - SEZNAM IN PODROBNOSTI IZDELKOV IZ BACKENDA */
-.esport-orodja {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.esport-filtri {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.esport-filter {
-    border: 1px solid var(--barva-primarna);
-    background: var(--barva-vsebine);
-    color: var(--barva-primarna);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font: inherit;
-    cursor: pointer;
-}
-
-.esport-filter[aria-pressed="true"] {
-    background: var(--barva-primarna);
-    color: var(--barva-gumba-besedilo);
-}
-
-.esport-iskanje {
-    min-width: 220px;
-}
-
-.esport-stanje {
-    text-align: center;
-}
-
-.esport-izdelek-slika {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.esport-ocena {
-    color: #e0a100;
-    min-height: 1em;
-}
-
-.esport-podrobnosti-mreza {
-    display: grid;
-    grid-template-columns: minmax(200px, 1fr) 2fr;
-    gap: 24px;
-    align-items: start;
-}
-
-.esport-podrobnosti-slika {
-    width: 100%;
-    border-radius: 10px;
-}
-
-.esport-mnenja {
-    list-style: none;
-    padding: 0;
-}
-
-.esport-mnenja li {
-    border-bottom: 1px solid var(--barva-roba);
-    padding: 8px 0;
-}
-
-@media (max-width: 700px) {
-    .esport-podrobnosti-mreza {
+    .marko-uvod {
         grid-template-columns: 1fr;
     }
-}
 
-/* ESPORT - DODAJANJE V KOŠARICO */
-button.marko-gumb {
-    border: none;
-    font-family: inherit;
-}
+    .marko-uvod-besedilo {
+        padding: 28px 20px;
+    }
 
-.marko-gumb:disabled,
-.marko-gumb[aria-disabled="true"] {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
+    .marko-uvod h1 {
+        font-size: 32px;
+    }
 
-.esport-gumbi {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: auto;
-}
+    .marko-uvod p {
+        margin: 12px 0 20px;
+        font-size: 16px;
+    }
 
-.esport-nakup {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-}
+    .marko-uvod img {
+        height: 220px;
+        order: -1;
+    }
 
-.esport-kolicina {
-    width: 90px;
-}
+    .marko-dejstva {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px 0;
+    }
 
-.esport-sporocilo {
-    font-weight: bold;
-}
+    .marko-ponudba {
+        margin-top: 36px;
+    }
 
-/* Obvestilo na dnu zaslona; prazno ni vidno */
-.esport-obvestilo {
-    position: fixed;
-    bottom: 20px;
-    left: 10px;
-    right: 10px;
-    width: fit-content;
-    margin: 0 auto;
-    border-radius: 6px;
-    background-color: var(--barva-primarna);
-    color: var(--barva-gumba-besedilo);
-    text-align: center;
-}
+    .marko-kategorije,
+    .marko-izdelki {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
 
-.esport-obvestilo:not(:empty) {
-    padding: 14px 20px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    .marko-seznam {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .marko-seznam .marko-izdelki {
+        gap: 12px;
+    }
+
+    /* Kategorije so v eni vrstici, ki se pomika vstran */
+    .marko-filtri {
+        position: static;
+    }
+
+    .marko-filtri h2 {
+        display: none;
+    }
+
+    .marko-filtri ul {
+        display: flex;
+        gap: 8px;
+        margin: 0 -16px;
+        padding: 4px 16px;
+        overflow-x: auto;
+    }
+
+    .marko-filtri button {
+        gap: 8px;
+        border: 1px solid var(--barva-roba);
+        white-space: nowrap;
+    }
+
+    .marko-izdelek h3 {
+        margin: 10px 10px 0;
+        font-size: 15px;
+    }
+
+    .marko-izdelek-podatki {
+        margin: 4px 10px 0;
+        font-size: 13px;
+    }
+
+    .marko-izdelek-nakup {
+        padding: 8px 8px 8px 10px;
+    }
+
+    .marko-izdelek-nakup .marko-cena {
+        font-size: 17px;
+    }
+
+    .marko-izdelek .esport-gumb-ikona {
+        width: 44px;
+    }
+
+    .marko-podrobnosti {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 }

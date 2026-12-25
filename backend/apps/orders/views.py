@@ -20,7 +20,7 @@ class OrderListCreateView(generics.GenericAPIView):
 
     @extend_schema(responses=OrderSerializer(many=True))
     def get(self, request):
-        orders = Order.objects.filter(user=request.user).prefetch_related('items', 'payments')
+        orders = Order.objects.filter(user=request.user).prefetch_related('items', 'payments', 'history')
         return Response(OrderSerializer(orders, many=True).data)
 
     @extend_schema(request=CheckoutSerializer, responses={201: OrderSerializer},
@@ -37,7 +37,7 @@ class OrderDetailView(generics.RetrieveAPIView):
     serializer_class = OrderSerializer
 
     def get_queryset(self):
-        return Order.objects.filter(user=self.request.user).prefetch_related('items', 'payments')
+        return Order.objects.filter(user=self.request.user).prefetch_related('items', 'payments', 'history')
 
 
 @extend_schema(

@@ -1,76 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="sl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registracija | ESport</title>
 
-    <title>Registracija</title>
-
+    <link rel="stylesheet" href="../css/esport.css">
+    <link rel="stylesheet" href="../css/marko-trgovina.css">
     <link rel="stylesheet" href="../css/liza-uporabnik.css">
+    <script src="../js/esport-ogrodje.js" defer></script>
     <script src="../js/esport-api.js" defer></script>
+    <script src="../js/marko-jezik.js" defer></script>
+    <script src="../js/marko-dostopnost.js" defer></script>
+    <script src="../js/esport-kosarica.js" defer></script>
     <script src="../js/liza-uporabnik.js" defer></script>
 </head>
 
-<body class="liza-uporabnik-stran">
+<body class="marko-trgovina-stran">
 
-<div>
+<header id="esport-glava"></header>
 
-    <form id="registracija-form" class="liza-uporabnik-obrazec" action="#" method="post">
-        <div class="liza-uporabnik-vsebina">
-            <h1 class="liza-uporabnik-naslov">Registracija</h1>
+<main class="marko-vsebina esport-sirina">
 
-            <p class="liza-uporabnik-besedilo">
-                Izpolnite podatke, da si ustvarite račun.
-            </p>
+    <div class="liza-uporabnik-okvir">
+        <h1 data-prevod="registracija">Registracija</h1>
+        <p class="liza-uporabnik-besedilo" data-prevod="registracija_opis">Izpolnite podatke, da si ustvarite račun.</p>
 
-            <hr class="liza-uporabnik-locilo">
+        <form id="registracija-form" method="post">
+            <div class="esport-polje">
+                <label for="registracija-email" data-prevod="eposta">E-pošta</label>
+                <input id="registracija-email" name="email" type="email" autocomplete="username" required>
+            </div>
+            <div class="esport-polje">
+                <label for="registracija-geslo" data-prevod="geslo">Geslo</label>
+                <input id="registracija-geslo" name="password" type="password" autocomplete="new-password"
+                       minlength="8" aria-describedby="registracija-pravilo" required>
+                <small id="registracija-pravilo" data-prevod="geslo_pravilo">Vsaj 8 znakov, ne samo številke.</small>
+            </div>
+            <div class="esport-polje">
+                <label for="registracija-ponovitev" data-prevod="ponovite_geslo">Ponovite geslo</label>
+                <input id="registracija-ponovitev" name="password_repeat" type="password" autocomplete="new-password" required>
+            </div>
 
-            <label for="email"><b>Email</b></label>
-            <input id="registracija-email" type="email" placeholder="Vnesi email" name="email" id="email" class="liza-uporabnik-vnos" required>
+            <p class="esport-sporocilo" aria-live="polite"></p>
+            <button type="submit" class="marko-gumb" data-prevod="registracija">Registracija</button>
+        </form>
 
-            <label for="psw"><b>Geslo</b></label>
-            <input id="registracija-geslo" type="password" placeholder="Vnesi geslo" name="password" id="psw" class="liza-uporabnik-vnos" minlength="8" required>
+        <p class="liza-uporabnik-spodaj">
+            <span data-prevod="imate_racun">Že imate račun?</span>
+            <a href="prijava.html" data-prevod="prijava">Prijava</a>
+        </p>
+    </div>
 
-            <label for="psw-repeat"><b>Ponovite geslo</b></label>
-            <input id="registracija-ponovitev"
-                type="password"
-                placeholder="Ponovite geslo"
-                name="password_repeat"
-                id="psw-repeat"
-                class="liza-uporabnik-vnos"
-                required
-            >
+</main>
 
-            <hr class="liza-uporabnik-locilo">
-
-            <p class="liza-uporabnik-besedilo">
-                Z ustvarjanjem tega računa se strinjate s
-                <a href="#" class="liza-uporabnik-povezava">
-                    pogoji in zasebnostjo
-                </a>.
-            </p>
-
-            <!-- prikaz opozorila o napačnem vnosu gesla ali emaila -->
-            <p id="registracija-sporocilo" role="alert" aria-live="polite"></p>  
-            <button type="submit" class="liza-uporabnik-gumb"> Registracija
-            </button>
-
-        </div>
-
-        <div class="liza-uporabnik-spodaj">
-            <p>
-                Že imate račun?
-                <a href="prijava.html" class="liza-uporabnik-povezava">
-                    Prijava
-                </a>.
-            </p>
-        </div>
-
-    </form>
-
-</div>
+<footer id="esport-noga"></footer>
 
 </body>
 </html>

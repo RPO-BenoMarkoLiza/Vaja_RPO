@@ -6,95 +6,109 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Podrobnosti izdelka | ESport</title>
 
+    <link rel="stylesheet" href="../css/esport.css">
     <link rel="stylesheet" href="../css/marko-trgovina.css">
+    <link rel="stylesheet" href="../css/mnenja.css">
+    <script src="../js/esport-ogrodje.js" defer></script>
     <script src="../js/esport-api.js" defer></script>
     <script src="../js/marko-jezik.js" defer></script>
     <script src="../js/marko-dostopnost.js" defer></script>
+    <script src="../js/esport-kosarica.js" defer></script>
     <script src="../js/marko-izdelek.js" defer></script>
 </head>
 
 <body class="marko-trgovina-stran">
 
-<header class="marko-glava">
-    <h1>ESport</h1>
-    <p data-prevod="opis_trgovine">Spletna trgovina s športno opremo</p>
-</header>
+<header id="esport-glava"></header>
 
-<nav class="marko-menu" aria-label="Glavni meni">
+<main class="marko-vsebina esport-sirina">
 
-    <div class="marko-menu-ponudba">
-        <a href="../index.html" data-prevod="domov">Domov</a>
-        <a href="izdelki.html" data-prevod="izdelki">Izdelki</a>
-    </div>
+    <p id="izdelek-stanje" class="esport-stanje" aria-live="polite" data-prevod="nalagam_izdelek">Nalagam izdelek ...</p>
 
-    <div class="marko-menu-uporabnik">
-        <a href="prijava.html" data-prevod="prijava" data-seja="prijava">Prijava</a>
-        <a href="registracija.html" data-prevod="registracija" data-seja="registracija">Registracija</a>
-        <a href="kosarica.html" data-prevod="kosarica">Košarica</a>
+    <div id="izdelek-vsebina" hidden>
 
-        <label for="izbira-jezika" data-prevod="jezik">Jezik</label>
-        <select id="izbira-jezika" class="marko-izbira">
-            <option value="sl">Slovenščina</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-        </select>
+        <nav class="esport-drobtine">
+            <ol>
+                <li><a href="../index.html" data-prevod="domov">Domov</a></li>
+                <li><a id="izdelek-kategorija"></a></li>
+                <li id="izdelek-pot" aria-current="page"></li>
+            </ol>
+        </nav>
 
-        <label for="izbira-teme" data-prevod="tema">Tema</label>
-        <select id="izbira-teme" class="marko-izbira">
-            <option value="obicajna" data-prevod="obicajna">Običajna</option>
-            <option value="kontrast" data-prevod="kontrast">Visok kontrast</option>
-            <option value="mono" data-prevod="mono">Monokromatska</option>
-        </select>
-    </div>
-
-</nav>
-
-<main class="marko-vsebina">
-
-    <section class="marko-podrobnosti esport-podrobnosti">
-
-        <a href="izdelki.html" class="marko-nazaj" data-prevod="nazaj">&larr; Nazaj na izdelke</a>
-
-        <div class="esport-podrobnosti-mreza">
-            <img id="izdelek-slika" class="esport-podrobnosti-slika" src="" alt="" hidden>
+        <div class="marko-podrobnosti">
+            <img id="izdelek-slika" src="" alt="" width="400" height="300">
 
             <div>
-                <h2 id="izdelek-ime">Podrobnosti izdelka</h2>
+                <h1 id="izdelek-ime"></h1>
                 <p id="izdelek-ocena" class="esport-ocena"></p>
-                <p id="izdelek-opis"></p>
-
-                <hr>
-
-                <h3 data-prevod="informacije">Informacije o izdelku</h3>
-
-                <p><strong data-prevod="kategorija">Kategorija</strong>: <span id="izdelek-kategorija"></span></p>
-                <p><strong data-prevod="zaloga">Zaloga</strong>: <span id="izdelek-zaloga"></span></p>
-
                 <p id="izdelek-cena" class="marko-cena"></p>
+                <p id="izdelek-opis"></p>
+                <p id="izdelek-zaloga"></p>
 
-                <form id="izdelek-nakup" class="esport-nakup">
+                <form id="izdelek-nakup" class="marko-nakup">
                     <label for="izdelek-kolicina" data-prevod="kolicina">Količina</label>
-                    <input id="izdelek-kolicina" class="marko-izbira esport-kolicina" type="number"
-                           min="1" value="1" required>
-                    <button id="izdelek-dodaj" class="marko-gumb" type="submit"
+                    <div>
+                        <input id="izdelek-kolicina" type="number" min="1" value="1" required>
+                    </div>
+                    <button id="izdelek-dodaj" class="marko-gumb esport-gumb-nakup" type="submit"
                             data-prevod="dodaj_v_kosarico" disabled>Dodaj v košarico</button>
                 </form>
                 <p id="izdelek-sporocilo" class="esport-sporocilo" aria-live="polite"></p>
+
+                <ul class="marko-pogoji">
+                    <li data-prevod="dejstvo_placilo">Kartica ali plačilo ob dostavi</li>
+                    <li data-prevod="dejstvo_preklic_opis">Naročilo lahko prekličete, dokler ga ne začnemo obdelovati.</li>
+                </ul>
             </div>
         </div>
 
-        <hr>
+        <section id="mnenja" class="marko-ponudba">
+            <h2 data-prevod="ocene">Ocene in mnenja</h2>
+            <div class="esport-stolpca">
+                <div>
+                    <p id="izdelek-ni-mnenj" data-prevod="ni_ocen" hidden>Izdelek še nima ocen.</p>
+                    <ul id="izdelek-mnenja" class="esport-mnenja"></ul>
+                </div>
 
-        <h3 data-prevod="ocene">Ocene in mnenja</h3>
-        <ul id="izdelek-mnenja" class="esport-mnenja"></ul>
+                <div class="esport-povzetek">
+                    <h3 data-prevod="vase_mnenje">Vaše mnenje</h3>
 
-    </section>
+                    <div id="mnenje-gost" hidden>
+                        <p data-prevod="mnenje_gost">Za oddajo mnenja se prijavite v svoj račun.</p>
+                        <a id="mnenje-prijava" class="marko-gumb esport-gumb-obroba" data-prevod="prijava">Prijava</a>
+                    </div>
+
+                    <form id="mnenje-obrazec" class="esport-mnenje" hidden>
+                        <fieldset class="esport-ocenjevanje">
+                            <legend data-prevod="vasa_ocena">Vaša ocena</legend>
+                            <input type="radio" name="ocena" value="1" aria-label="1 / 5" required>
+                            <input type="radio" name="ocena" value="2" aria-label="2 / 5">
+                            <input type="radio" name="ocena" value="3" aria-label="3 / 5">
+                            <input type="radio" name="ocena" value="4" aria-label="4 / 5">
+                            <input type="radio" name="ocena" value="5" aria-label="5 / 5">
+                        </fieldset>
+                        <div class="esport-polje">
+                            <label for="mnenje-komentar" data-prevod="komentar">Komentar (neobvezno)</label>
+                            <textarea id="mnenje-komentar" maxlength="2000"></textarea>
+                        </div>
+                        <button id="mnenje-oddaj" type="submit" class="marko-gumb" data-prevod="oddaj_mnenje">Oddaj mnenje</button>
+                    </form>
+
+                    <p id="mnenje-sporocilo" class="esport-sporocilo" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="izdelek-sorodni" class="marko-ponudba" hidden>
+            <h2 data-prevod="sorodni_izdelki">Drugi izdelki iz te kategorije</h2>
+            <div class="marko-izdelki"></div>
+        </section>
+
+    </div>
 
 </main>
 
-<footer class="marko-noga">
-    <p>&copy; ESport 2026 (Beno,Liza,Marko)</p>
-</footer>
+<footer id="esport-noga"></footer>
 
 </body>
 </html>

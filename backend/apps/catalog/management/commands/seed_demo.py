@@ -19,50 +19,69 @@ CATEGORIES = {
     'nogomet': ('Nogomet', 'Football', 'Fútbol'),
     'kosarka': ('Košarka', 'Basketball', 'Baloncesto'),
     'fitnes': ('Fitnes', 'Fitness', 'Fitness'),
-    'tek': ('Tek', 'Running', 'Running'),
+    'tek': ('Tek', 'Running', 'Correr'),
     'pohodnistvo': ('Pohodništvo', 'Hiking', 'Senderismo'),
     'kolesarjenje': ('Kolesarjenje', 'Cycling', 'Ciclismo'),
 }
 
-# (category, sl name, en name, es name, sl description, en description, price, stock)
+# (category, sl name, en name, es name, sl description, en description, es description, image, price, stock)
+# image: file name in frontend/slike/izdelki/
 PRODUCTS = [
     ('nogomet', 'Nogometna žoga Pro', 'Pro football', 'Balón de fútbol Pro',
      'Žoga velikosti 5 za trening in tekme na travnatih igriščih.',
-     'Size 5 ball for training and matches on grass pitches.', '24.99', 40),
+     'Size 5 ball for training and matches on grass pitches.',
+     'Balón de talla 5 para entrenar y jugar partidos en campos de césped.', 'nogometna-zoga-pro.svg', '24.99', 40),
     ('nogomet', 'Nogometni čevlji Strike', 'Strike football boots', 'Botas de fútbol Strike',
-     'Lahki čevlji s čepi za naravno travo.', 'Lightweight boots with studs for natural grass.', '89.99', 15),
+     'Lahki čevlji s čepi za naravno travo.', 'Lightweight boots with studs for natural grass.',
+     'Botas ligeras con tacos para césped natural.', 'nogometni-cevlji-strike.svg', '89.99', 15),
     ('nogomet', 'Vratarske rokavice Grip', 'Grip goalkeeper gloves', 'Guantes de portero Grip',
-     'Rokavice z lateks dlanjo za zanesljiv oprijem.', 'Latex palm gloves for a secure grip.', '29.99', 25),
+     'Rokavice z lateks dlanjo za zanesljiv oprijem.', 'Latex palm gloves for a secure grip.',
+     'Guantes con palma de látex para un agarre seguro.', 'vratarske-rokavice-grip.svg', '29.99', 25),
     ('kosarka', 'Košarkarska žoga Street', 'Street basketball', 'Balón de baloncesto Street',
-     'Vzdržljiva žoga za igro na prostem.', 'Durable ball for outdoor play.', '27.99', 30),
+     'Vzdržljiva žoga za igro na prostem.', 'Durable ball for outdoor play.',
+     'Balón resistente para jugar al aire libre.', 'kosarkarska-zoga-street.svg', '27.99', 30),
     ('kosarka', 'Košarkarski copati Jump', 'Jump basketball shoes', 'Zapatillas de baloncesto Jump',
-     'Visoki copati z blažilnim podplatom.', 'High-top shoes with a cushioned sole.', '109.99', 12),
+     'Visoki copati z blažilnim podplatom.', 'High-top shoes with a cushioned sole.',
+     'Zapatillas de caña alta con suela amortiguada.', 'kosarkarski-copati-jump.svg', '109.99', 12),
     ('kosarka', 'Košarkarski koš Home', 'Home basketball hoop', 'Canasta Home',
-     'Nastavljiv koš za dvorišče.', 'Adjustable hoop for the backyard.', '149.00', 5),
+     'Nastavljiv koš za dvorišče.', 'Adjustable hoop for the backyard.',
+     'Canasta ajustable para el patio.', 'kosarkarski-kos-home.svg', '149.00', 5),
     ('fitnes', 'Nastavljive uteži 20 kg', 'Adjustable dumbbells 20 kg', 'Mancuernas ajustables 20 kg',
-     'Par uteži z nastavljivo težo od 2 do 20 kg.', 'Pair of dumbbells adjustable from 2 to 20 kg.', '119.99', 10),
+     'Par uteži z nastavljivo težo od 2 do 20 kg.', 'Pair of dumbbells adjustable from 2 to 20 kg.',
+     'Par de mancuernas con peso ajustable de 2 a 20 kg.', 'nastavljive-utezi-20-kg.svg', '119.99', 10),
     ('fitnes', 'Podloga za jogo', 'Yoga mat', 'Esterilla de yoga',
-     'Nedrseča podloga debeline 6 mm.', 'Non-slip 6 mm mat.', '24.99', 50),
+     'Nedrseča podloga debeline 6 mm.', 'Non-slip 6 mm mat.',
+     'Esterilla antideslizante de 6 mm de grosor.', 'podloga-za-jogo.svg', '24.99', 50),
     ('fitnes', 'Elastični trakovi (set)', 'Resistance bands (set)', 'Bandas elásticas (set)',
-     'Pet trakov različnih jakosti.', 'Five bands of different strengths.', '19.99', 60),
+     'Pet trakov različnih jakosti.', 'Five bands of different strengths.',
+     'Cinco bandas de distinta resistencia.', 'elasticni-trakovi-set.svg', '19.99', 60),
     ('tek', 'Tekaški copati Air', 'Air running shoes', 'Zapatillas de running Air',
-     'Udobni copati za vsakodnevni tek.', 'Comfortable shoes for daily runs.', '69.99', 35),
+     'Udobni copati za vsakodnevni tek.', 'Comfortable shoes for daily runs.',
+     'Zapatillas cómodas para correr a diario.', 'tekaski-copati-air.svg', '69.99', 35),
     ('tek', 'Tekaška majica DryFit', 'DryFit running shirt', 'Camiseta de running DryFit',
-     'Zračna majica, ki hitro odvaja znoj.', 'Breathable shirt that wicks sweat.', '22.99', 45),
+     'Zračna majica, ki hitro odvaja znoj.', 'Breathable shirt that wicks sweat.',
+     'Camiseta transpirable que evacua rápidamente el sudor.', 'tekaska-majica-dryfit.svg', '22.99', 45),
     ('tek', 'Športna ura Pace', 'Pace sports watch', 'Reloj deportivo Pace',
-     'Ura z GPS in merilnikom srčnega utripa.', 'Watch with GPS and heart-rate monitor.', '179.00', 8),
+     'Ura z GPS in merilnikom srčnega utripa.', 'Watch with GPS and heart-rate monitor.',
+     'Reloj con GPS y pulsómetro.', 'sportna-ura-pace.svg', '179.00', 8),
     ('pohodnistvo', 'Pohodni nahrbtnik 30 l', 'Hiking backpack 30 l', 'Mochila de senderismo 30 l',
-     'Nahrbtnik z dežno prevleko in hrbtnim sistemom.', 'Backpack with rain cover and back system.', '64.99', 20),
+     'Nahrbtnik z dežno prevleko in hrbtnim sistemom.', 'Backpack with rain cover and back system.',
+     'Mochila con funda para la lluvia y sistema de espalda.', 'pohodni-nahrbtnik-30-l.svg', '64.99', 20),
     ('pohodnistvo', 'Pohodni čevlji Trail', 'Trail hiking boots', 'Botas de senderismo Trail',
-     'Vodoodporni čevlji za gorske poti.', 'Waterproof boots for mountain trails.', '129.99', 14),
+     'Vodoodporni čevlji za gorske poti.', 'Waterproof boots for mountain trails.',
+     'Botas impermeables para senderos de montaña.', 'pohodni-cevlji-trail.svg', '129.99', 14),
     ('pohodnistvo', 'Pohodne palice', 'Trekking poles', 'Bastones de trekking',
-     'Lahke aluminijaste palice, nastavljive dolžine.', 'Light adjustable aluminium poles.', '39.99', 22),
+     'Lahke aluminijaste palice, nastavljive dolžine.', 'Light adjustable aluminium poles.',
+     'Bastones ligeros de aluminio de longitud ajustable.', 'pohodne-palice.svg', '39.99', 22),
     ('kolesarjenje', 'Kolesarska čelada Aero', 'Aero cycling helmet', 'Casco de ciclismo Aero',
-     'Lahka čelada s prezračevanjem.', 'Lightweight ventilated helmet.', '59.99', 18),
+     'Lahka čelada s prezračevanjem.', 'Lightweight ventilated helmet.',
+     'Casco ligero con ventilación.', 'kolesarska-celada-aero.svg', '59.99', 18),
     ('kolesarjenje', 'Kolesarske rokavice', 'Cycling gloves', 'Guantes de ciclismo',
-     'Rokavice z gelnimi blazinicami.', 'Gloves with gel padding.', '17.99', 40),
+     'Rokavice z gelnimi blazinicami.', 'Gloves with gel padding.',
+     'Guantes con almohadillas de gel.', 'kolesarske-rokavice.svg', '17.99', 40),
     ('kolesarjenje', 'Kolesarska luč LED', 'LED bike light', 'Luz LED para bicicleta',
-     'Polnilni komplet sprednje in zadnje luči.', 'Rechargeable front and rear light set.', '29.99', 33),
+     'Polnilni komplet sprednje in zadnje luči.', 'Rechargeable front and rear light set.',
+     'Juego recargable de luz delantera y trasera.', 'kolesarska-luc-led.svg', '29.99', 33),
 ]
 
 STORES = [
@@ -97,13 +116,12 @@ class Command(BaseCommand):
                 'image': f'/marko-slike/{slug}.jpg'})
             categories[slug] = category
 
-        for slug, sl, en, es, desc_sl, desc_en, price, stock in PRODUCTS:
+        for slug, sl, en, es, desc_sl, desc_en, desc_es, image, price, stock in PRODUCTS:
             Product.objects.update_or_create(name=sl, defaults={
                 'category': categories[slug], 'name_sl': sl, 'name_en': en, 'name_es': es,
                 'description': desc_sl, 'description_sl': desc_sl, 'description_en': desc_en,
-                'price': Decimal(price), 'stock': stock, 'is_active': True,
-                # Per-product photos follow in cycle 4 (#47); until then the category photo is used.
-                'image': f'/marko-slike/{slug}.jpg'})
+                'description_es': desc_es, 'price': Decimal(price), 'stock': stock, 'is_active': True,
+                'image': f'/slike/izdelki/{image}'})
 
         for name, address, postal_code, city, phone, hours, lat, lng in STORES:
             Store.objects.update_or_create(name=name, defaults={

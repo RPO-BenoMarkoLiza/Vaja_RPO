@@ -58,6 +58,7 @@ class BlagajnaTests(BrskalnikTestCase):
 
         meni = self.stran.locator('.marko-menu')
         expect(meni.get_by_role('link', name='Košarica', exact=True)).to_be_visible()
+        meni.get_by_role('button', name='Račun').click()
         meni.get_by_role('link', name='Moja naročila').click()
         povezava = self.stran.get_by_role('link', name=f'Naročilo št. {stevilka}', exact=True)
         vrstica = self.stran.get_by_role('listitem').filter(has=povezava)
@@ -97,7 +98,7 @@ class BlagajnaTests(BrskalnikTestCase):
         self.stran.on('dialog', potrdi)
         preklici = self.stran.get_by_role('button', name='Prekliči naročilo')
         preklici.click()
-        expect(self.stran.get_by_text('Preklicano', exact=True)).to_be_visible()
+        expect(self.stran.locator('#narocilo-status')).to_have_text('Preklicano')
         expect(preklici).to_be_hidden()
         self.assertEqual(vprasanja, ['Ali res želite preklicati naročilo?'])
 
@@ -120,8 +121,9 @@ class BlagajnaTests(BrskalnikTestCase):
         Product.objects.filter(name=ZOGA).update(stock=1)
         self.prijavi()
         self.stran.goto('/pages/kosarica.html')
-        expect(self.stran.get_by_text('Ni na zalogi')).to_be_visible()
-        povezava = self.stran.get_by_text('Na blagajno')
+        vsebina = self.stran.locator('main')
+        expect(vsebina.get_by_text('Ni na zalogi')).to_be_visible()
+        povezava = vsebina.get_by_text('Na blagajno')
         expect(povezava).to_have_attribute('aria-disabled', 'true')
         self.assertIsNone(povezava.get_attribute('href'))
 

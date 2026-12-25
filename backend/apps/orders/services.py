@@ -7,8 +7,15 @@ from rest_framework.exceptions import ValidationError
 from apps.accounts.models import User
 from apps.cart.models import CartItem
 from apps.catalog.models import Product
-from .models import Order, OrderItem, Payment
+from .models import Order, OrderItem, OrderStatusEvent, Payment
 from .payment_gateway import charge_card
+
+# Forward step -> the status the order must have before it.
+PREVIOUS_STATUS = {
+    Order.Status.PROCESSING: Order.Status.PLACED,
+    Order.Status.SHIPPED: Order.Status.PROCESSING,
+    Order.Status.DELIVERED: Order.Status.SHIPPED,
+}
 
 
 @transaction.atomic
@@ -18,6 +25,7 @@ def place_order(user, address, payment_method):
     if not items:
         raise ValidationError({'detail': _('Your cart is empty.')})
     order = Order.objects.create(user=user, payment_method=payment_method, **address)
+    OrderStatusEvent.objects.create(order=order, status=order.status, changed_by=user)
     language = (translation.get_language() or 'en').split('-')[0]
     for item in items:
         product = Product.objects.select_for_update().get(pk=item.product_id)
@@ -60,15 +68,42 @@ def pay_order(order, card_number):
 
 
 @transaction.atomic
-def cancel_order(order):
-    """Cancel a placed order, restore its stock and refund it. A cancelled order stays as it is."""
+def advance_order(order, status, user):
+    """Move the order one step forward to `status`. Raise when the order is not at the step before it."""
     Order.objects.select_for_update().get(pk=order.pk)
-    changed = Order.objects.filter(pk=order.pk, status=Order.Status.PLACED).update(
+    ready = Order.objects.filter(pk=order.pk, status=PREVIOUS_STATUS[status])
+    if status == Order.Status.PROCESSING and ready.filter(
+            payment_method=Order.PaymentMethod.CARD, payment_status=Order.PaymentStatus.PENDING).exists():
+        raise ValidationError({'detail': _('This order has not been paid yet.')})
+    # The conditional UPDATE prevents a repeated step where select_for_update is a no-op.
+    if not ready.update(status=status):
+        raise ValidationError({'detail': _('This step does not follow the current status of the order.')})
+    order.refresh_from_db()
+    OrderStatusEvent.objects.create(order=order, status=status, changed_by=user)
+    if status == Order.Status.DELIVERED and order.payment_method == Order.PaymentMethod.CASH_ON_DELIVERY:
+        Payment.objects.create(order=order, status=Payment.Status.SUCCEEDED, amount=order.total)
+        order.payment_status = Order.PaymentStatus.PAID
+        order.save(update_fields=['payment_status'])
+
+
+@transaction.atomic
+def cancel_order(order, staff_user=None):
+    """Cancel the order, restore its stock and refund it. A cancelled order stays as it is.
+
+    A customer can cancel only a placed order. Pass `staff_user` to cancel an order in processing too.
+    """
+    cancellable = [Order.Status.PLACED]
+    if staff_user:
+        cancellable.append(Order.Status.PROCESSING)
+    Order.objects.select_for_update().get(pk=order.pk)
+    changed = Order.objects.filter(pk=order.pk, status__in=cancellable).update(
         status=Order.Status.CANCELLED, cancelled_at=timezone.now())
     order.refresh_from_db()
     if order.status != Order.Status.CANCELLED:
         raise ValidationError({'detail': _('This order can no longer be cancelled.')})
     if changed:
+        OrderStatusEvent.objects.create(order=order, status=order.status, created_at=order.cancelled_at,
+                                        changed_by=staff_user or order.user)
         for item in order.items.order_by('product_id'):
             Product.objects.filter(pk=item.product_id).update(stock=F('stock') + item.quantity)
         if order.payment_status == Order.PaymentStatus.PAID:

@@ -32,6 +32,8 @@ CREATE TABLE "orders_order" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "s
 
 CREATE TABLE "orders_orderitem" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "product_name" varchar(200) NOT NULL, "unit_price" decimal NOT NULL, "quantity" integer unsigned NOT NULL CHECK ("quantity" >= 0), "order_id" bigint NOT NULL REFERENCES "orders_order" ("id") DEFERRABLE INITIALLY DEFERRED, "product_id" bigint NOT NULL REFERENCES "catalog_product" ("id") DEFERRABLE INITIALLY DEFERRED, CONSTRAINT "order_quantity_range" CHECK (("quantity" >= 1 AND "quantity" <= 999)), CONSTRAINT "order_price_nonnegative" CHECK ("unit_price" >= '0'));
 
+CREATE TABLE "orders_orderstatusevent" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "status" varchar(12) NOT NULL, "created_at" datetime NOT NULL, "changed_by_id" bigint NULL REFERENCES "accounts_user" ("id") DEFERRABLE INITIALLY DEFERRED, "order_id" bigint NOT NULL REFERENCES "orders_order" ("id") DEFERRABLE INITIALLY DEFERRED);
+
 CREATE TABLE "orders_payment" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "status" varchar(12) NOT NULL, "amount" decimal NOT NULL, "card_last4" varchar(4) NOT NULL, "created_at" datetime NOT NULL, "order_id" bigint NOT NULL REFERENCES "orders_order" ("id") DEFERRABLE INITIALLY DEFERRED);
 
 CREATE TABLE "stores_store" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "name" varchar(150) NOT NULL, "address" varchar(200) NOT NULL, "postal_code" varchar(10) NOT NULL, "city" varchar(100) NOT NULL, "phone" varchar(30) NOT NULL, "email" varchar(254) NOT NULL, "opening_hours" varchar(200) NOT NULL, "latitude" decimal NULL, "longitude" decimal NULL, "is_active" bool NOT NULL);
@@ -81,6 +83,10 @@ CREATE INDEX "orders_order_user_id_e9b59eb1" ON "orders_order" ("user_id");
 CREATE INDEX "orders_orderitem_order_id_fe61a34d" ON "orders_orderitem" ("order_id");
 
 CREATE INDEX "orders_orderitem_product_id_afe4254a" ON "orders_orderitem" ("product_id");
+
+CREATE INDEX "orders_orderstatusevent_changed_by_id_fea60226" ON "orders_orderstatusevent" ("changed_by_id");
+
+CREATE INDEX "orders_orderstatusevent_order_id_c81bad02" ON "orders_orderstatusevent" ("order_id");
 
 CREATE INDEX "orders_payment_order_id_bdccf250" ON "orders_payment" ("order_id");
 

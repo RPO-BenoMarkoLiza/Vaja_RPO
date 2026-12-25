@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="tla" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#fafbfc"/><stop offset="1" stop-color="#e6eaef"/>
+    </radialGradient>
+    <linearGradient id="volumen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1626" stop-opacity=".26"/>
+    </linearGradient>
+    <filter id="mehko" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <clipPath id="kroj"><path d="M150 34C164 50 236 50 250 34L286 46C302 52 312 62 320 78L356 142L312 166L288 132C284 170 288 220 292 266C250 278 150 278 108 266C112 220 116 170 112 132L88 166L44 142L80 78C88 62 98 52 114 46Z"/></clipPath>
+    <pattern id="mreza" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" opacity=".35"/><circle cx="6" cy="6" r="1.4" fill="#fff" opacity=".35"/></pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#tla)"/>
+  <path d="M150 34C164 50 236 50 250 34L286 46C302 52 312 62 320 78L356 142L312 166L288 132C284 170 288 220 292 266C250 278 150 278 108 266C112 220 116 170 112 132L88 166L44 142L80 78C88 62 98 52 114 46Z" fill="#1a2738" opacity=".4" filter="url(#mehko)" transform="translate(3 9)"/>
+  <path d="M150 34C160 22 240 22 250 34C236 52 164 52 150 34Z" fill="#17336b"/>
+  <path d="M150 34C164 50 236 50 250 34L286 46C302 52 312 62 320 78L356 142L312 166L288 132C284 170 288 220 292 266C250 278 150 278 108 266C112 220 116 170 112 132L88 166L44 142L80 78C88 62 98 52 114 46Z" fill="#2f6fe4"/>
+  <g clip-path="url(#kroj)">
+    <path d="M110 179L275 105L286 126L110 205Z" fill="#ff6250"/>
+    <path d="M110 215L288 135L285 147L110 226Z" fill="#fff"/>
+    <path d="M112 132C124 166 130 210 130 280H90V200ZM288 132C276 166 270 210 270 280H310V200Z" fill="#17336b"/>
+    <path d="M112 132C124 166 130 210 130 280H90V200ZM288 132C276 166 270 210 270 280H310V200Z" fill="url(#mreza)"/>
+    <path d="M36 138L94 170L100 158L42 126ZM364 138L306 170L300 158L358 126Z" fill="#ff6250"/>
+    <path d="M136 60C132 90 122 112 112 134M264 60C268 90 278 112 288 134" fill="none" stroke="#17336b" stroke-width="2.5"/>
+    <path d="M150 250C160 230 164 214 164 200M246 252C238 236 236 214 238 196M112 134C126 146 138 150 150 150M288 134C274 146 262 150 252 150" fill="none" stroke="#0f2450" stroke-width="5" stroke-linecap="round" opacity=".22"/>
+  </g>
+  <path d="M146 33C162 56 238 56 254 33L247 31C232 47 168 47 153 31Z" fill="#17336b"/>
+  <path d="M110 258C150 270 250 270 290 258" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" opacity=".6"/>
+  <path d="M150 34C164 50 236 50 250 34L286 46C302 52 312 62 320 78L356 142L312 166L288 132C284 170 288 220 292 266C250 278 150 278 108 266C112 220 116 170 112 132L88 166L44 142L80 78C88 62 98 52 114 46Z" fill="url(#volumen)"/>
+</svg>

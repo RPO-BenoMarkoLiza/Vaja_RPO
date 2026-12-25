@@ -1,67 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="sl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ponastavitev gesla | ESport</title>
 
-    <title>Ponastavitev gesla</title>
-
+    <link rel="stylesheet" href="../css/esport.css">
+    <link rel="stylesheet" href="../css/marko-trgovina.css">
     <link rel="stylesheet" href="../css/liza-uporabnik.css">
+    <script src="../js/esport-ogrodje.js" defer></script>
     <script src="../js/esport-api.js" defer></script>
+    <script src="../js/marko-jezik.js" defer></script>
+    <script src="../js/marko-dostopnost.js" defer></script>
+    <script src="../js/esport-kosarica.js" defer></script>
     <script src="../js/liza-uporabnik.js" defer></script>
 </head>
 
-<body class="liza-uporabnik-stran">
+<body class="marko-trgovina-stran">
 
-<div>
-    <form id="pozabljeno-form" class="liza-uporabnik-obrazec" action="#" method="post">
+<header id="esport-glava"></header>
 
-        <div class="liza-uporabnik-vsebina">
+<main class="marko-vsebina esport-sirina">
 
-            <h1 class="liza-uporabnik-naslov">
-                Nastavitev novega gesla
-            </h1>
+    <div class="liza-uporabnik-okvir">
+        <h1 data-prevod="ponastavitev_gesla">Ponastavitev gesla</h1>
 
-            <p class="liza-uporabnik-besedilo">
-                Za ponastavitev gesla za dostop do vašega profila
-                vpišite vaš elektronski naslov in poslali vam bomo
-                povezavo za nastavitev novega gesla.
-            </p>
+        <form id="pozabljeno-form" method="post">
+            <p class="liza-uporabnik-besedilo" data-prevod="ponastavitev_opis">Vpišite svoj e-poštni naslov in poslali vam bomo povezavo za nastavitev novega gesla.</p>
+            <div class="esport-polje">
+                <label for="pozabljeno-email" data-prevod="eposta">E-pošta</label>
+                <input id="pozabljeno-email" name="email" type="email" autocomplete="username" required>
+            </div>
 
-            <label for="email"><b>Email</b></label>
-            <input id="pozabljeno-email"
-                type="email"
-                placeholder="Vnesi email"
-                name="email"
-                id="email"
-                class="liza-uporabnik-vnos"
-                required
-            >
+            <p class="esport-sporocilo" aria-live="polite"></p>
+            <button type="submit" class="marko-gumb" data-prevod="poslji_povezavo">Pošlji povezavo</button>
+        </form>
 
-<p id="pozabljeno-sporocilo"
-   role="alert"
-   aria-live="polite"></p>
+        <!-- Pokaže ga liza-uporabnik.js, ko uporabnik odpre povezavo iz e-pošte (?uid=...&token=...) -->
+        <form id="novo-geslo-form" method="post" hidden>
+            <p class="liza-uporabnik-besedilo" data-prevod="novo_geslo_opis">Vpišite novo geslo za svoj račun.</p>
+            <div class="esport-polje">
+                <label for="novo-geslo" data-prevod="novo_geslo">Novo geslo</label>
+                <input id="novo-geslo" name="new_password" type="password" autocomplete="new-password"
+                       minlength="8" aria-describedby="novo-geslo-pravilo" required>
+                <small id="novo-geslo-pravilo" data-prevod="geslo_pravilo">Vsaj 8 znakov, ne samo številke.</small>
+            </div>
 
-            <button type="submit" class="liza-uporabnik-gumb">
-                Ponastavi geslo
-            </button>
+            <p class="esport-sporocilo" aria-live="polite"></p>
+            <button type="submit" class="marko-gumb" data-prevod="shrani_geslo">Shrani novo geslo</button>
+        </form>
 
-        </div>
+        <p class="liza-uporabnik-spodaj">
+            <span data-prevod="imate_racun">Že imate račun?</span>
+            <a href="prijava.html" data-prevod="prijava">Prijava</a>
+        </p>
+    </div>
 
-        <div class="liza-uporabnik-spodaj">
-            <p>
-                Že imate račun?
-                <a href="prijava.html" class="liza-uporabnik-povezava">
-                    Prijava
-                </a>.
-            </p>
-        </div>
+</main>
 
-    </form>
-
-</div>
+<footer id="esport-noga"></footer>
 
 </body>
 </html>

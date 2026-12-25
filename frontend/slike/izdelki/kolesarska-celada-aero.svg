@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="tla" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#fafbfc"/><stop offset="1" stop-color="#e6eaef"/>
+    </radialGradient>
+    <linearGradient id="volumen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1626" stop-opacity=".26"/>
+    </linearGradient>
+    <filter id="mehko" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <clipPath id="lupina"><path d="M52 176C38 104 104 40 204 38C296 36 356 90 360 152C361 168 352 176 338 174C300 168 268 164 236 170C196 178 160 196 116 198C80 200 58 196 52 176Z"/></clipPath>
+  </defs>
+  <rect width="400" height="300" fill="url(#tla)"/>
+  <ellipse cx="200" cy="272" rx="120" ry="8" fill="#1a2738" opacity="0.34" filter="url(#mehko)"/>
+  <path d="M112 188C130 214 160 240 196 254M236 166C232 200 216 232 196 254M196 254C230 262 262 240 286 168" fill="none" stroke="#2b303a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="180" y="240" width="32" height="20" rx="6" fill="#14171d"/>
+  <path d="M96 180C140 214 280 200 330 168L230 150Z" fill="#14171d"/>
+  <path d="M52 176C38 104 104 40 204 38C296 36 356 90 360 152C361 168 352 176 338 174C300 168 268 164 236 170C196 178 160 196 116 198C80 200 58 196 52 176Z" fill="#d8353b"/>
+  <g clip-path="url(#lupina)">
+    <path d="M40 150C60 176 90 184 130 180C180 172 210 148 256 144C300 142 340 150 370 160V210H40Z" fill="#8f1d23"/>
+    <path d="M40 166C62 188 96 194 132 188C180 178 212 156 256 153C300 151 340 158 370 168V210H40Z" fill="#2b303a"/>
+  </g>
+  <g fill="#1b1f27">
+    <path d="M338 128C318 96 290 78 250 72C262 90 294 116 338 128Z"/>
+    <path d="M312 138C286 104 240 84 192 82C208 104 256 134 312 138Z"/>
+    <path d="M238 58C196 48 150 58 122 80C160 84 206 78 238 58Z"/>
+    <path d="M238 132C206 104 160 94 112 102C132 124 184 142 238 132Z"/>
+    <path d="M100 92C80 104 68 122 66 144C82 138 96 120 100 92Z"/>
+    <path d="M182 146C156 124 122 118 92 126C100 148 142 162 182 146Z"/>
+  </g>
+  <path d="M250 72C290 78 318 96 338 128M192 82C240 84 286 104 312 138M122 80C150 58 196 48 238 58M112 102C160 94 206 104 238 132M92 126C122 118 156 124 182 146" fill="none" stroke="#f58b8f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 176C38 104 104 40 204 38C296 36 356 90 360 152C361 168 352 176 338 174C300 168 268 164 236 170C196 178 160 196 116 198C80 200 58 196 52 176Z" fill="url(#volumen)"/>
+</svg>

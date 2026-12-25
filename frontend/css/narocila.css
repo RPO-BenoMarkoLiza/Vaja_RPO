@@ -1,75 +1,128 @@
-/* ESPORT - BLAGAJNA IN NAROČILA (barve so iz tem v marko-trgovina.css) */
+/* ESPORT - BLAGAJNA IN NAROČILA (skupni slog je v esport.css) */
 
-.marko-ponudba h3 {
-    color: var(--barva-primarna);
+/* Koraki nakupa */
+.esport-koraki {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    counter-reset: korak;
+    color: var(--barva-besedila-tiha);
+    font-size: 15px;
 }
 
-/* Vnosna polja */
-.esport-polje {
-    margin-bottom: 15px;
+.esport-koraki li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.esport-polje label {
-    display: block;
-    margin-bottom: 5px;
-}
-
-.esport-polje input {
-    width: 100%;
-    padding: 12px;
-    cursor: text;
-}
-
-.esport-polje input::placeholder {
-    color: var(--barva-besedila);
-    opacity: 0.7;
-}
-
-/* Blagajna: levo naslov in način plačila, desno povzetek */
-.esport-blagajna {
+.esport-koraki li::before {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 40px;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--barva-roba-polja);
+    border-radius: 50%;
+    counter-increment: korak;
+    content: counter(korak);
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.esport-nacin-placila {
-    margin: 20px 0 0 0;
-    border: 1px solid var(--barva-roba);
-    border-radius: 6px;
+.esport-koraki li:not(:last-child)::after {
+    width: 40px;
+    height: 1px;
+    background-color: var(--barva-roba-polja);
+    content: "";
 }
 
-.esport-nacin-placila label {
-    display: block;
-    padding: 8px 0;
+.esport-koraki [aria-current] {
+    color: var(--barva-besedila);
+    font-weight: 600;
+}
+
+.esport-koraki [aria-current]::before {
+    border-color: var(--barva-primarna);
+    background-color: var(--barva-primarna);
+    color: var(--barva-vsebine);
+}
+
+/* Blagajna */
+#blagajna-obrazec {
+    margin-top: 24px;
+}
+
+#blagajna-obrazec fieldset {
+    min-width: 0;
+    margin: 0 0 32px;
+    padding: 0;
+    border: 0;
+}
+
+#blagajna-obrazec legend {
+    margin-bottom: 16px;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.esport-blagajna-naslov {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+}
+
+/* Poštna številka in kraj sta v isti vrstici */
+.esport-blagajna-naslov .esport-polje:not(:nth-of-type(3), :nth-of-type(4)) {
+    grid-column: 1 / -1;
+}
+
+.esport-izbire label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--barva-roba-polja);
+    border-radius: 8px;
     cursor: pointer;
 }
 
-.esport-nacin-placila input {
-    accent-color: var(--barva-primarna);
+.esport-izbire label + label {
+    margin-top: 10px;
+}
+
+.esport-izbire label:has(:checked) {
+    border-color: var(--barva-primarna);
+    background-color: var(--barva-primarna-svetla);
+    box-shadow: inset 0 0 0 1px var(--barva-primarna);
 }
 
 /* Izdelki in plačila: opis levo, znesek desno */
-.esport-postavke {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
 .esport-postavke li {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 15px;
-    padding: 10px 0;
+    gap: 16px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--barva-roba);
 }
 
-.esport-postavke .marko-cena {
-    white-space: nowrap;
+.esport-postavke :is(small, strong) {
+    display: block;
+    font-size: 14px;
 }
 
-.esport-vsota {
-    text-align: right;
+.esport-postavke small {
+    color: var(--barva-besedila-tiha);
+}
+
+.esport-postavke strong {
+    color: var(--barva-napake);
+}
+
+.esport-postavke + .esport-vsota {
+    padding-top: 12px;
 }
 
 /* Stran naročila */
@@ -78,89 +131,236 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.esport-narocilo-glava h2 {
-    margin: 0;
+    gap: 12px;
+    margin: 12px 0 20px;
 }
 
 .esport-podatki {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px 40px;
-    margin: 0 0 20px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 32px;
+    border: 1px solid var(--barva-roba);
+    border-radius: 8px;
+}
+
+.esport-podatki div {
+    padding: 16px 20px;
+}
+
+.esport-podatki div + div {
+    border-left: 1px solid var(--barva-roba);
+}
+
+.esport-podatki dt {
+    color: var(--barva-besedila-tiha);
+    font-size: 14px;
 }
 
 .esport-podatki dd {
-    margin: 4px 0 0 0;
-    font-weight: bold;
+    font-weight: 600;
 }
 
-.esport-naslov {
+/* Potek naročila: dosežen korak ima poln krog s kljukico, prihodnji prazen krog in črtkano pot */
+.esport-potek {
+    margin-bottom: 32px;
+}
+
+.esport-potek h2 {
+    margin-bottom: 16px;
+}
+
+.esport-potek ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.esport-potek li {
+    position: relative;
+    padding-top: 40px;
+    padding-right: 16px;
+}
+
+.esport-potek li:not(:last-child)::before {
+    position: absolute;
+    top: 13px;
+    left: 36px;
+    right: 8px;
+    border-top: 2px dashed var(--barva-roba-polja);
+    content: "";
+}
+
+.esport-potek li:has(+ .esport-dosezen)::before {
+    border-top: 2px solid var(--barva-primarna);
+}
+
+.esport-potek li::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--barva-roba-polja);
+    border-radius: 50%;
+    color: var(--barva-vsebine);
+    content: "";
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.esport-potek .esport-dosezen::after {
+    border-color: var(--barva-primarna);
+    background-color: var(--barva-primarna);
+    content: "✓";
+    content: "✓" / "";
+}
+
+.esport-potek .esport-preklican::after {
+    border-color: var(--barva-napake);
+    background-color: var(--barva-napake);
+    content: "✕";
+    content: "✕" / "";
+}
+
+.esport-potek li > * {
+    display: block;
+}
+
+.esport-potek li:not(.esport-dosezen) strong {
+    font-weight: 400;
+}
+
+.esport-potek li:not(.esport-dosezen) strong,
+.esport-potek li span {
+    color: var(--barva-besedila-tiha);
+}
+
+.esport-potek li span {
+    font-size: 14px;
+}
+
+#narocilo-sporocilo:not(:empty) {
+    margin-bottom: 24px;
+}
+
+#narocilo-placila {
+    margin-top: 40px;
+}
+
+.esport-povzetek address {
     font-style: normal;
-    line-height: 1.5;
 }
 
 /* Obrazec za kartico */
 .esport-placilo {
-    background-color: var(--barva-kartice);
-    border: 1px solid var(--barva-roba);
-    border-radius: 12px;
-    padding: 20px;
+    margin-bottom: 32px;
+    padding: 24px;
+    border: 1px solid var(--barva-primarna);
+    border-radius: 8px;
 }
 
-.esport-placilo h3 {
-    margin-top: 0;
+.esport-placilo h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
 }
 
-.esport-placilo li {
-    margin-bottom: 5px;
+.esport-placilo > p {
+    margin: 8px 0 20px;
+    color: var(--barva-besedila-tiha);
 }
 
 .esport-kartica {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
-    gap: 0 15px;
-    align-items: end;
+    gap: 16px;
+    max-width: 720px;
+    margin-bottom: 20px;
 }
 
 /* Seznam naročil */
-.esport-narocila {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.esport-narocila:not(:empty) {
+    margin-top: 24px;
+    border: 1px solid var(--barva-roba);
+    border-radius: 8px;
 }
 
 .esport-narocilo-vrstica {
     display: grid;
-    grid-template-columns: 1.2fr 1.5fr 1fr 1.3fr 1fr;
-    gap: 10px 20px;
+    grid-template-columns: 1.1fr 1.3fr 1fr 1.2fr 0.8fr;
+    gap: 8px 20px;
     align-items: center;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--barva-roba);
+    padding: 18px 20px;
+}
+
+.esport-narocilo-vrstica + .esport-narocilo-vrstica {
+    border-top: 1px solid var(--barva-roba);
 }
 
 .esport-narocilo-vrstica .marko-cena {
+    font-size: 18px;
     text-align: right;
 }
 
 .esport-narocilo-povezava {
-    color: var(--barva-primarna);
-    font-weight: bold;
+    font-weight: 600;
 }
 
+/* Oznaka stanja */
 .esport-oznaka {
     justify-self: start;
-    padding: 4px 10px;
-    border-radius: 6px;
+    padding: 3px 10px;
+    border-radius: 4px;
     background-color: var(--barva-kartice);
+    font-size: 14px;
+    font-weight: 600;
 }
 
-@media (max-width: 700px) {
-    .esport-blagajna {
+@media (max-width: 768px) {
+    .esport-koraki li:not(:last-child)::after {
+        display: none;
+    }
+
+    .esport-podatki {
         grid-template-columns: 1fr;
+    }
+
+    .esport-podatki div + div {
+        border-top: 1px solid var(--barva-roba);
+        border-left: 0;
+    }
+
+    .esport-potek ol {
+        grid-template-columns: 1fr;
+    }
+
+    .esport-potek li {
+        min-height: 72px;
+        padding-top: 2px;
+        padding-left: 44px;
+    }
+
+    .esport-potek li:last-child {
+        min-height: 0;
+    }
+
+    .esport-potek li:not(:last-child)::before {
+        top: 34px;
+        bottom: 6px;
+        left: 13px;
+        right: auto;
+        border-top: 0;
+        border-left: 2px dashed var(--barva-roba-polja);
+    }
+
+    .esport-potek li:has(+ .esport-dosezen)::before {
+        border-left: 2px solid var(--barva-primarna);
+    }
+
+    .esport-placilo {
+        padding: 16px;
     }
 
     .esport-kartica {
@@ -171,13 +371,18 @@
         grid-column: 1 / -1;
     }
 
-    /* Številka in datum v prvi vrstici, stanji v drugi, znesek v tretji */
+    /* Številka in znesek v prvi vrstici, datum v drugi, stanji v tretji */
     .esport-narocilo-vrstica {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: auto 1fr;
+        padding: 16px;
     }
 
     .esport-narocilo-vrstica .marko-cena {
+        grid-area: 1 / 2;
+    }
+
+    .esport-narocilo-vrstica > :nth-child(2) {
         grid-column: 1 / -1;
-        text-align: left;
+        grid-row: 2;
     }
 }

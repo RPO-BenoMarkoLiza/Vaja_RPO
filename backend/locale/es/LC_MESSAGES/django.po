@@ -69,3 +69,24 @@ msgstr "Este pedido no se puede pagar con tarjeta."
 
 msgid "This order can no longer be cancelled."
 msgstr "Este pedido ya no se puede cancelar."
+
+msgid "This order has not been paid yet."
+msgstr "Este pedido aún no se ha pagado."
+
+msgid "This step does not follow the current status of the order."
+msgstr "Este paso no sigue al estado actual del pedido."
+
+msgid "Orders updated: %(count)d."
+msgstr "Pedidos actualizados: %(count)d."
+
+msgid "Mark as processing"
+msgstr "Marcar como en preparación"
+
+msgid "Mark as shipped"
+msgstr "Marcar como enviado"
+
+msgid "Mark as delivered"
+msgstr "Marcar como entregado"
+
+msgid "Cancel and return the items to stock"
+msgstr "Cancelar y devolver los artículos al stock"

@@ -4,8 +4,8 @@ These files describe the applied local SQLite schema, not application records.
 
 | File | Purpose |
 | --- | --- |
-| `schema.dbml` | Seven main store tables and their relationships; start here for the school presentation. |
-| `schema-full.dbml` | All 18 application/framework tables, including Django authentication, sessions, admin and migration history. |
+| `schema.dbml` | Eight main store tables and their relationships; start here for the school presentation. |
+| `schema-full.dbml` | All 19 application/framework tables, including Django authentication, sessions, admin and migration history. |
 | `schema.sql` | Exact SQLite DDL, including checks, foreign keys and indexes; contains no data. |
 
 ## Open as a visual diagram
@@ -30,15 +30,18 @@ erDiagram
     catalog_product ||--o{ cart_cartitem : appears_in
     orders_order ||--o{ orders_orderitem : contains
     orders_order ||--o{ orders_payment : paid_by
+    orders_order ||--o{ orders_orderstatusevent : tracked_by
+    accounts_user |o--o{ orders_orderstatusevent : records
     catalog_product ||--o{ orders_orderitem : referenced_by
 ```
 
 `cart_cartitem` stores a user's product and quantity; there is no separate Cart
 table. `orders_orderitem` stores the name and price at checkout so later product
 edits do not change historical orders. `orders_payment` stores each payment attempt
-and refund with the last four card digits only. Product and category tables include the
-EN/ES/SL translation columns. Language selection itself is stored in a browser
-cookie, not a database table.
+and refund with the last four card digits only. `orders_orderstatusevent` stores when
+an order reached each status and which user changed it. Product and category tables
+include the EN/ES/SL translation columns. Language selection itself is stored in a
+browser cookie, not a database table.
 
 The focused diagram includes the User fields but omits Django's auxiliary
 permission/group/session tables. The full diagram includes them. The internal

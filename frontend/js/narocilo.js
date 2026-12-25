@@ -14,14 +14,40 @@ const obrazecPlacila = document.getElementById("placilo-obrazec");
 const gumbPlacila = document.getElementById("placilo-gumb");
 const placilaNarocila = document.getElementById("narocilo-placila");
 
+const korakiNarocila = ["placed", "processing", "shipped", "delivered"];
+
 let narocilo = null;
 
-// Ena vrstica v seznamu plačil (uspešno, zavrnjeno ali vrnjeno)
+// En korak poteka: stanje in čas, ko ga je naročilo doseglo. Prihodnji korak časa nima.
+function vrsticaKoraka(korak) {
+    const element = document.createElement("li");
+    const ime = document.createElement("strong");
+    ime.textContent = prevod("stanje_" + korak.status);
+    const cas = document.createElement("span");
+    cas.textContent = korak.created_at ? oblikujDatum(korak.created_at) : prevod("korak_sledi");
+    element.classList.toggle("esport-dosezen", Boolean(korak.created_at));
+    element.classList.toggle("esport-preklican", korak.status === "cancelled");
+    if (korak.status === narocilo.status) {
+        element.setAttribute("aria-current", "step");
+    }
+    element.append(ime, cas);
+    return element;
+}
+
+// Preklicano naročilo pokaže samo dosežene korake in preklic, ostala pa vse štiri
+function potekNarocila() {
+    return narocilo.status === "cancelled"
+        ? narocilo.history
+        : korakiNarocila.map(status => narocilo.history.find(dogodek => dogodek.status === status) ?? { status });
+}
+
+// Ena vrstica v seznamu plačil (uspešno, zavrnjeno ali vrnjeno); plačilo ob dostavi nima kartice
 function vrsticaPlacila(placilo) {
     const element = document.createElement("li");
     const opis = document.createElement("span");
-    opis.textContent = prevod("placilo_" + placilo.status) + " (•••• " + placilo.card_last4 + "), "
-        + oblikujDatum(placilo.created_at);
+    opis.textContent = (placilo.card_last4
+        ? prevod("placilo_" + placilo.status) + " (•••• " + placilo.card_last4 + ")"
+        : prevod("placano_ob_dostavi")) + ", " + oblikujDatum(placilo.created_at);
     const znesek = document.createElement("span");
     znesek.className = "marko-cena";
     znesek.textContent = oblikujCeno(placilo.amount);
@@ -38,6 +64,8 @@ function prikaziNarocilo() {
     document.getElementById("narocilo-datum").textContent = oblikujDatum(narocilo.created_at);
     document.getElementById("narocilo-status").textContent = prevod("stanje_" + narocilo.status);
     document.getElementById("narocilo-placilo").textContent = stanjePlacila(narocilo);
+
+    document.getElementById("narocilo-potek").replaceChildren(...potekNarocila().map(vrsticaKoraka));
 
     gumbPreklica.hidden = narocilo.status !== "placed";
     obrazecPlacila.hidden = !(narocilo.payment_method === "card"
@@ -82,11 +110,13 @@ async function spremeniNarocilo(dejanje, podatki, kljucUspeha) {
     gumbPlacila.disabled = true;
     gumbPreklica.disabled = true;
     sporociloNarocila.textContent = "";
+    sporociloNarocila.classList.remove("esport-uspeh");
 
     try {
         narocilo = await apiZahteva("/orders/" + idNarocila + "/" + dejanje + "/", { metoda: "POST", podatki: podatki });
         obrazecPlacila.reset();
         prikaziNarocilo();
+        sporociloNarocila.classList.add("esport-uspeh");
         sporociloNarocila.textContent = prevod(kljucUspeha);
     } catch (napaka) {
         if (napaka.status === 403) {

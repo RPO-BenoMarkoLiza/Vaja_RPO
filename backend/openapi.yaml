@@ -1016,6 +1016,11 @@ components:
           items:
             $ref: '#/components/schemas/Payment'
           readOnly: true
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderStatusEvent'
+          readOnly: true
         total:
           type: string
           format: decimal
@@ -1032,6 +1037,7 @@ components:
       - created_at
       - currency
       - full_name
+      - history
       - id
       - items
       - payment_method
@@ -1085,11 +1091,31 @@ components:
     OrderStatusEnum:
       enum:
       - placed
+      - processing
+      - shipped
+      - delivered
       - cancelled
       type: string
       description: |-
         * `placed` - Placed
+        * `processing` - Processing
+        * `shipped` - Shipped
+        * `delivered` - Delivered
         * `cancelled` - Cancelled
+    OrderStatusEvent:
+      type: object
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/OrderStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - status
     PasswordChangeRequest:
       type: object
       properties:

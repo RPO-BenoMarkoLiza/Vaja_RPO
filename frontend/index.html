@@ -1,117 +1,115 @@
 <!DOCTYPE html>
 <html lang="sl">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>ESport</title>
-  <link rel="stylesheet" href="css/marko-trgovina.css">
-  <script src="js/esport-api.js" defer></script>
-  <script src="js/marko-jezik.js" defer></script>
-  <script src="js/marko-dostopnost.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESport</title>
+
+    <link rel="stylesheet" href="css/esport.css">
+    <link rel="stylesheet" href="css/marko-trgovina.css">
+    <script src="js/esport-ogrodje.js" defer></script>
+    <script src="js/esport-api.js" defer></script>
+    <script src="js/marko-jezik.js" defer></script>
+    <script src="js/marko-dostopnost.js" defer></script>
+    <script src="js/esport-kosarica.js" defer></script>
+    <script src="js/domov.js" defer></script>
 </head>
 
 <body class="marko-trgovina-stran">
 
-<header class="marko-glava">
-    <h1>ESport</h1>
-    <p data-prevod="opis_trgovine">
-        Spletna trgovina s športno opremo
-    </p>
-</header>
+<header id="esport-glava"></header>
 
-    <!-- Navigacijski meni -->
-    <nav class="marko-menu">
+<main class="marko-vsebina esport-sirina">
 
-    <div class="marko-menu-ponudba">
-        <a href="index.html" data-prevod="domov">Domov</a>
-        <a href="pages/izdelki.html" data-prevod="izdelki">Izdelki</a>
-    </div>
+    <section class="marko-uvod">
+        <div class="marko-uvod-besedilo">
+            <h1 data-prevod="uvod_naslov">Oprema za vaš naslednji trening</h1>
+            <p data-prevod="uvod_opis">Žoge, copati, uteži in nahrbtniki za šest športov, od nogometa do kolesarjenja.</p>
+            <a href="pages/izdelki.html" class="marko-gumb" data-prevod="poglej_izdelke">Poglej izdelke</a>
+        </div>
+        <img src="marko-slike/pohodnistvo.jpg" alt="" width="512" height="512">
+    </section>
 
-    <div class="marko-menu-uporabnik">
-
-        <a href="pages/prijava.html" data-prevod="prijava" data-seja="prijava">Prijava</a>
-
-        <a href="pages/registracija.html" data-prevod="registracija" data-seja="registracija">Registracija</a>
-
-        <a href="pages/kosarica.html" data-prevod="kosarica">Košarica</a>
-
-        <label for="izbira-jezika" data-prevod="jezik">Jezik</label>
-
-        <select id="izbira-jezika" class="marko-izbira">
-            <option value="sl">Slovenščina</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-        </select>
-<label for="izbira-teme" data-prevod="tema">Tema</label>
-
-<select id="izbira-teme" class="marko-izbira">
-    <option value="obicajna" data-prevod="obicajna">
-        Običajna
-    </option>
-
-    <option value="kontrast" data-prevod="kontrast">
-        Visok kontrast
-    </option>
-
-    <option value="mono" data-prevod="mono">
-        Monokromatska
-    </option>
-</select>
-    </div>
-
-</nav>
-
-    <!-- Glavna vsebina -->
-    <main class="marko-vsebina">
-
-        <!-- Kategorije izdelkov -->
-        <section class="marko-ponudba marko-ponudba-kategorije">
-           <h2 data-prevod="kategorije">Kategorije izdelkov</h2>
-
-            <div class="marko-kategorije">
-
-    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=nogomet">
-        <img src="./marko-slike/nogomet.jpg" alt="Nogomet">
-       <h3 data-prevod="nogomet">Nogomet</h3>
-    </a>
-
-    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=kosarka">
-        <img src="./marko-slike/kosarka.jpg" alt="Košarka">
-        <h3 data-prevod="kosarka">Košarka</h3>
-    </a>
-
-    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=fitnes">
-        <img src="./marko-slike/fitnes.jpg" alt="Fitnes">
-        <h3 data-prevod="fitnes">Fitnes</h3>
-    </a>
-
-    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=tek">
-        <img src="./marko-slike/tek.jpg" alt="Tek">
-        <h3 data-prevod="tek">Tek</h3>
-    </a>
-
-    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=pohodnistvo">
-        <img src="./marko-slike/pohodnistvo.jpg" alt="Pohodništvo">
-       <h3 data-prevod="pohodnistvo">Pohodništvo</h3>
-    </a>
-
-    <a class="marko-kategorija" href="pages/izdelki.html?kategorija=kolesarjenje">
-        <img src="./marko-slike/kolesarjenje.jpg" alt="Kolesarjenje">
-        <h3 data-prevod="kolesarjenje">Kolesarjenje</h3>
-    </a>
-
-</div>
-
+    <ul class="marko-dejstva">
+        <li>
+            <svg class="esport-ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>
+            <div>
+                <strong data-prevod="dejstvo_placilo">Kartica ali plačilo ob dostavi</strong>
+                <p data-prevod="dejstvo_placilo_opis">Način plačila izberete na blagajni.</p>
             </div>
+        </li>
+        <li>
+            <svg class="esport-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H8M4 9l4.5-4.5M4 9l4.5 4.5"/></svg>
+            <div>
+                <strong data-prevod="dejstvo_preklic">Brezplačen preklic</strong>
+                <p data-prevod="dejstvo_preklic_opis">Naročilo lahko prekličete, dokler ga ne začnemo obdelovati.</p>
+            </div>
+        </li>
+        <li>
+            <svg class="esport-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+                <strong data-prevod="dejstvo_poslovalnice">Tri poslovalnice</strong>
+                <p data-prevod="dejstvo_poslovalnice_opis">Novo mesto, Ljubljana in Maribor.</p>
+            </div>
+        </li>
+    </ul>
 
-        </section>
+    <section class="marko-ponudba">
+        <h2 data-prevod="kategorije">Kategorije izdelkov</h2>
 
-    </main>
+        <div class="marko-kategorije">
 
-    <!-- Noga spletne trgovine -->
-    <footer class="marko-noga">
-    <p>&copy; ESport 2026 (Beno,Liza,Marko)</p>
-</footer>
+            <a class="marko-kategorija" href="pages/izdelki.html?kategorija=nogomet">
+                <img src="marko-slike/nogomet.jpg" alt="" width="512" height="512">
+                <h3 data-prevod="nogomet">Nogomet</h3>
+            </a>
+
+            <a class="marko-kategorija" href="pages/izdelki.html?kategorija=kosarka">
+                <img src="marko-slike/kosarka.jpg" alt="" width="512" height="512">
+                <h3 data-prevod="kosarka">Košarka</h3>
+            </a>
+
+            <a class="marko-kategorija" href="pages/izdelki.html?kategorija=fitnes">
+                <img src="marko-slike/fitnes.jpg" alt="" width="512" height="512">
+                <h3 data-prevod="fitnes">Fitnes</h3>
+            </a>
+
+            <a class="marko-kategorija" href="pages/izdelki.html?kategorija=tek">
+                <img src="marko-slike/tek.jpg" alt="" width="512" height="512">
+                <h3 data-prevod="tek">Tek</h3>
+            </a>
+
+            <a class="marko-kategorija" href="pages/izdelki.html?kategorija=pohodnistvo">
+                <img src="marko-slike/pohodnistvo.jpg" alt="" width="512" height="512">
+                <h3 data-prevod="pohodnistvo">Pohodništvo</h3>
+            </a>
+
+            <a class="marko-kategorija" href="pages/izdelki.html?kategorija=kolesarjenje">
+                <img src="marko-slike/kolesarjenje.jpg" alt="" width="512" height="512">
+                <h3 data-prevod="kolesarjenje">Kolesarjenje</h3>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Izdelke izpiše domov.js; razdelek brez izdelkov ostane skrit -->
+    <section id="domov-ocenjeno" class="marko-ponudba" hidden>
+        <h2 data-prevod="najbolje_ocenjeno">Najbolje ocenjeno</h2>
+        <div class="marko-izdelki"></div>
+    </section>
+
+    <section id="domov-novo" class="marko-ponudba" hidden>
+        <div class="marko-ponudba-glava">
+            <h2 data-prevod="novo_v_ponudbi">Novo v ponudbi</h2>
+            <a href="pages/izdelki.html?razvrsti=novo" data-prevod="vsi_izdelki">Vsi izdelki</a>
+        </div>
+        <div class="marko-izdelki"></div>
+    </section>
+
+</main>
+
+<footer id="esport-noga"></footer>
 
 </body>
 </html>

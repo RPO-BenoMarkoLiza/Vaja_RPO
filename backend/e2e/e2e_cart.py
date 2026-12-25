@@ -23,6 +23,8 @@ class KosaricaTests(BrskalnikTestCase):
         self.zoga = Product.objects.get(name=ZOGA)
         self.podloga = Product.objects.get(name=PODLOGA)
         self.meni = self.stran.locator('.marko-menu')
+        self.vsebina = self.stran.locator('main')
+        self.nakup = self.stran.locator('#izdelek-nakup')
 
     def odpri_kosarico(self, **kolicine):
         """Demo uporabniku pripravi košarico in jo odpre."""
@@ -44,15 +46,15 @@ class KosaricaTests(BrskalnikTestCase):
         self.prijavi()
         self.stran.goto(f'/pages/izdelek.html?id={self.zoga.pk}')
         self.stran.get_by_label('Količina').fill('2')
-        self.stran.get_by_role('button', name='Dodaj v košarico').click()
+        self.nakup.get_by_role('button', name='Dodaj v košarico').click()
         expect(self.meni.get_by_role('link', name='Košarica (2)', exact=True)).to_be_visible()
 
         self.stran.goto('/pages/izdelki.html')
         kartica = self.stran.get_by_role('article').filter(has_text=PODLOGA)
         kartica.get_by_role('button', name='Dodaj v košarico').click()
         expect(self.stran.get_by_text('Izdelek je dodan v košarico.')).to_be_visible()
-        povezava = self.meni.get_by_role('link', name='Košarica (3)', exact=True)
-        povezava.click()
+        expect(self.meni.get_by_role('link', name='Košarica (3)', exact=True)).to_be_visible()
+        self.stran.get_by_role('link', name='Odpri košarico').click()
 
         expect(self.vrstica(ZOGA)).to_be_visible()
         expect(self.vrstica(PODLOGA)).to_be_visible()
@@ -81,8 +83,8 @@ class KosaricaTests(BrskalnikTestCase):
         expect(self.vrstica(PODLOGA)).to_be_visible()
 
         self.vrstica(PODLOGA).get_by_role('button', name='Odstrani').click()
-        expect(self.stran.get_by_text('Vaša košarica je prazna.')).to_be_visible()
-        expect(self.stran.get_by_text('Na blagajno')).to_be_hidden()
+        expect(self.vsebina.get_by_text('Vaša košarica je prazna.')).to_be_visible()
+        expect(self.vsebina.get_by_text('Na blagajno')).to_be_hidden()
         self.assertTrue(self.stran.evaluate('window.istaStran'))
 
     def test_klik_na_odstrani_takoj_po_vnosu_kolicine(self):
@@ -104,23 +106,23 @@ class KosaricaTests(BrskalnikTestCase):
         polje.fill(str(self.zoga.stock + 1))
         self.vrstica(ZOGA).get_by_role('button', name='Odstrani').hover()
         self.stran.mouse.down()
-        expect(self.stran.get_by_text('Za to količino ni dovolj zaloge.')).to_be_visible()
+        expect(self.vsebina.get_by_text('Za to količino ni dovolj zaloge.')).to_be_visible()
         expect(polje).to_have_value('3')
         self.stran.mouse.up()
-        expect(self.stran.get_by_text('Vaša košarica je prazna.')).to_be_visible()
+        expect(self.vsebina.get_by_text('Vaša košarica je prazna.')).to_be_visible()
 
     def test_kolicina_nad_zalogo_se_ne_shrani(self):
         self.odpri_kosarico(zoga=2)
         polje = self.vrstica(ZOGA).get_by_label('Količina')
         polje.fill(str(self.zoga.stock + 1))
         polje.press('Enter')
-        expect(self.stran.get_by_text('Za to količino ni dovolj zaloge.')).to_be_visible()
+        expect(self.vsebina.get_by_text('Za to količino ni dovolj zaloge.')).to_be_visible()
         expect(polje).to_have_value('2')
 
     def test_gost_se_po_prijavi_ali_registraciji_vrne_na_izdelek(self):
         izdelek = f'/pages/izdelek.html?id={self.zoga.pk}'
         prijava = f'/pages/prijava.html?naprej=izdelek.html%3Fid%3D{self.zoga.pk}'
-        dodaj = self.stran.get_by_role('button', name='Dodaj v košarico')
+        dodaj = self.nakup.get_by_role('button', name='Dodaj v košarico')
         self.stran.goto(izdelek)
         dodaj.click()
         self.pricakuj_naslov(prijava)

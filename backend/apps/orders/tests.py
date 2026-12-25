@@ -1,5 +1,8 @@
 from datetime import timedelta
 from decimal import Decimal
+from django.contrib.auth.models import Permission
+from django.core.management import call_command
+from django.test import Client, TransactionTestCase
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APITestCase
@@ -188,3 +191,102 @@ class OrderTests(APITestCase):
                              [('succeeded', '25.00'), ('refunded', '25.00')])
             self.product.refresh_from_db()
             self.assertEqual(self.product.stock, 5)
+
+    def staff_action(self, action, *orders, permissions=('view_order', 'change_order')):
+        """Run an admin action as staff and return the shown messages."""
+        staff, _ = User.objects.get_or_create(username='staff', is_staff=True)
+        staff.user_permissions.set(Permission.objects.filter(codename__in=permissions))
+        admin = Client()
+        admin.force_login(staff)
+        response = admin.post(reverse('admin:orders_order_changelist'),
+                              {'action': action, '_selected_action': [order.pk for order in orders]}, follow=True)
+        return [(message.level_tag, str(message)) for message in response.context['messages']]
+
+    def order_data(self, order):
+        return self.client.get(reverse('orders:detail', args=[order.pk])).data
+
+    def reached(self, order):
+        return [event['status'] for event in self.order_data(order)['history']]
+
+    def test_staff_move_a_paid_order_to_delivered_and_each_step_is_recorded_once(self):
+        order = self.card_order()
+        self.pay(order)
+        refused = ('error', f'{order}: This step does not follow the current status of the order.')
+        for action in ['mark_processing', 'mark_shipped', 'mark_delivered']:
+            self.assertEqual(self.staff_action(action, order), [('success', 'Orders updated: 1.')])
+            self.assertEqual(self.staff_action(action, order), [refused])
+        data = self.order_data(order)
+        self.assertEqual(data['status'], 'delivered')
+        self.assertEqual([event['status'] for event in data['history']],
+                         ['placed', 'processing', 'shipped', 'delivered'])
+        for event in data['history']:
+            self.assertEqual(list(event), ['status', 'created_at'])
+            self.assertIsNotNone(event['created_at'])
+        self.assertEqual([event.changed_by.username for event in order.history.all()],
+                         ['alice', 'staff', 'staff', 'staff'])
+        self.assertEqual(order.payments.count(), 1)
+
+    def test_staff_action_reports_refused_orders_and_still_moves_the_valid_one(self):
+        unpaid, paid = self.card_order(), self.card_order()
+        self.pay(paid)
+        self.assertCountEqual(self.staff_action('mark_processing', unpaid, paid), [
+            ('error', f'{unpaid}: This order has not been paid yet.'), ('success', 'Orders updated: 1.')])
+        self.assertCountEqual(self.staff_action('mark_shipped', unpaid, paid), [
+            ('error', f'{unpaid}: This step does not follow the current status of the order.'),
+            ('success', 'Orders updated: 1.')])
+        self.assertEqual(self.reached(unpaid), ['placed'])
+        self.assertEqual(self.order_data(unpaid)['status'], 'placed')
+        self.assertEqual(self.reached(paid), ['placed', 'processing', 'shipped'])
+
+    def test_delivering_a_cash_on_delivery_order_records_its_payment(self):
+        CartItem.objects.create(user=self.user, product=self.product, quantity=2)
+        order = Order.objects.get(pk=self.checkout().data['id'])
+        self.staff_action('mark_processing', order)
+        self.staff_action('mark_shipped', order)
+        self.assertEqual(self.order_data(order)['payment_status'], 'pending')
+        self.staff_action('mark_delivered', order)
+        data = self.order_data(order)
+        self.assertEqual(data['payment_status'], 'paid')
+        self.assertEqual([(payment['status'], payment['amount']) for payment in data['payments']],
+                         [('succeeded', '25.00')])
+
+    def test_only_staff_can_cancel_an_order_in_processing(self):
+        order = self.card_order()
+        self.pay(order)
+        self.staff_action('mark_processing', order)
+        self.assertEqual(self.client.post(reverse('orders:cancel', args=[order.pk])).status_code, 400)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 3)
+        self.assertEqual(self.order_data(order)['payment_status'], 'paid')
+        for _ in range(2):
+            self.staff_action('cancel_and_restore_stock', order)
+            self.product.refresh_from_db()
+            self.assertEqual(self.product.stock, 5)
+            data = self.order_data(order)
+            self.assertEqual((data['status'], data['payment_status']), ('cancelled', 'refunded'))
+            self.assertEqual([payment['status'] for payment in data['payments']], ['succeeded', 'refunded'])
+            self.assertEqual(self.reached(order), ['placed', 'processing', 'cancelled'])
+        self.assertEqual(order.history.last().changed_by.username, 'staff')
+
+    def test_staff_actions_need_the_change_order_permission(self):
+        CartItem.objects.create(user=self.user, product=self.product, quantity=1)
+        order = Order.objects.get(pk=self.checkout().data['id'])
+        for action in ['mark_processing', 'cancel_and_restore_stock']:
+            self.staff_action(action, order, permissions=['view_order'])
+            self.assertEqual(self.reached(order), ['placed'])
+
+
+class OrderHistoryMigrationTests(TransactionTestCase):
+    def test_existing_orders_get_events_at_their_own_dates(self):
+        user = User.objects.create_user(username='alice')
+        placed_at = timezone.now() - timedelta(days=3)
+        cancelled_at = timezone.now() - timedelta(days=2)
+        placed = Order.objects.create(user=user)
+        cancelled = Order.objects.create(user=user, status='cancelled', cancelled_at=cancelled_at)
+        Order.objects.update(created_at=placed_at)
+        self.addCleanup(call_command, 'migrate', verbosity=0)
+        call_command('migrate', 'orders', '0002', verbosity=0)
+        call_command('migrate', 'orders', '0003', verbosity=0)
+        self.assertEqual(list(placed.history.values_list('status', 'created_at')), [('placed', placed_at)])
+        self.assertEqual(list(cancelled.history.values_list('status', 'created_at')),
+                         [('placed', placed_at), ('cancelled', cancelled_at)])

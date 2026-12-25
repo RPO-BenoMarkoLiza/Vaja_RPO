@@ -1,106 +1,89 @@
 <!DOCTYPE html>
 <html lang="sl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moj profil | ESport</title>
 
-    <title>Moj profil</title>
-
+    <link rel="stylesheet" href="../css/esport.css">
+    <link rel="stylesheet" href="../css/marko-trgovina.css">
     <link rel="stylesheet" href="../css/liza-uporabnik.css">
+    <script src="../js/esport-ogrodje.js" defer></script>
     <script src="../js/esport-api.js" defer></script>
+    <script src="../js/marko-jezik.js" defer></script>
+    <script src="../js/marko-dostopnost.js" defer></script>
+    <script src="../js/esport-kosarica.js" defer></script>
     <script src="../js/liza-uporabnik.js" defer></script>
 </head>
 
-<body class="liza-uporabnik-stran">
+<body class="marko-trgovina-stran">
 
-    <form id="profil-form" class="liza-uporabnik-obrazec liza-profil-obrazec">
+<header id="esport-glava"></header>
 
-        <div class="liza-uporabnik-vsebina liza-profil-vsebina">
+<main class="marko-vsebina esport-sirina">
 
-            <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtxunzUX1INX9qObPp4YLfpbV8VS67oBbhxXhOahIiLAaMRfL7B1BrFGg&s=10"
-                class="liza-profil-slika"
-                alt="Profilna slika uporabnika">
+    <div class="liza-uporabnik-okvir liza-profil">
+        <div class="liza-profil-glava">
+            <svg class="liza-profil-slika" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="25" r="11"/>
+                <path d="M11 57c1.6-12.5 9.8-18.5 21-18.5S51.4 44.5 53 57a32 32 0 0 1-42 0Z"/>
+            </svg>
+            <div>
+                <h1 data-prevod="profil">Moj profil</h1>
+                <p class="liza-uporabnik-besedilo" data-prevod="profil_opis">Podatke za dostavo vam na blagajni vpišemo namesto vas.</p>
+            </div>
+        </div>
 
-            <h2 class="liza-uporabnik-naslov">Moj profil</h2>
-
-            <p class="liza-uporabnik-besedilo">
-                Tukaj lahko urejate svoje osebne in kontaktne podatke.
-            </p>
-
-            <hr class="liza-uporabnik-locilo">
-
-            <h3 class="liza-profil-podnaslov">Osebni podatki</h3>
-
-            <div class="liza-profil-polje">
-                <label for="ime" class="liza-uporabnik-oznaka">Ime</label>
-                <input type="text" id="ime" name="ime"
-                    class="liza-uporabnik-vnos" placeholder="Ana" required>
+        <form id="profil-form" method="post">
+            <h2 data-prevod="osebni_podatki">Osebni podatki</h2>
+            <div class="liza-profil-polja">
+                <div class="esport-polje">
+                    <label for="ime" data-prevod="ime">Ime</label>
+                    <input id="ime" name="ime" autocomplete="given-name" maxlength="150" required>
+                </div>
+                <div class="esport-polje">
+                    <label for="priimek" data-prevod="priimek">Priimek</label>
+                    <input id="priimek" name="priimek" autocomplete="family-name" maxlength="150" required>
+                </div>
+                <div class="esport-polje liza-profil-siroko">
+                    <label for="email" data-prevod="eposta">E-pošta</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
             </div>
 
-            <div class="liza-profil-polje">
-                <label for="priimek" class="liza-uporabnik-oznaka">Priimek</label>
-                <input type="text" id="priimek" name="priimek"
-                    class="liza-uporabnik-vnos" placeholder="Novak" required>
+            <h2 data-prevod="podatki_dostava">Podatki za dostavo</h2>
+            <div class="liza-profil-polja">
+                <div class="esport-polje liza-profil-siroko">
+                    <label for="naslov" data-prevod="naslov">Naslov</label>
+                    <input id="naslov" name="naslov" autocomplete="street-address" maxlength="200" required>
+                </div>
+                <div class="esport-polje">
+                    <label for="postna_stevilka" data-prevod="postna_stevilka">Poštna številka</label>
+                    <input id="postna_stevilka" name="postna_stevilka" autocomplete="postal-code" inputmode="numeric"
+                           pattern="[0-9]{4}" maxlength="4" placeholder="1000" required>
+                </div>
+                <div class="esport-polje">
+                    <label for="posta" data-prevod="kraj">Kraj</label>
+                    <input id="posta" name="posta" autocomplete="address-level2" maxlength="100" required>
+                </div>
+                <div class="esport-polje">
+                    <label for="telefon" data-prevod="telefon">Telefon</label>
+                    <input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="30" required>
+                </div>
             </div>
 
-            <div class="liza-profil-polje">
-                <label for="email" class="liza-uporabnik-oznaka">E-pošta</label>
-                <input type="email" id="email" name="email"
-                    class="liza-uporabnik-vnos" placeholder="ana.novak@gmail.com" required>
-            </div>
-
-            <hr class="liza-uporabnik-locilo">
-
-            <h3 class="liza-profil-podnaslov">Podatki za dostavo</h3>
-
-            <div class="liza-profil-polje">
-                <label for="naslov" class="liza-uporabnik-oznaka">Naslov</label>
-                <input type="text" id="naslov" name="naslov"
-                    class="liza-uporabnik-vnos" placeholder="Ljubljanska ulica 15" required>
-            </div>
-
-            <div class="liza-profil-polje">
-                <label for="postna_stevilka" class="liza-uporabnik-oznaka">Poštna številka</label>
-                <input type="text" id="postna_stevilka" name="postna_stevilka"
-                    class="liza-uporabnik-vnos"
-                    pattern="[0-9]{4}" maxlength="4" minlength="4"
-                    inputmode="numeric" placeholder="1000" required>
-            </div>
-
-            <div class="liza-profil-polje">
-                <label for="posta" class="liza-uporabnik-oznaka">Pošta</label>
-                <input type="text" id="posta" name="posta"
-                    class="liza-uporabnik-vnos" placeholder="Ljubljana" required>
-            </div>
-
-            <div class="liza-profil-polje">
-                <label for="telefon" class="liza-uporabnik-oznaka">Telefon</label>
-                <input type="tel" id="telefon" name="telefon"
-                    class="liza-uporabnik-vnos" placeholder="040123456" required>
-            </div>
-
-            <p id="profil-sporocilo" role="alert" aria-live="polite"></p>
-
+            <p class="esport-sporocilo" aria-live="polite"></p>
             <div class="liza-profil-gumbi">
-                <button type="submit" class="liza-uporabnik-gumb">
-                    Shrani spremembe
-                </button>
-
-                <button type="reset"
-                    class="liza-uporabnik-gumb liza-profil-preklici">
-                    Prekliči
-                </button>
+                <button type="submit" class="marko-gumb" data-prevod="shrani_spremembe">Shrani spremembe</button>
+                <button type="reset" class="marko-gumb esport-gumb-obroba" data-prevod="preklici">Prekliči</button>
             </div>
+        </form>
+    </div>
 
-        </div>
+</main>
 
-        <div class="liza-uporabnik-spodaj">
-            <p>
-                <a href="../index.html" class="liza-uporabnik-povezava">Nazaj v trgovino</a>
-            </p>
-        </div>
-    </form>
+<footer id="esport-noga"></footer>
 
 </body>
 </html>

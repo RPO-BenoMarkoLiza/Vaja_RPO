@@ -48,6 +48,8 @@ class BrskalnikTestCase(StaticLiveServerTestCase):
         kontekst = self.brskalnik.new_context(base_url=self.live_server_url)
         self.addCleanup(kontekst.close)
         self.stran = kontekst.new_page()
+        # Stran naj konča svoje branje, preden Django po preizkusu izprazni tabele.
+        self.addCleanup(self.stran.wait_for_load_state, 'networkidle')
 
     def prijavi(self, email='demo@esport.si'):
         """Prijavi uporabnika s sejnim piškotkom, brez obrazca za prijavo."""
