@@ -468,7 +468,7 @@ paths:
     post:
       operationId: orders_create
       description: Place an order from your entire cart using current prices. Atomically
-        deducts stock and clears the cart. No payment is collected.
+        deducts stock and clears the cart. Pay a card order afterwards at /api/orders/{id}/pay/.
       parameters:
       - in: header
         name: X-CSRFToken
@@ -522,8 +522,9 @@ paths:
   /api/orders/{id}/cancel/:
     post:
       operationId: orders_cancel_create
-      description: Cancel your placed order and restore stock once. Repeated cancellation
-        returns the cancelled order without adding stock again.
+      description: Cancel your placed order, restore stock once and refund a paid
+        order. Repeated cancellation returns the cancelled order without adding stock
+        or a refund again.
       parameters:
       - in: header
         name: X-CSRFToken
@@ -546,6 +547,52 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          description: ''
+  /api/orders/{id}/pay/:
+    post:
+      operationId: orders_pay_create
+      description: Pay your placed card order with a test card; real cards are rejected.
+        A declined card returns 402 and the payment can be retried.
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: Current CSRF token from /api/auth/csrf/ or csrftoken cookie.
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardPaymentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CardPaymentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CardPaymentRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+        '402':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Detail'
           description: ''
   /api/products/:
     get:
@@ -718,6 +765,28 @@ paths:
           description: ''
 components:
   schemas:
+    CardPaymentRequest:
+      type: object
+      properties:
+        card_number:
+          type: string
+          writeOnly: true
+          minLength: 1
+        expiry:
+          type: string
+          writeOnly: true
+          minLength: 1
+          description: MM/YY
+          pattern: ^(0[1-9]|1[0-2])/[0-9]{2}$
+        cvc:
+          type: string
+          writeOnly: true
+          minLength: 1
+          pattern: ^[0-9]{3}$
+      required:
+      - card_number
+      - cvc
+      - expiry
     Cart:
       type: object
       properties:
@@ -827,6 +896,10 @@ components:
           type: string
           minLength: 1
           maxLength: 100
+        payment_method:
+          allOf:
+          - $ref: '#/components/schemas/PaymentMethodEnum'
+          default: cash_on_delivery
       required:
       - address
       - city
@@ -899,7 +972,15 @@ components:
           readOnly: true
         status:
           allOf:
-          - $ref: '#/components/schemas/StatusEnum'
+          - $ref: '#/components/schemas/OrderStatusEnum'
+          readOnly: true
+        payment_method:
+          allOf:
+          - $ref: '#/components/schemas/PaymentMethodEnum'
+          readOnly: true
+        payment_status:
+          allOf:
+          - $ref: '#/components/schemas/OrderPaymentStatusEnum'
           readOnly: true
         full_name:
           type: string
@@ -930,6 +1011,11 @@ components:
           items:
             $ref: '#/components/schemas/OrderItem'
           readOnly: true
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+          readOnly: true
         total:
           type: string
           format: decimal
@@ -948,6 +1034,9 @@ components:
       - full_name
       - id
       - items
+      - payment_method
+      - payment_status
+      - payments
       - postal_code
       - status
       - total
@@ -983,6 +1072,24 @@ components:
       - product_name
       - quantity
       - unit_price
+    OrderPaymentStatusEnum:
+      enum:
+      - pending
+      - paid
+      - refunded
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `paid` - Paid
+        * `refunded` - Refunded
+    OrderStatusEnum:
+      enum:
+      - placed
+      - cancelled
+      type: string
+      description: |-
+        * `placed` - Placed
+        * `cancelled` - Cancelled
     PasswordChangeRequest:
       type: object
       properties:
@@ -1055,6 +1162,48 @@ components:
         city:
           type: string
           maxLength: 100
+    Payment:
+      type: object
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/PaymentAttemptStatusEnum'
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+        card_last4:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - card_last4
+      - created_at
+      - status
+    PaymentAttemptStatusEnum:
+      enum:
+      - succeeded
+      - declined
+      - refunded
+      type: string
+      description: |-
+        * `succeeded` - Succeeded
+        * `declined` - Declined
+        * `refunded` - Refunded
+    PaymentMethodEnum:
+      enum:
+      - card
+      - cash_on_delivery
+      type: string
+      description: |-
+        * `card` - Card
+        * `cash_on_delivery` - Cash on delivery
     Product:
       type: object
       properties:
@@ -1178,14 +1327,6 @@ components:
           maxLength: 2000
       required:
       - rating
-    StatusEnum:
-      enum:
-      - placed
-      - cancelled
-      type: string
-      description: |-
-        * `placed` - Placed
-        * `cancelled` - Cancelled
     Store:
       type: object
       properties:

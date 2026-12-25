@@ -8,8 +8,21 @@ class Order(models.Model):
         PLACED = 'placed', 'Placed'
         CANCELLED = 'cancelled', 'Cancelled'
 
+    class PaymentMethod(models.TextChoices):
+        CARD = 'card', 'Card'
+        CASH_ON_DELIVERY = 'cash_on_delivery', 'Cash on delivery'
+
+    class PaymentStatus(models.TextChoices):
+        PENDING = 'pending', 'Pending'
+        PAID = 'paid', 'Paid'
+        REFUNDED = 'refunded', 'Refunded'
+
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='orders')
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.PLACED)
+    payment_method = models.CharField(max_length=20, choices=PaymentMethod.choices,
+                                      default=PaymentMethod.CASH_ON_DELIVERY)
+    payment_status = models.CharField(max_length=12, choices=PaymentStatus.choices,
+                                      default=PaymentStatus.PENDING)
     full_name = models.CharField(max_length=200)
     address = models.CharField(max_length=250)
     city = models.CharField(max_length=100)
@@ -46,3 +59,19 @@ class OrderItem(models.Model):
     @property
     def line_total(self):
         return self.unit_price * self.quantity
+
+
+class Payment(models.Model):
+    class Status(models.TextChoices):
+        SUCCEEDED = 'succeeded', 'Succeeded'
+        DECLINED = 'declined', 'Declined'
+        REFUNDED = 'refunded', 'Refunded'
+
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='payments')
+    status = models.CharField(max_length=12, choices=Status.choices)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    card_last4 = models.CharField(max_length=4, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['id']

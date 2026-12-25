@@ -42,3 +42,30 @@ msgstr "Tu carrito está vacío."
 
 msgid "A product is unavailable or has insufficient stock."
 msgstr "Un producto no está disponible o no tiene suficiente stock."
+
+msgid "You have already reviewed this product."
+msgstr "Ya has valorado este producto."
+
+msgid "Postal code must have exactly four digits."
+msgstr "El código postal debe tener exactamente cuatro dígitos."
+
+msgid "Enter a username or email address."
+msgstr "Introduce un nombre de usuario o una dirección de correo."
+
+msgid "The card was declined."
+msgstr "La tarjeta ha sido rechazada."
+
+msgid "The card has insufficient funds."
+msgstr "La tarjeta no tiene fondos suficientes."
+
+msgid "Use one of the test cards. Real cards are not accepted."
+msgstr "Usa una de las tarjetas de prueba. No se aceptan tarjetas reales."
+
+msgid "This card has expired."
+msgstr "La tarjeta ha caducado."
+
+msgid "This order cannot be paid by card."
+msgstr "Este pedido no se puede pagar con tarjeta."
+
+msgid "This order can no longer be cancelled."
+msgstr "Este pedido ya no se puede cancelar."

@@ -42,3 +42,30 @@ msgstr "Vaša košarica je prazna."
 
 msgid "A product is unavailable or has insufficient stock."
 msgstr "Izdelek ni na voljo ali nima dovolj zaloge."
+
+msgid "You have already reviewed this product."
+msgstr "Ta izdelek ste že ocenili."
+
+msgid "Postal code must have exactly four digits."
+msgstr "Poštna številka mora imeti natanko štiri števke."
+
+msgid "Enter a username or email address."
+msgstr "Vnesite uporabniško ime ali e-poštni naslov."
+
+msgid "The card was declined."
+msgstr "Kartica je bila zavrnjena."
+
+msgid "The card has insufficient funds."
+msgstr "Na kartici ni dovolj sredstev."
+
+msgid "Use one of the test cards. Real cards are not accepted."
+msgstr "Uporabite eno od testnih kartic. Pravih kartic ne sprejemamo."
+
+msgid "This card has expired."
+msgstr "Kartica je potekla."
+
+msgid "This order cannot be paid by card."
+msgstr "Tega naročila ni mogoče plačati s kartico."
+
+msgid "This order can no longer be cancelled."
+msgstr "Tega naročila ni več mogoče preklicati."

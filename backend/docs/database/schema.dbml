@@ -14,6 +14,10 @@ Table "accounts_user" {
   "is_staff" bool [not null]
   "is_active" bool [not null]
   "date_joined" datetime [not null]
+  "address" varchar(200) [not null]
+  "city" varchar(100) [not null]
+  "phone" varchar(30) [not null]
+  "postal_code" varchar(10) [not null]
   // Partial/expression index unique_user_email_case_insensitive: see schema.sql.
 
   indexes {
@@ -44,9 +48,12 @@ Table "catalog_category" {
   "name_en" varchar(200) [not null]
   "name_es" varchar(200) [not null]
   "name_sl" varchar(200) [not null]
+  "image" varchar(500) [not null]
+  "slug" varchar(100)
 
   indexes {
     ("name") [name: 'sqlite_autoindex_catalog_category_1', unique]
+    ("slug") [name: 'sqlite_autoindex_catalog_category_2', unique]
   }
 }
 
@@ -56,7 +63,6 @@ Table "catalog_product" {
   "description" TEXT [not null]
   "price" decimal [not null]
   "stock" "integer unsigned" [not null]
-  "image" varchar(200) [not null]
   "is_active" bool [not null]
   "created_at" datetime [not null]
   "category_id" bigint [not null]
@@ -66,6 +72,7 @@ Table "catalog_product" {
   "name_en" varchar(200) [not null]
   "name_es" varchar(200) [not null]
   "name_sl" varchar(200) [not null]
+  "image" varchar(500) [not null]
 
   indexes {
     ("category_id") [name: 'catalog_product_category_id_35bf920b']
@@ -83,6 +90,8 @@ Table "orders_order" {
   "created_at" datetime [not null]
   "cancelled_at" datetime
   "user_id" bigint [not null]
+  "payment_method" varchar(20) [not null]
+  "payment_status" varchar(12) [not null]
 
   indexes {
     ("user_id") [name: 'orders_order_user_id_e9b59eb1']
@@ -103,9 +112,23 @@ Table "orders_orderitem" {
   }
 }
 
+Table "orders_payment" {
+  "id" INTEGER [pk, not null]
+  "status" varchar(12) [not null]
+  "amount" decimal [not null]
+  "card_last4" varchar(4) [not null]
+  "created_at" datetime [not null]
+  "order_id" bigint [not null]
+
+  indexes {
+    ("order_id") [name: 'orders_payment_order_id_bdccf250']
+  }
+}
+
 Ref: "cart_cartitem"."product_id" > "catalog_product"."id"
 Ref: "cart_cartitem"."user_id" > "accounts_user"."id"
 Ref: "catalog_product"."category_id" > "catalog_category"."id"
 Ref: "orders_order"."user_id" > "accounts_user"."id"
 Ref: "orders_orderitem"."order_id" > "orders_order"."id"
 Ref: "orders_orderitem"."product_id" > "catalog_product"."id"
+Ref: "orders_payment"."order_id" > "orders_order"."id"

@@ -33,6 +33,11 @@ function prevediElemente(koren) {
     });
 }
 
+// Prevod za besedila, ki jih nastavi JavaScript (če prevoda ni, vrne ključ)
+function prevod(kljuc) {
+    return trenutniPrevodi[kljuc] ?? kljuc;
+}
+
 // Funkcija za zamenjavo jezika
 async function zamenjajJezik(jezik) {
 

@@ -1,5 +1,7 @@
+from datetime import timedelta
 from decimal import Decimal
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework.test import APITestCase
 from apps.accounts.models import User
 from apps.cart.models import CartItem
@@ -92,3 +94,97 @@ class OrderTests(APITestCase):
         self.client.logout()
         self.assertEqual(self.client.get(reverse('orders:list')).status_code, 403)
         self.assertEqual(self.checkout().status_code, 403)
+
+    def card_order(self):
+        CartItem.objects.create(user=self.user, product=self.product, quantity=2)
+        return Order.objects.get(pk=self.checkout(payment_method='card').data['id'])
+
+    def pay(self, order, card_number='4242 4242 4242 4242', **extra):
+        # A card is still valid in its expiry month.
+        data = {'card_number': card_number, 'expiry': timezone.localdate().strftime('%m/%y'), 'cvc': '987'}
+        return self.client.post(reverse('orders:pay', args=[order.pk]), {**data, **extra}, format='json')
+
+    def assert_not_payable(self, order, status_code=400):
+        payments = order.payments.count()
+        for card_number in ['4242424242424242', '4000000000000002']:
+            self.assertEqual(self.pay(order, card_number).status_code, status_code)
+        self.assertEqual(order.payments.count(), payments)
+
+    def test_card_checkout_waits_for_payment_and_charges_the_order_total(self):
+        CartItem.objects.create(user=self.user, product=self.product, quantity=2)
+        response = self.checkout(payment_method='card')
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['payment_status'], 'pending')
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 3)
+        self.assertFalse(self.user.cart_items.exists())
+        order = Order.objects.get()
+        response = self.pay(order)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['payment_status'], 'paid')
+        payment = order.payments.get()
+        self.assertEqual((payment.status, payment.amount, payment.card_last4),
+                         ('succeeded', Decimal('25.00'), '4242'))
+
+    def test_declined_payment_is_kept_and_can_be_retried(self):
+        order = self.card_order()
+        response = self.pay(order, '4000 0000 0000 0002')
+        self.assertEqual(response.status_code, 402)
+        self.assertEqual(response.data['detail'], 'The card was declined.')
+        self.assertEqual(order.payments.get().status, 'declined')
+        order.refresh_from_db()
+        self.assertEqual(order.payment_status, 'pending')
+        response = self.pay(order)
+        self.assertEqual(response.data['payment_status'], 'paid')
+        self.assertEqual([payment['status'] for payment in response.data['payments']], ['declined', 'succeeded'])
+
+    def test_card_outside_test_list_is_rejected_and_never_echoed(self):
+        order = self.card_order()
+        response = self.pay(order, '4111111111111111')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(list(response.data), ['card_number'])
+        self.client.credentials(HTTP_ACCEPT='text/html')
+        for content in [response.content, self.pay(order, '4111111111111111').content]:
+            self.assertNotIn(b'4111111111111111', content)
+            self.assertNotIn(b'987', content)
+        self.assertFalse(order.payments.exists())
+
+    def test_expired_card_is_rejected(self):
+        order = self.card_order()
+        last_month = timezone.localdate().replace(day=1) - timedelta(days=1)
+        response = self.pay(order, expiry=last_month.strftime('%m/%y'))
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('expiry', response.data)
+        self.assertFalse(order.payments.exists())
+
+    def test_paid_order_cannot_be_paid_again(self):
+        order = self.card_order()
+        self.pay(order)
+        self.assert_not_payable(order)
+
+    def test_cancelled_order_cannot_be_paid(self):
+        order = self.card_order()
+        self.client.post(reverse('orders:cancel', args=[order.pk]))
+        self.assert_not_payable(order)
+
+    def test_checkout_defaults_to_cash_on_delivery_which_takes_no_card(self):
+        CartItem.objects.create(user=self.user, product=self.product, quantity=1)
+        self.assertEqual(self.checkout().data['payment_method'], 'cash_on_delivery')
+        self.assert_not_payable(Order.objects.get())
+
+    def test_another_users_order_cannot_be_paid(self):
+        order = self.card_order()
+        self.client.force_login(self.other)
+        self.assert_not_payable(order, status_code=404)
+
+    def test_cancelling_a_paid_order_refunds_and_restores_stock_once(self):
+        order = self.card_order()
+        self.pay(order)
+        for _ in range(2):
+            response = self.client.post(reverse('orders:cancel', args=[order.pk]))
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.data['payment_status'], 'refunded')
+            self.assertEqual([(payment['status'], payment['amount']) for payment in response.data['payments']],
+                             [('succeeded', '25.00'), ('refunded', '25.00')])
+            self.product.refresh_from_db()
+            self.assertEqual(self.product.stock, 5)

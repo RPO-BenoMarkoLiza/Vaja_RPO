@@ -71,6 +71,15 @@
                 <p><strong data-prevod="zaloga">Zaloga</strong>: <span id="izdelek-zaloga"></span></p>
 
                 <p id="izdelek-cena" class="marko-cena"></p>
+
+                <form id="izdelek-nakup" class="esport-nakup">
+                    <label for="izdelek-kolicina" data-prevod="kolicina">Količina</label>
+                    <input id="izdelek-kolicina" class="marko-izbira esport-kolicina" type="number"
+                           min="1" value="1" required>
+                    <button id="izdelek-dodaj" class="marko-gumb" type="submit"
+                            data-prevod="dodaj_v_kosarico" disabled>Dodaj v košarico</button>
+                </form>
+                <p id="izdelek-sporocilo" class="esport-sporocilo" aria-live="polite"></p>
             </div>
         </div>
 

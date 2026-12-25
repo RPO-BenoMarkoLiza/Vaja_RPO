@@ -1,0 +1,183 @@
+/* ESPORT - BLAGAJNA IN NAROČILA (barve so iz tem v marko-trgovina.css) */
+
+.marko-ponudba h3 {
+    color: var(--barva-primarna);
+}
+
+/* Vnosna polja */
+.esport-polje {
+    margin-bottom: 15px;
+}
+
+.esport-polje label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.esport-polje input {
+    width: 100%;
+    padding: 12px;
+    cursor: text;
+}
+
+.esport-polje input::placeholder {
+    color: var(--barva-besedila);
+    opacity: 0.7;
+}
+
+/* Blagajna: levo naslov in način plačila, desno povzetek */
+.esport-blagajna {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 40px;
+}
+
+.esport-nacin-placila {
+    margin: 20px 0 0 0;
+    border: 1px solid var(--barva-roba);
+    border-radius: 6px;
+}
+
+.esport-nacin-placila label {
+    display: block;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.esport-nacin-placila input {
+    accent-color: var(--barva-primarna);
+}
+
+/* Izdelki in plačila: opis levo, znesek desno */
+.esport-postavke {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.esport-postavke li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--barva-roba);
+}
+
+.esport-postavke .marko-cena {
+    white-space: nowrap;
+}
+
+.esport-vsota {
+    text-align: right;
+}
+
+/* Stran naročila */
+.esport-narocilo-glava {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.esport-narocilo-glava h2 {
+    margin: 0;
+}
+
+.esport-podatki {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 40px;
+    margin: 0 0 20px 0;
+}
+
+.esport-podatki dd {
+    margin: 4px 0 0 0;
+    font-weight: bold;
+}
+
+.esport-naslov {
+    font-style: normal;
+    line-height: 1.5;
+}
+
+/* Obrazec za kartico */
+.esport-placilo {
+    background-color: var(--barva-kartice);
+    border: 1px solid var(--barva-roba);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.esport-placilo h3 {
+    margin-top: 0;
+}
+
+.esport-placilo li {
+    margin-bottom: 5px;
+}
+
+.esport-kartica {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 0 15px;
+    align-items: end;
+}
+
+/* Seznam naročil */
+.esport-narocila {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.esport-narocilo-vrstica {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 1fr 1.3fr 1fr;
+    gap: 10px 20px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--barva-roba);
+}
+
+.esport-narocilo-vrstica .marko-cena {
+    text-align: right;
+}
+
+.esport-narocilo-povezava {
+    color: var(--barva-primarna);
+    font-weight: bold;
+}
+
+.esport-oznaka {
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: var(--barva-kartice);
+}
+
+@media (max-width: 700px) {
+    .esport-blagajna {
+        grid-template-columns: 1fr;
+    }
+
+    .esport-kartica {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .esport-kartica > :first-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Številka in datum v prvi vrstici, stanji v drugi, znesek v tretji */
+    .esport-narocilo-vrstica {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .esport-narocilo-vrstica .marko-cena {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+}

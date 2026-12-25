@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naročilo | ESport</title>
+
+    <link rel="stylesheet" href="../css/marko-trgovina.css">
+    <link rel="stylesheet" href="../css/narocila.css">
+    <script src="../js/esport-api.js" defer></script>
+    <script src="../js/marko-jezik.js" defer></script>
+    <script src="../js/marko-dostopnost.js" defer></script>
+    <script src="../js/narocilo.js" defer></script>
+</head>
+
+<body class="marko-trgovina-stran">
+
+<header class="marko-glava">
+    <h1>ESport</h1>
+    <p data-prevod="opis_trgovine">Spletna trgovina s športno opremo</p>
+</header>
+
+<nav class="marko-menu" aria-label="Glavni meni">
+
+    <div class="marko-menu-ponudba">
+        <a href="../index.html" data-prevod="domov">Domov</a>
+        <a href="izdelki.html" data-prevod="izdelki">Izdelki</a>
+    </div>
+
+    <div class="marko-menu-uporabnik">
+        <a href="prijava.html" data-prevod="prijava" data-seja="prijava">Prijava</a>
+        <a href="registracija.html" data-prevod="registracija" data-seja="registracija">Registracija</a>
+        <a href="kosarica.html" data-prevod="kosarica">Košarica</a>
+
+        <label for="izbira-jezika" data-prevod="jezik">Jezik</label>
+        <select id="izbira-jezika" class="marko-izbira">
+            <option value="sl">Slovenščina</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+        </select>
+
+        <label for="izbira-teme" data-prevod="tema">Tema</label>
+        <select id="izbira-teme" class="marko-izbira">
+            <option value="obicajna" data-prevod="obicajna">Običajna</option>
+            <option value="kontrast" data-prevod="kontrast">Visok kontrast</option>
+            <option value="mono" data-prevod="mono">Monokromatska</option>
+        </select>
+    </div>
+
+</nav>
+
+<main class="marko-vsebina">
+
+    <section class="marko-ponudba">
+        <a href="stara-narocila.html" class="marko-nazaj" data-prevod="nazaj_na_narocila">&larr; Nazaj na moja naročila</a>
+
+        <p id="narocilo-stanje" class="esport-stanje" aria-live="polite" data-prevod="nalagam_narocilo">Nalagam naročilo ...</p>
+
+        <div id="narocilo-vsebina" hidden>
+            <div class="esport-narocilo-glava">
+                <h2><span data-prevod="narocilo_st">Naročilo št.</span> <span id="narocilo-stevilka"></span></h2>
+                <button id="narocilo-preklici" type="button" class="esport-filter" data-prevod="preklici_narocilo">Prekliči naročilo</button>
+            </div>
+
+            <dl class="esport-podatki">
+                <div>
+                    <dt data-prevod="datum">Datum</dt>
+                    <dd id="narocilo-datum"></dd>
+                </div>
+                <div>
+                    <dt data-prevod="stanje_narocila">Stanje naročila</dt>
+                    <dd id="narocilo-status"></dd>
+                </div>
+                <div>
+                    <dt data-prevod="stanje_placila">Stanje plačila</dt>
+                    <dd id="narocilo-placilo"></dd>
+                </div>
+            </dl>
+
+            <!-- Polja kartice namenoma nimajo atributa name, zato jih brskalnik nikoli ne zapiše v naslov strani -->
+            <form id="placilo-obrazec" class="esport-placilo" method="post" autocomplete="off" hidden>
+                <h3 data-prevod="testno_placilo">Testno plačilo – ne vnašajte prave kartice</h3>
+                <ul>
+                    <li><strong>4242 4242 4242 4242</strong>: <span data-prevod="kartica_uspe">plačilo uspe</span></li>
+                    <li><strong>4000 0000 0000 0002</strong>: <span data-prevod="kartica_zavrnjena">kartica je zavrnjena</span></li>
+                    <li><strong>4000 0000 0000 9995</strong>: <span data-prevod="kartica_brez_sredstev">na kartici ni dovolj sredstev</span></li>
+                </ul>
+                <p data-prevod="kartica_navodilo">Vnesite poljuben prihodnji datum in poljubne tri števke CVC.</p>
+
+                <div class="esport-kartica">
+                    <div class="esport-polje">
+                        <label for="kartica-stevilka" data-prevod="stevilka_kartice">Številka kartice</label>
+                        <input id="kartica-stevilka" class="marko-izbira" inputmode="numeric" autocomplete="off"
+                               maxlength="19" placeholder="4242 4242 4242 4242" required>
+                    </div>
+                    <div class="esport-polje">
+                        <label for="kartica-velja" data-prevod="kartica_velja_do">Velja do (MM/LL)</label>
+                        <input id="kartica-velja" class="marko-izbira" autocomplete="off"
+                               maxlength="5" pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="12/30" required>
+                    </div>
+                    <div class="esport-polje">
+                        <label for="kartica-cvc">CVC</label>
+                        <input id="kartica-cvc" class="marko-izbira" inputmode="numeric" autocomplete="off"
+                               maxlength="3" pattern="[0-9]{3}" placeholder="123" required>
+                    </div>
+                </div>
+
+                <button id="placilo-gumb" type="submit" class="marko-gumb" data-prevod="placaj">Plačaj</button>
+            </form>
+
+            <p id="narocilo-sporocilo" class="esport-sporocilo" aria-live="polite"></p>
+
+            <h3 data-prevod="izdelki">Izdelki</h3>
+            <ul id="narocilo-vrstice" class="esport-postavke"></ul>
+            <p class="esport-vsota"><span data-prevod="skupaj">Skupaj</span>: <span id="narocilo-skupaj" class="marko-cena"></span></p>
+
+            <h3 data-prevod="naslov_dostave">Naslov za dostavo</h3>
+            <address id="narocilo-naslov" class="esport-naslov"></address>
+
+            <div id="narocilo-placila" hidden>
+                <h3 data-prevod="placila">Plačila</h3>
+                <ul id="narocilo-placila-seznam" class="esport-postavke"></ul>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="marko-noga">
+    <p>&copy; ESport 2026 (Beno,Liza,Marko)</p>
+</footer>
+
+</body>
+</html>

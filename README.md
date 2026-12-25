@@ -236,6 +236,7 @@ Naloga je **končana**, ko je koda združena v `main`, pregledana in je kartica 
 - [Pogodba OpenAPI](backend/openapi.yaml)
 - [Shema podatkovne baze](backend/docs/database/README.md)
 - [Navodila za frontend (HTML, CSS, JavaScript)](NAVODILA_ZA_FRONTEND.md)
+- [Spremljanje razvoja po Scrumu](docs/SCRUM.md)
 - [Poročila razvojnih ciklov](docs/POROCILA.md)
 
 ## Avtorji

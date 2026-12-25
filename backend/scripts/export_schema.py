@@ -10,7 +10,7 @@ import sqlite3
 
 CORE_TABLES = {
     'accounts_user', 'catalog_category', 'catalog_product',
-    'cart_cartitem', 'orders_order', 'orders_orderitem',
+    'cart_cartitem', 'orders_order', 'orders_orderitem', 'orders_payment',
 }
 
 
