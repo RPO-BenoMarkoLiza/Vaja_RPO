@@ -1,9 +1,9 @@
-# Marko in Liza: prvi koraki pri izdelavi frontenda
+# Marko in Liza: navodila za delo na frontendu
 
-**Prvi cilj:** v brskalniku prikazati naslov trgovine in izdelke iz baze.
-Za začetek naredita samo korake 1–5. Prijavo in košarico dodajta pozneje.
+**Cilj:** razumeti mapo `frontend/`, dodati novo stran in dodati prevod.
+Koraka 1 in 2 zaženeta trgovino, koraki 3–5 pa pokažejo, kako jo spreminjata.
 
-Tri vrste datotek bodo imele različne naloge:
+Tri vrste datotek imajo različne naloge:
 
 | Datoteka | Kaj urejata v njej? |
 | --- | --- |
@@ -11,7 +11,7 @@ Tri vrste datotek bodo imele različne naloge:
 | CSS | Videz: barve, velikosti, razmike in razporeditev. |
 | JavaScript | Dogajanje: pridobivanje izdelkov in odzive na klike. |
 
-**Backend** je že pripravljeni del projekta, ki skrbi za podatke, uporabnike in
+**Backend** je del projekta, ki skrbi za podatke, uporabnike in
 naročila. **Frontend** je stran, ki jo vidi kupec. Povezujeta se prek naslovov,
 kot je `/api/products/`; takšnemu vmesniku rečemo **API**.
 
@@ -21,7 +21,7 @@ kot je `/api/products/`; takšnemu vmesniku rečemo **API**.
    Dogovorite se, katero kopijo uporabljate, da ne začneta s staro različico.
 2. Za urejanje uporabita **Visual Studio Code (VS Code)**.
 3. V njem izberita **File → Open Folder** in odprita mapo `Vaja_RPO`.
-4. Levo morata videti mapo `backend` in datoteko `README.md`.
+4. Levo morata videti mapi `backend` in `frontend` ter datoteko `README.md`.
 5. To datoteko z navodili lahko odpreta v predogledu s **Ctrl + Shift + V**.
 
 Ob prvi pripravi naj Beno pomaga z namestitvijo Pythona in knjižnic projekta.
@@ -40,6 +40,7 @@ Naslednji ukazi predpostavljajo, da je terminal v mapi `Vaja_RPO`:
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo --users
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
@@ -50,7 +51,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Nato ponovita ukaza `migrate` in `runserver`. Ukaz `cd backend` izvedeta samo,
+Nato ponovita ukaze `migrate`, `seed_demo` in `runserver`. Ukaz `cd backend` izvedeta samo,
 če sta še v glavni mapi projekta. Če namestitev ne uspe, Benu pošljita besedilo napake.
 
 ### Če uporabljata Ubuntu / WSL z že pripravljenim okoljem
@@ -60,222 +61,243 @@ Iz glavne mape `Vaja_RPO` uporabita te ukaze namesto ukazov za Windows:
 ```bash
 cd backend
 ./.venv/bin/python manage.py migrate
+./.venv/bin/python manage.py seed_demo --users
 ./.venv/bin/python manage.py runserver
 ```
 
-**Preverjanje:** v brskalniku odprita
+Ukaz `seed_demo --users` napolni bazo s testnimi izdelki in računi. Računa in testne kartice
+so opisani v [glavnem README](README.md#testna-računa).
+
+**Preverjanje:** v brskalniku odprita [http://localhost:8000/](http://localhost:8000/).
+Videti morata trgovino ESport s kategorijami in izdelki.
+Podatke, ki jih stran dobi od backenda, vidita na naslovu
 [http://localhost:8000/api/products/](http://localhost:8000/api/products/).
-Če vidita seznam podatkov z besedami `id`, `name` in `price`, backend deluje.
-Če vidita samo `[]`, deluje, vendar nima aktivnih izdelkov; Beno naj jih doda v adminu.
+Če tam vidita samo `[]`, backend deluje, vendar nima izdelkov. Zaženita `seed_demo --users`.
 
 Terminal naj ostane odprt. Strežnik ustavita s **Ctrl + C**. Ob naslednjem delu ga
 spet zaženita z ukazom `runserver`. Beseda `localhost` pomeni vajin računalnik,
 zato mora backend delovati na računalniku, na katerem odpirata stran.
 
-## 3. Ustvarita tri datoteke
-
-V levem seznamu map odprita `backend → apps → catalog`.
-Z desnim klikom in **New Folder** ustvarita mapo `static`, v njej pa `trgovina`.
-Če katera mapa že obstaja, jo uporabita. V `trgovina` z **New File** ustvarita:
+## 3. Spoznajta mapo `frontend/`
 
 ```text
-backend/
-  apps/
-    catalog/
-      static/
-        trgovina/
-          index.html
-          style.css
-          app.js
+frontend/
+├── index.html            začetna stran
+├── pages/                vse druge strani
+├── css/                  videz
+├── js/                   dogajanje
+├── marko-jeziki/         prevodi: sl.json, en.json, es.json
+├── marko-slike/          fotografije kategorij
+└── slike/izdelki/        ilustracije izdelkov (SVG)
 ```
 
-Imena prepišita natančno. Datoteka naj bo `index.html`, ne `index.html.txt`.
-Če datoteke že vsebujejo vajino delo, jih ne prepišita; primer najprej primerjajta z Benom.
+Django postreže vse te datoteke na naslovu `http://localhost:8000/`. Datoteka
+`frontend/pages/izdelki.html` je zato na naslovu `http://localhost:8000/pages/izdelki.html`.
 
-Ta lokacija omogoča, da HTML, CSS in JavaScript za lokalno delo postreže že
-obstoječi Django strežnik. Nastavitev v Pythonu za ta primer ni treba spreminjati.
+### Skupne datoteke
 
-## 4. Vstavita začetno vsebino
+Te datoteke uporablja vsaka stran. Pred spremembo se dogovorita, ker sprememba vpliva na celo trgovino.
 
-V vsako datoteko kopirajta samo vsebino ustreznega okvirčka in jo shranita s **Ctrl + S**.
+| Datoteka | Kaj naredi? |
+| --- | --- |
+| `js/esport-ogrodje.js` | Izpiše glavo, meni in nogo. Zapisani so samo tukaj, zato jih v HTML ne kopirajta. |
+| `js/esport-api.js` | Kliče backend s funkcijo `apiZahteva` in oblikuje ceno, datum in kartico izdelka. |
+| `js/marko-jezik.js` | Naloži prevode in zamenja jezik. |
+| `js/marko-dostopnost.js` | Zamenja barvno temo. |
+| `js/esport-kosarica.js` | Edina bere in spreminja košarico. |
+| `css/esport.css` | Barve vseh treh tem, glava, noga, gumbi in obrazci. |
+| `css/marko-trgovina.css` | Začetna stran, seznam izdelkov in podrobnosti izdelka. |
 
-### `index.html` — vsebina strani
+Posamezna stran ima lahko še svojo skripto in svoj CSS. Primer: `pages/poslovalnice.html`
+uporablja `js/poslovalnice.js` in `css/poslovalnice.css`.
+
+## 4. Dodajta novo stran in prevod
+
+Za vajo dodajta stran s seznamom kategorij. Vsako datoteko shranita s **Ctrl + S**.
+
+### Korak A: HTML
+
+Ustvarita `frontend/pages/kategorije.html`. V imenu datoteke uporabita samo male črke brez šumnikov, besede pa ločita z vezajem.
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sl">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Naša športna trgovina</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kategorije | ESport</title>
+
+    <link rel="stylesheet" href="../css/esport.css">
+    <link rel="stylesheet" href="../css/marko-trgovina.css">
+    <script src="../js/esport-ogrodje.js" defer></script>
+    <script src="../js/esport-api.js" defer></script>
+    <script src="../js/marko-jezik.js" defer></script>
+    <script src="../js/marko-dostopnost.js" defer></script>
+    <script src="../js/esport-kosarica.js" defer></script>
+    <script src="../js/kategorije.js" defer></script>
 </head>
-<body>
-  <header>
-    <h1>Naša športna trgovina</h1>
-    <p>Oprema za vsak športni dan.</p>
-  </header>
-  <main>
-    <h2>Izdelki</h2>
-    <p id="sporocilo" role="status">Nalagam izdelke …</p>
-    <section id="izdelki" aria-label="Seznam izdelkov"></section>
-  </main>
+
+<body class="marko-trgovina-stran">
+
+<header id="esport-glava"></header>
+
+<main class="marko-vsebina esport-sirina">
+    <h1 data-prevod="kategorije">Kategorije izdelkov</h1>
+    <p data-prevod="kategorije_opis">Izberite šport.</p>
+    <p id="kategorije-stanje" class="esport-stanje" aria-live="polite" hidden></p>
+    <ul id="kategorije-seznam"></ul>
+</main>
+
+<footer id="esport-noga"></footer>
+
 </body>
 </html>
 ```
 
-### `style.css` — videz strani
+- Skripte naj ostanejo v tem vrstnem redu. `esport-ogrodje.js` mora biti prva, skripta strani zadnja.
+- Glava in noga ostaneta prazni. Napolni ju `esport-ogrodje.js`.
+- Vsaka stran ima natanko en `<main>`.
 
-```css
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background: #f3f5f7;
-  color: #17212b;
-}
-header { background: #164e63; color: white; padding: 24px; }
-main { max-width: 1000px; margin: auto; padding: 24px; }
-#izdelki {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 16px;
-}
-.izdelek { background: white; padding: 20px; border-radius: 12px; }
-.cena { font-weight: bold; color: #164e63; }
-```
+### Korak B: prevod
 
-### `app.js` — pridobivanje izdelkov
+Vsako besedilo v HTML ima oznako `data-prevod="kljuc"`. Ključ poiščemo v datotekah z jeziki.
+Ključ `kategorije` že obstaja, ključ `kategorije_opis` pa je nov. Dodajta ga v **vse tri** datoteke v mapi `marko-jeziki`:
+
+| Datoteka | Nova vrstica |
+| --- | --- |
+| `sl.json` | `"kategorije_opis": "Izberite šport.",` |
+| `en.json` | `"kategorije_opis": "Choose a sport.",` |
+| `es.json` | `"kategorije_opis": "Elija un deporte.",` |
+
+Najlažje jo dodata takoj za vrstico `"kategorije"`. Za vsako vrstico razen zadnje mora biti vejica.
+Za besedilo znotraj vnosnega polja uporabita `data-prevod-placeholder="kljuc"`.
+Če besedilo nastavi JavaScript, uporabita `prevod("kljuc")`.
+
+### Korak C: JavaScript
+
+Ustvarita `frontend/js/kategorije.js`:
 
 ```javascript
-const seznam = document.querySelector('#izdelki');
-const sporocilo = document.querySelector('#sporocilo');
+const seznamKategorijStrani = document.getElementById("kategorije-seznam");
+const stanjeKategorij = document.getElementById("kategorije-stanje");
 
-async function prikaziIzdelke() {
-  try {
-    // Backend vprašamo za izdelke. GET pomeni: preberi podatke.
-    const odgovor = await fetch('/api/products/');
-    if (!odgovor.ok) {
-      throw new Error(`Backend je vrnil napako ${odgovor.status}.`);
+async function naloziKategorije() {
+    try {
+        const kategorije = await apiZahteva("/categories/");
+        seznamKategorijStrani.replaceChildren(...kategorije.map(kategorija => {
+            const povezava = document.createElement("a");
+            povezava.href = "izdelki.html?kategorija=" + kategorija.slug;
+            povezava.textContent = kategorija.name;
+            const vrstica = document.createElement("li");
+            vrstica.append(povezava);
+            return vrstica;
+        }));
+        stanjeKategorij.hidden = true;
+    } catch (napaka) {
+        stanjeKategorij.hidden = false;
+        stanjeKategorij.textContent = prevod("podatki_napaka") + " " + napaka.message;
     }
-    const izdelki = await odgovor.json();
-    seznam.replaceChildren();
-
-    for (const izdelek of izdelki) {
-      const kartica = document.createElement('article');
-      kartica.className = 'izdelek';
-
-      const naslov = document.createElement('h3');
-      naslov.textContent = izdelek.name;
-
-      const opis = document.createElement('p');
-      opis.textContent = izdelek.description;
-
-      const cena = document.createElement('p');
-      cena.className = 'cena';
-      cena.textContent = new Intl.NumberFormat('sl-SI', {
-        style: 'currency', currency: 'EUR',
-      }).format(Number(izdelek.price));
-
-      kartica.append(naslov, opis, cena);
-      seznam.append(kartica);
-    }
-
-    sporocilo.textContent = izdelki.length ? '' : 'Trenutno še ni izdelkov.';
-  } catch (napaka) {
-    sporocilo.textContent = 'Izdelkov ni mogoče naložiti. Preverita, ali backend deluje.';
-    console.error(napaka);
-  }
 }
 
-prikaziIzdelke();
+// Ob zamenjavi jezika naložimo prevedena imena
+document.addEventListener("esport-jezik", naloziKategorije);
+
+// Prvo nalaganje počaka na prevode
+jezikNalozen.then(naloziKategorije);
 ```
 
-Besed `name`, `description` in `price` v JavaScriptu ne prevajajta: tako se imenujejo
-podatki, ki jih pošlje backend. Besedila za kupca, na primer naslov trgovine, pa lahko spreminjata.
+- Podatke iz baze vpišita s `textContent`, nikoli z `innerHTML`. Tako tuje besedilo ne more zagnati kode.
+- Besed `name` in `slug` ne prevajajta. Tako se imenujejo podatki, ki jih pošlje backend.
+- Imena spremenljivk naj bodo drugačna kot v skupnih datotekah. Vse skripte strani si delijo ista imena.
 
-## 5. Odprita svojo prvo stran
+### Korak D: povezava v meniju
 
-1. Ko so vse tri datoteke shranjene, v brskalniku odprita:
-   **[http://localhost:8000/static/trgovina/index.html](http://localhost:8000/static/trgovina/index.html)**.
-2. Videti morata temno moder naslovni del in kartice z izdelki, opisi ter cenami.
-3. V HTML spremenita naslov, shranita in v brskalniku pritisnita **F5**.
-4. V CSS spremenita barvo `#164e63`, shranita in osvežita stran.
-5. Zožita okno brskalnika in preverita, kako se kartice razporedijo.
+Meni je v datoteki `js/esport-ogrodje.js`. Pod vrstico, ki v navigaciji izpiše poslovalnice, dodajta:
 
-**Za ta način dela uporabljajta zgornji naslov na vratih 8000.** Datoteke ne odpirajta
-z dvoklikom ali prek razširitve Live Server na vratih 5500. Stran in backend naj bosta
-na istem naslovu, da bodo pozneje pravilno delovali tudi prijava, piškotki in košarica.
-Če strežnik novih datotek ne najde, ga po ustvarjanju map ustavita in ponovno zaženita.
+```javascript
+        ${povezavaMenija("pages/kategorije.html", "kategorije", "Kategorije izdelkov")}
+```
 
-## Kaj naredita po prvem uspešnem prikazu?
+Prvi podatek je pot, drugi ključ prevoda, tretji slovensko besedilo.
 
-Vsako stvar dodajta posebej in jo takoj preizkusita:
+## 5. Preverita svojo stran
 
-| Vrstni red | Naslednja naloga | Kdaj je končana? |
-| --- | --- | --- |
-| 1 | Uredita barve, razmike in postavitev. | Stran je berljiva tudi v ozkem oknu. |
-| 2 | Dodajta slike izdelkov. | Slika se pokaže, če ima izdelek izpolnjeno polje `image`. |
-| 3 | Dodajta iskanje in kategorije. | Prikažejo se samo iskani izdelki oziroma izbrana kategorija. |
-| 4 | Dodajta registracijo in prijavo. | Kupec se prijavi s svojim računom. |
-| 5 | Dodajta košarico. | Prijavljeni kupec doda izdelek, spremeni količino in ga odstrani. |
-| 6 | Dodajta izbiro EN / ES / SLO. | Izbira ostane shranjena tudi po osvežitvi strani. |
-| 7 | Dodajta oddajo in pregled naročil. | Kupec odda naročilo in ga vidi v svojem seznamu. |
+1. Odprita **[http://localhost:8000/pages/kategorije.html](http://localhost:8000/pages/kategorije.html)**.
+   Videti morata glavo trgovine, naslov, opis in šest kategorij.
+2. Zamenjajta jezik in temo. Naslov, opis in imena kategorij se morajo prevesti.
+3. Zožita okno brskalnika in preverita, da se stran ne pomika vstran.
+4. V mapi `backend` zaženita preverjanje prevodov. V Windows uporabita `.\.venv\Scripts\python.exe` namesto `./.venv/bin/python`.
 
-Za razdelitev dela lahko **Marko najprej pripravi HTML in CSS**, **Liza pa prikaz
-izdelkov in JavaScript**. Vlogi lahko zamenjata. Pred urejanjem iste datoteke se
-dogovorita, kdo jo spreminja; spremembe naj pred združitvijo pregleda Beno.
+```bash
+./.venv/bin/python manage.py test apps.stores.test_frontend
+```
 
-### Naslovi, ki jih bosta najprej potrebovala
+Test ne uspe, če jeziki nimajo istih ključev ali če stran uporablja ključ, ki ga ni. Testi v brskalniku
+(glejta [README](README.md#testiranje)) poleg tega odprejo vse strani v mapi `pages/` in preverijo angleške prevode.
 
-| Kaj želita prebrati? | Naslov za `fetch(...)` |
+**Uporabljajta naslov na vratih 8000.** Datoteke ne odpirajta
+z dvoklikom ali prek razširitve Live Server na vratih 5500. Stran in backend morata biti
+na istem naslovu, sicer prijava, piškotki in košarica ne delujejo.
+
+Če je bila stran samo za vajo, na koncu odstranita obe novi datoteki, vrstico v meniju in ključ v vseh treh jezikih.
+Pred urejanjem iste datoteke se dogovorita, kdo jo spreminja.
+
+## Podatki iz backenda
+
+| Kaj želita prebrati? | Klic |
 | --- | --- |
-| Vsi aktivni izdelki | `/api/products/` |
-| Kategorije | `/api/categories/` |
-| Izdelki kategorije | `/api/products/?category=ID_KATEGORIJE` |
-| Iskanje | `/api/products/?search=ISKANO_BESEDILO` |
-| Trenutni jezik | `/api/auth/language/` |
+| Vsi aktivni izdelki | `apiZahteva("/products/")` |
+| Kategorije | `apiZahteva("/categories/")` |
+| Izdelki kategorije | `apiZahteva("/products/?category_slug=tek")` |
+| Iskanje | `apiZahteva("/products/?search=" + encodeURIComponent(besedilo))` |
+| Košarica prijavljenega kupca | `apiZahteva("/cart/")` |
+| Naročila prijavljenega kupca | `apiZahteva("/orders/")` |
+| Poslovalnice | `apiZahteva("/stores/")` |
 
-`ID_KATEGORIJE` zamenjajta z dejanskim številom iz odgovora kategorij.
-Pri iskanju uporabita `encodeURIComponent(iskanoBesedilo)`, da pravilno pošljeta
-presledke in šumnike. Naslovi imajo po imenu poti zaključno poševnico `/`.
+Naslovi imajo po imenu poti zaključno poševnico `/`. Funkcija `encodeURIComponent` pravilno pošlje presledke in šumnike.
 
-**Pri prijavi in košarici bo potreben še korak:** pred pošiljanjem sprememb frontend
-pridobi zaščitni žeton CSRF z `/api/auth/csrf/` in ga pošlje v glavi `X-CSRFToken`.
-To najprej povežita skupaj z Benom. Košarica zahteva prijavljenega uporabnika.
+Za pošiljanje podatkov dodajta metodo in podatke:
+
+```javascript
+await apiZahteva("/auth/login/", { metoda: "POST", podatki: { email, password } });
+```
+
+Funkcija `apiZahteva` sama doda zaščitni žeton CSRF. Ob napaki vrže izjemo: `napaka.status` je številka
+napake, `napaka.message` pa besedilo za kupca. Koda 403 pri branju košarice ali naročil pomeni, da kupec ni prijavljen.
+Košarico spreminjajta samo prek `js/esport-kosarica.js`.
 Gesel ne shranjujta v HTML, JavaScript ali localStorage.
 
-Za menjavo jezika je že pripravljen
-[celoten primer HTML in JavaScript v poročilu](backend/IMPLEMENTATION_REPORT.md#simple-frontend-example-for-the-team).
-Za slovenščino API uporablja **`sl`**, čeprav na gumbu piše SLO. Backend vrne prevode
-izdelkov, če so vneseni; prevode vajinih gumbov in menijev dodata v JavaScriptu.
+Za slovenščino API uporablja **`sl`**. Backend vrne prevode izdelkov, če so vneseni.
+Prevode gumbov in menijev hrani frontend v mapi `marko-jeziki`.
 
 Ko bosta potrebovala več, odprita [seznam vseh API-jev](http://localhost:8000/api/docs/)
 ob zagnanem backendu. Datoteka `backend/openapi.yaml` opisuje podatke, ki jih API
-pričakuje in vrača; za prve korake je ni treba urejati.
+pričakuje in vrača. Ne urejajta je ročno, ker nastane z ukazom.
 
 ## Če kaj ne deluje
 
 | Kaj vidita? | Kaj preverita? |
 | --- | --- |
 | Brskalnik se ne more povezati. | Ali terminal še teče in ali je zagnan `runserver`? |
-| Napaka 404 pri strani. | Ali datoteka res leži v `backend/apps/catalog/static/trgovina/index.html`? Ponovno zaženita strežnik. |
-| Stran nima barv. | Ali je datoteka poimenovana `style.css` in shranjena v isti mapi kot HTML? |
-| Ostane »Nalagam izdelke …«. | Ali je `app.js` shranjen? Pritisnita F12, odprita Console in poglejta rdečo napako. |
+| Napaka 404 pri strani. | Ali datoteka res leži v mapi `frontend/pages/` in ali je ime v naslovu enako? |
+| Stran nima barv ali glave. | Ali so poti do datotek v `<head>` pravilne? Strani v mapi `pages/` potrebujejo `../`. |
+| Seznam ostane prazen. | Pritisnita F12, odprita Console in poglejta rdečo napako. |
+| Besedilo ostane slovensko. | Ali ima element oznako `data-prevod` in ali je ključ v vseh treh jezikih? |
+| Nobeno besedilo se ne prevede. | V datoteki z jezikom verjetno manjka vejica ali narekovaj. Poglejta Console. |
 | Spremembe niso vidne. | Shranita s Ctrl + S in osvežita s Ctrl + F5. |
-| Vidita »Trenutno še ni izdelkov«. | Backend nima aktivnih izdelkov; Beno naj preveri admin. |
-| Napaka 403 pri prijavi ali košarici. | Preverita CSRF, prijavo in isti naslov `localhost:8000`; pomagajta si z Benom. |
+| Ni izdelkov. | Zaženita `seed_demo --users`. |
+| Napaka 403 pri prijavi ali košarici. | Preverita, ali sta prijavljena in ali uporabljata naslov `localhost:8000`. |
 | Ukaz za Python ne deluje. | Preverita izbrani terminal, mapo in pripravo `.venv` skupaj z Benom. |
 
 Benu pošljita **naslov strani, kaj sta kliknila in točno besedilo napake**.
-Za prve korake urejata svoje tri datoteke. Podatke v bazi in nastavitve backenda
-naj ureja Beno, da se lahko vidva osredotočita na stran.
+Podatke v bazi in nastavitve backenda naj ureja Beno, da se lahko vidva osredotočita na stran.
 
 ### Dodatna razlaga za pripravo okolja
 
-Ta vodič uporablja obstoječi Django `runserver` z razvojnimi nastavitvami (`DEBUG=True`).
-Django takrat sam najde datoteke v mapi `static` znotraj aplikacije.
+Ta vodič uporablja Django `runserver` z razvojnimi nastavitvami (`DJANGO_DEBUG=true`, privzeto).
+Django takrat sam postreže mapo `frontend/`. Brez razvojnega načina je ne postreže,
+razen če je nastavljena spremenljivka `SERVE_FRONTEND=true`.
 To je lokalni način dela, ne navodilo za objavo strani.
-[Uradna razlaga streženja datotek](https://docs.djangoproject.com/en/6.0/howto/static-files/).
 Meni za odpiranje terminala je opisan v
 [navodilih za terminal v VS Code](https://code.visualstudio.com/docs/terminal/basics).
