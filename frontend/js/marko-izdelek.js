@@ -5,7 +5,11 @@
 const parametri = new URLSearchParams(window.location.search);
 const idIzdelka = Number(parametri.get("id"));
 
+const obrazecNakupa = document.querySelector("#izdelek-nakup");
+const sporociloNakupa = document.querySelector("#izdelek-sporocilo");
+
 async function naloziIzdelek() {
+    sporociloNakupa.textContent = "";
     try {
         const izdelek = await apiZahteva("/products/" + idIzdelka + "/");
 
@@ -22,8 +26,10 @@ async function naloziIzdelek() {
             zaloga.removeAttribute("data-prevod");
         }
 
+        document.querySelector("#izdelek-dodaj").disabled = izdelek.stock === 0;
+
         const slika = document.querySelector("#izdelek-slika");
-        slika.src = izdelek.image || "../marko-slike/" + izdelek.category.slug + ".jpg";
+        slika.src = slikaIzdelka(izdelek);
         slika.alt = izdelek.name;
         slika.hidden = false;
 
@@ -65,6 +71,11 @@ async function naloziMnenja() {
         seznam.appendChild(vrstica);
     });
 }
+
+obrazecNakupa.addEventListener("submit", function (dogodek) {
+    dogodek.preventDefault();
+    dodajVKosarico(idIzdelka, document.querySelector("#izdelek-kolicina").value, sporociloNakupa);
+});
 
 (typeof jezikNalozen !== "undefined" ? jezikNalozen : Promise.resolve()).then(naloziIzdelek);
 document.addEventListener("esport-jezik", naloziIzdelek);

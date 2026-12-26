@@ -11,6 +11,19 @@ const naslovSeznama = document.getElementById("izdelki-naslov");
 const filtriKategorij = document.getElementById("izdelki-kategorije");
 const poljeIskanja = document.getElementById("izdelki-iskanje");
 
+// Obvestilo o dodajanju v košarico, vidno na dnu zaslona
+const obvestilo = document.createElement("p");
+obvestilo.className = "esport-obvestilo";
+obvestilo.setAttribute("aria-live", "polite");
+seznamIzdelkov.after(obvestilo);
+
+let zamikObvestila;
+async function dodajSKartice(idIzdelka) {
+    await dodajVKosarico(idIzdelka, 1, obvestilo);
+    clearTimeout(zamikObvestila);
+    zamikObvestila = setTimeout(() => { obvestilo.textContent = ""; }, 5000);
+}
+
 // Gumbi za kategorije (prvi gumb prikaže vse izdelke)
 async function naloziKategorije() {
     const kategorije = await apiZahteva("/categories/");
@@ -57,7 +70,7 @@ function karticaIzdelka(izdelek) {
     kartica.className = "marko-izdelek";
 
     const slika = document.createElement("img");
-    slika.src = izdelek.image || "../marko-slike/" + izdelek.category.slug + ".jpg";
+    slika.src = slikaIzdelka(izdelek);
     slika.alt = izdelek.name;
     slika.className = "esport-izdelek-slika";
 
@@ -80,7 +93,18 @@ function karticaIzdelka(izdelek) {
     povezava.dataset.prevod = "podrobnosti";
     povezava.textContent = "Podrobnosti";
 
-    kartica.append(slika, ime, ocena, cena, povezava);
+    const dodaj = document.createElement("button");
+    dodaj.type = "button";
+    dodaj.className = "marko-gumb";
+    dodaj.disabled = izdelek.stock === 0;
+    dodaj.dataset.prevod = izdelek.stock > 0 ? "dodaj_v_kosarico" : "razprodano";
+    dodaj.addEventListener("click", () => dodajSKartice(izdelek.id));
+
+    const gumbi = document.createElement("div");
+    gumbi.className = "esport-gumbi";
+    gumbi.append(povezava, dodaj);
+
+    kartica.append(slika, ime, ocena, cena, gumbi);
     return kartica;
 }
 

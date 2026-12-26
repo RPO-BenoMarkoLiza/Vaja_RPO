@@ -535,3 +535,56 @@ html[data-tema="kontrast"] .marko-ponudba {
         grid-template-columns: 1fr;
     }
 }
+
+/* ESPORT - DODAJANJE V KOŠARICO */
+button.marko-gumb {
+    border: none;
+    font-family: inherit;
+}
+
+.marko-gumb:disabled,
+.marko-gumb[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.esport-gumbi {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.esport-nakup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.esport-kolicina {
+    width: 90px;
+}
+
+.esport-sporocilo {
+    font-weight: bold;
+}
+
+/* Obvestilo na dnu zaslona; prazno ni vidno */
+.esport-obvestilo {
+    position: fixed;
+    bottom: 20px;
+    left: 10px;
+    right: 10px;
+    width: fit-content;
+    margin: 0 auto;
+    border-radius: 6px;
+    background-color: var(--barva-primarna);
+    color: var(--barva-gumba-besedilo);
+    text-align: center;
+}
+
+.esport-obvestilo:not(:empty) {
+    padding: 14px 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}

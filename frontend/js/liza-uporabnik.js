@@ -10,6 +10,19 @@ function prikaziSporocilo(element, besedilo, uspeh) {
 }
 
 
+// Stran, na katero se uporabnik vrne po prijavi ali registraciji (?naprej=izdelek.html?id=1).
+// Dovolimo samo strani iz mape pages, da povezava ne more voditi na tuje spletno mesto.
+const naprej = new URLSearchParams(window.location.search).get("naprej");
+const veljavenNaprej = /^[a-z-]+\.html(\?[A-Za-z0-9=&_-]*)?$/.test(naprej || "") ? naprej : null;
+
+// Cilj ohranimo tudi pri prehodu med prijavo in registracijo
+if (veljavenNaprej) {
+    document.querySelectorAll("a[href='prijava.html'], a[href='registracija.html']").forEach(povezava => {
+        povezava.href += "?naprej=" + encodeURIComponent(veljavenNaprej);
+    });
+}
+
+
 // 1. REGISTRACIJA
 const registracijaForm = document.querySelector("#registracija-form");
 
@@ -46,8 +59,8 @@ if (registracijaForm) {
                 metoda: "POST",
                 podatki: { email: email, password: geslo }
             });
-            prikaziSporocilo(sporocilo, "Račun je ustvarjen. Preusmerjam na profil ...", true);
-            setTimeout(() => { window.location.href = "profil.html"; }, 800);
+            prikaziSporocilo(sporocilo, "Račun je ustvarjen. Preusmerjam ...", true);
+            setTimeout(() => { window.location.href = veljavenNaprej || "profil.html"; }, 800);
         } catch (napaka) {
             prikaziSporocilo(sporocilo, napaka.message, false);
         }
@@ -73,7 +86,7 @@ if (prijavaForm) {
                 podatki: { email: email, password: geslo }
             });
             prikaziSporocilo(sporocilo, "Prijava je uspela.", true);
-            setTimeout(() => { window.location.href = "../index.html"; }, 600);
+            setTimeout(() => { window.location.href = veljavenNaprej || "../index.html"; }, 600);
         } catch (napaka) {
             prikaziSporocilo(sporocilo, "Napačen email ali geslo.", false);
         }

@@ -1,0 +1,80 @@
+/* ESPORT - KOŠARICA (barve so iz tem v marko-trgovina.css) */
+
+/* Prostor za sporočilo je rezerviran, da se vrstice ob napaki ne premaknejo pod miško */
+#kosarica-sporocilo {
+    margin: 0 0 10px 0;
+    line-height: 1.5;
+    min-height: 1.5em;
+}
+
+.esport-kosarica {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.esport-kosarica-vrstica {
+    display: grid;
+    grid-template-columns: 110px 1fr auto 110px auto;
+    gap: 20px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--barva-roba);
+}
+
+.esport-kosarica-vrstica p {
+    margin: 6px 0 0 0;
+}
+
+.esport-kosarica-slika {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.esport-kosarica-ime {
+    color: var(--barva-primarna);
+    font-weight: bold;
+}
+
+.esport-kosarica-vrstica label {
+    margin-right: 8px;
+}
+
+.esport-kosarica-vrstica .esport-kosarica-znesek {
+    margin: 0;
+    text-align: right;
+}
+
+.esport-kosarica-povzetek {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px 25px;
+    margin-top: 20px;
+}
+
+/* Na telefonu je slika levo, vse ostalo pa pod imenom */
+@media (max-width: 700px) {
+    /* Na ozkem zaslonu se sporočilo prelomi v dve vrstici */
+    #kosarica-sporocilo {
+        min-height: 3em;
+    }
+
+    .esport-kosarica-vrstica {
+        grid-template-columns: 80px 1fr;
+        gap: 10px 15px;
+    }
+
+    .esport-kosarica-slika {
+        height: 60px;
+        align-self: start;
+    }
+
+    .esport-kosarica-vrstica > :nth-child(n + 3) {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
